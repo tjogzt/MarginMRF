@@ -1,0 +1,23 @@
+{
+  "task": "TASK014_simulation_causal_moderators",
+  "experiment": "EXP014_simulation_causal_moderators",
+  "status": "COMPLETE",
+  "date": "2026-12-21",
+  "n_datasets": 360,
+  "n_fits": 360,
+  "no_iso_fits": true,
+  "wide_rows": 1080,
+  "long_rows": 6480,
+  "flip_surface_rows": 108,
+  "main_factor_by_contrast": {
+    "P_minus_D": "label_variant",
+    "D_minus_C": "score_snr_level"
+  },
+  "proxy_frozen": false,
+  "external_22_check_performed": false,
+  "tests": "52 passed, 111 warnings in 1.65s",
+  "config_sha256": "04a9bcd45edc4d2a98ecb3cc82bcb094cbe09762c7d12caa28028dae4bb54ab7",
+  "n_label_variant_rows": 1080,
+  "n_flip_surface_cells": 108,
+  "metadata_hunt": "no spot-level pathologist annotation found; melanoma remains BLOCKED"
+}

@@ -1,0 +1,16 @@
+absolute wide (16, 17) long 192
+moderator rows 22 cohort counts {'OSCC_Arora2023': 10, 'CRC_CMS_Valdeolivas2024': 6, 'BREAST_Wu2021': 6}
+spearman rows 80 focus:
+                     scope               cohort_id  n_patients contrast  spearman_rho  p_value_two_sided_unadjusted
+pooled_22_mixed_label_sets       ALL_COHORTS_MIXED          22      D-C     -0.313382                      0.155561
+pooled_22_mixed_label_sets       ALL_COHORTS_MIXED          22      P-D     -0.071711                      0.751146
+             within_cohort          OSCC_Arora2023          10      D-C     -0.006061                      0.986743
+             within_cohort          OSCC_Arora2023          10      P-D      0.078788                      0.828717
+             within_cohort CRC_CMS_Valdeolivas2024           6      D-C     -0.257143                      0.622787
+             within_cohort CRC_CMS_Valdeolivas2024           6      P-D     -0.428571                      0.396501
+             within_cohort           BREAST_Wu2021           6      D-C     -0.371429                      0.468478
+             within_cohort           BREAST_Wu2021           6      P-D     -0.257143                      0.622787
+S1 files written (12, 9) (16, 13) (4, 11)
+HER2ST panels: (24, 8) deltas (24, 15) baselines (4, 10)
+wrote moderator figure and source data 44 rows
+DONE EXP013

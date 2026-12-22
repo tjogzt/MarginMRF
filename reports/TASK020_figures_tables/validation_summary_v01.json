@@ -1,0 +1,28 @@
+{
+  "task": "TASK020_figures_tables",
+  "date": "2026-12-22",
+  "word_counts": {
+    "Abstract": 263,
+    "Discussion": 1169
+  },
+  "v03_paragraphs": 67,
+  "claim_map_rows": 67,
+  "main_figures": 5,
+  "supplementary_figures": 4,
+  "table_sets": 8,
+  "legend_word_counts": {
+    "Fig. 1": 98,
+    "Fig. 2": 65,
+    "Fig. 3": 85,
+    "Fig. 4": 120,
+    "Fig. 5": 84,
+    "Supplementary Fig. 1": 63,
+    "Supplementary Fig. 2": 41,
+    "Supplementary Fig. 3": 42,
+    "Supplementary Fig. 4": 93
+  },
+  "v02_sha256_unchanged": true,
+  "draft_v03_sha256": "5845a47d7339dce9b1947e6c1f8bf40a390355be17f7b9e12e49c86f653963e8",
+  "claim_map_v03_sha256": "ff95d5938aa0b4e049a5ca7a8ad70ccb4d122432395d7c66e18b5e197b04e175",
+  "legends_sha256": "6497626df7298192af1ff03a04e65bfc40c7cf27fc3b8685c689ecfee07928cb"
+}

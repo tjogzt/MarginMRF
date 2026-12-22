@@ -1,0 +1,42 @@
+STAGE A CHECKS {"breast_primary_eligible": 1, "breast_primary_ids": ["CID4535"], "breast_S2_eligible": 6, "crc_primary_eligible_sections": 12, "crc_primary_eligible_patients": 6, "oscc_primary_eligible": 12, "oscc_patients": 10}
+FIT OSCC_Arora2023 sample_1 epithelial_primary n= 1184 genes= 2006 elapsed= 0.5 s aff_range= 0.637382
+FIT OSCC_Arora2023 sample_10 epithelial_primary n= 2731 genes= 2005 elapsed= 1.6 s aff_range= 0.766762
+FIT OSCC_Arora2023 sample_11 epithelial_primary n= 2130 genes= 2002 elapsed= 1.2 s aff_range= 0.283807
+FIT OSCC_Arora2023 sample_12 epithelial_primary n= 1559 genes= 2005 elapsed= 0.7 s aff_range= 0.635898
+FIT OSCC_Arora2023 sample_2 epithelial_primary n= 1836 genes= 2005 elapsed= 0.9 s aff_range= 0.662617
+FIT OSCC_Arora2023 sample_3 epithelial_primary n= 969 genes= 2005 elapsed= 0.3 s aff_range= 0.606297
+FIT OSCC_Arora2023 sample_4 epithelial_primary n= 2046 genes= 2005 elapsed= 1.1 s aff_range= 0.756979
+FIT OSCC_Arora2023 sample_5 epithelial_primary n= 1678 genes= 2005 elapsed= 0.8 s aff_range= 0.583281
+FIT OSCC_Arora2023 sample_6 epithelial_primary n= 3311 genes= 2005 elapsed= 1.8 s aff_range= 0.552902
+FIT OSCC_Arora2023 sample_7 epithelial_primary n= 2860 genes= 2003 elapsed= 1.5 s aff_range= 0.072877
+FIT OSCC_Arora2023 sample_8 epithelial_primary n= 2475 genes= 2006 elapsed= 1.4 s aff_range= 0.454675
+FIT OSCC_Arora2023 sample_9 epithelial_primary n= 3591 genes= 2005 elapsed= 2.0 s aff_range= 0.607454
+FIT CRC_CMS_Valdeolivas2024 SN048_A121573_Rep1 epithelial_primary n= 2203 genes= 2004 elapsed= 1.2 s aff_range= 0.597118
+FIT CRC_CMS_Valdeolivas2024 SN048_A121573_Rep2 epithelial_primary n= 2385 genes= 2005 elapsed= 1.3 s aff_range= 0.59575
+FIT CRC_CMS_Valdeolivas2024 SN048_A416371_Rep1 epithelial_primary n= 2317 genes= 2004 elapsed= 1.3 s aff_range= 0.330261
+FIT CRC_CMS_Valdeolivas2024 SN048_A416371_Rep2 epithelial_primary n= 1803 genes= 2003 elapsed= 0.9 s aff_range= 0.300833
+FIT CRC_CMS_Valdeolivas2024 SN123_A551763_Rep1 epithelial_primary n= 691 genes= 2003 elapsed= 0.2 s aff_range= 0.524863
+FIT CRC_CMS_Valdeolivas2024 SN123_A595688_Rep1 epithelial_primary n= 1192 genes= 2001 elapsed= 0.4 s aff_range= 0.68082
+FIT CRC_CMS_Valdeolivas2024 SN123_A938797_Rep1_X epithelial_primary n= 2128 genes= 2000 elapsed= 1.1 s aff_range= 1.15681
+FIT CRC_CMS_Valdeolivas2024 SN124_A551763_Rep2 epithelial_primary n= 1219 genes= 2001 elapsed= 0.5 s aff_range= 0.355412
+FIT CRC_CMS_Valdeolivas2024 SN124_A595688_Rep2 epithelial_primary n= 387 genes= 2001 elapsed= 0.1 s aff_range= 0.931956
+FIT CRC_CMS_Valdeolivas2024 SN124_A938797_Rep2 epithelial_primary n= 1691 genes= 2000 elapsed= 0.8 s aff_range= 1.169826
+FIT CRC_CMS_Valdeolivas2024 SN84_A120838_Rep1 epithelial_primary n= 328 genes= 2001 elapsed= 0.1 s aff_range= 0.966742
+FIT CRC_CMS_Valdeolivas2024 SN84_A120838_Rep2 epithelial_primary n= 1048 genes= 2001 elapsed= 0.3 s aff_range= 1.130299
+FIT BREAST_Wu2021 1142243F epithelial_primary n= 4784 genes= 2002 elapsed= 2.0 s aff_range= 0.468835
+FIT BREAST_Wu2021 1142243F breast_erbb2_sensitivity n= 4784 genes= 2002 elapsed= 2.0 s aff_range= 0.467697
+FIT BREAST_Wu2021 1160920F epithelial_primary n= 4895 genes= 2001 elapsed= 2.1 s aff_range= 0.855617
+FIT BREAST_Wu2021 1160920F breast_erbb2_sensitivity n= 4895 genes= 2001 elapsed= 2.3 s aff_range= 0.898125
+FIT BREAST_Wu2021 CID4290 epithelial_primary n= 2426 genes= 2002 elapsed= 1.3 s aff_range= 0.138902
+FIT BREAST_Wu2021 CID4290 breast_erbb2_sensitivity n= 2426 genes= 2002 elapsed= 1.3 s aff_range= 0.14514
+FIT BREAST_Wu2021 CID4465 epithelial_primary n= 1211 genes= 2002 elapsed= 0.5 s aff_range= 0.813978
+FIT BREAST_Wu2021 CID4465 breast_erbb2_sensitivity n= 1211 genes= 2002 elapsed= 0.5 s aff_range= 0.798371
+FIT BREAST_Wu2021 CID44971 epithelial_primary n= 1160 genes= 2001 elapsed= 0.4 s aff_range= 0.536389
+FIT BREAST_Wu2021 CID44971 breast_erbb2_sensitivity n= 1160 genes= 2001 elapsed= 0.4 s aff_range= 0.558504
+FIT BREAST_Wu2021 CID4535 epithelial_primary n= 1125 genes= 2002 elapsed= 0.4 s aff_range= 0.975466
+FIT BREAST_Wu2021 CID4535 breast_erbb2_sensitivity n= 1125 genes= 2002 elapsed= 0.4 s aff_range= 0.979842
+SECTION METRICS 2552 rows; calibration 116 rows
+PATIENT METRICS 1848 rows
+CONTRASTS 128 rows
+CROSS COHORT RANGES 32 rows
+DONE 56.3 s

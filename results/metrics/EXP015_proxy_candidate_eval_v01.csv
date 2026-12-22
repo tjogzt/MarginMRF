@@ -1,0 +1,5 @@
+candidate,n_cells,n_positive_P_minus_D_cells,n_positive_P_minus_D_datasets,auc_cell_level,spearman_rho_with_P_minus_D_cell,usable_for_threshold,note
+affinity_range,24,0,0,,0.43478260869565216,False,AUC undefined: no P−D<0 cell (0/24); no threshold can be selected or frozen
+affinity_vector_entropy,24,0,0,,-0.62,False,AUC undefined: no P−D<0 cell (0/24); no threshold can be selected or frozen
+corr_p_marker_score,24,0,0,,0.03652173913043478,False,AUC undefined: no P−D<0 cell (0/24); no threshold can be selected or frozen
+p_bimodality_coefficient,24,0,0,,-0.551304347826087,False,AUC undefined: no P−D<0 cell (0/24); no threshold can be selected or frozen

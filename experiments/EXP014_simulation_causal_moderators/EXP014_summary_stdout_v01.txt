@@ -1,0 +1,22 @@
+wrote flip figure/source (72, 8)
+flip surface (108, 35)
+sign flip summary
+  contrast          factor  n_levels  n_strata  n_strata_with_any_adjacent_sign_change  n_adjacent_sign_changes  n_strata_with_both_positive_and_negative_levels  max_level_span  mean_level_span
+P_minus_D          tau_um         4        27                                       8                       10                                                6        0.295233         0.077283
+P_minus_D score_snr_level         3        36                                      19                       20                                               15        0.336400         0.058992
+P_minus_D        geometry         3        36                                      10                       16                                                6        0.269297         0.047124
+P_minus_D   label_variant         3        36                                      17                       17                                               11        0.512481         0.250193
+D_minus_C          tau_um         4        27                                       7                       11                                                7        0.083113         0.023861
+D_minus_C score_snr_level         3        36                                      26                       26                                               26        0.124487         0.058427
+D_minus_C        geometry         3        36                                       3                        4                                                3        0.021988         0.009704
+D_minus_C   label_variant         3        36                                      10                       12                                               10        0.076971         0.025418
+factor effect
+  contrast          factor  n_levels  eta_squared_cell_means  grand_mean  min_level_mean  max_level_mean                                                                                                              level_means
+P_minus_D          tau_um         4                0.012390    0.076687        0.060759        0.096775           {"25": 0.060759263601487104, "75": 0.06845034683080214, "150": 0.08076259939898643, "300": 0.0967750036084287}
+P_minus_D score_snr_level         3                0.038005    0.076687        0.043110        0.096228                                  {"high": 0.0907223630595323, "medium": 0.09622815992768181, "low": 0.04310988709256416}
+P_minus_D        geometry         3                0.009048    0.076687        0.065400        0.092702                 {"compact": 0.09270157365818986, "infiltrative": 0.06540012130118902, "multifocal": 0.07195871512039938}
+P_minus_D   label_variant         3                0.801735    0.076687       -0.006368        0.231456 {"truth_sign": 0.23145607640304566, "exclude_band_100": 0.004971907766921928, "exclude_band_200": -0.006367574090189338}
+D_minus_C          tau_um         4                0.030839    0.011149        0.003276        0.016030       {"25": 0.0032758226295871223, "75": 0.01029062540935175, "150": 0.015001682244354615, "300": 0.016029752669937482}
+D_minus_C score_snr_level         3                0.692518    0.011149       -0.018405        0.040022                              {"high": -0.018404985954278433, "medium": 0.011830987306473868, "low": 0.04002241086272779}
+D_minus_C        geometry         3                0.003001    0.011149        0.009830        0.013357              {"compact": 0.013356635355139652, "infiltrative": 0.010262101436610944, "multifocal": 0.009829675423172628}
+D_minus_C   label_variant         3                0.033910    0.011149        0.003790        0.015919 {"truth_sign": 0.003790269176673326, "exclude_band_100": 0.013739154923852134, "exclude_band_200": 0.015918988114397768}

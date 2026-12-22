@@ -1,0 +1,130 @@
+{
+  "config_id": "EXP010_config_v01",
+  "experiment_id": "EXP010_external_ingestion_qc",
+  "created": "2026-12-20",
+  "task": "TASK011_external_download_ingestion_qc",
+  "cohort_ids": [
+    "OSCC_Arora2023",
+    "CRC_CMS_Valdeolivas2024",
+    "BREAST_Wu2021"
+  ],
+  "approved_manifest": "results/metrics/TASK010_download_manifest.csv",
+  "approved_manifest_sha256": "a0f1664f191a5088e1e7d058c7da3d1c4110d60a798903be2a8a5fa33c888713",
+  "protocol": "docs/decisions/EXTERNAL_EVALUATION_PROTOCOL_v01.md",
+  "protocol_sha256": "f2bc5b440945305caa2dd269e29105301fde4c349d37d1e4b64964a113edaa99",
+  "amendment": "docs/decisions/EXTERNAL_EVALUATION_PROTOCOL_v01_amendment01_20261220.md",
+  "amendment_sha256": "45e79f5dd56bd16bb2eec05a812401b0fb370de938038415196004cc251ea198",
+  "raw_dirs": {
+    "OSCC_Arora2023": "data/raw/OSCC_Arora2023",
+    "CRC_CMS_Valdeolivas2024": "data/raw/CRC_CMS_Valdeolivas2024",
+    "BREAST_Wu2021": "data/raw/BREAST_Wu2021"
+  },
+  "interim_root": "data/interim/external_v01",
+  "approved_total_bytes": 4486789716,
+  "approved_file_count": 20,
+  "panels": {
+    "epithelial_primary": {
+      "tumour": [
+        "EPCAM",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "CDH1"
+      ],
+      "stromal": [
+        "COL1A1",
+        "COL1A2",
+        "COL3A1",
+        "DCN",
+        "LUM",
+        "PDGFRA",
+        "ACTA2"
+      ]
+    },
+    "breast_erbb2_sensitivity": {
+      "tumour": [
+        "EPCAM",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "CDH1",
+        "ERBB2"
+      ],
+      "stromal": [
+        "COL1A1",
+        "COL1A2",
+        "COL3A1",
+        "DCN",
+        "LUM",
+        "PDGFRA",
+        "ACTA2"
+      ]
+    },
+    "melanoma": {
+      "tumour": [
+        "PMEL",
+        "MLANA",
+        "TYR",
+        "DCT",
+        "MITF",
+        "S100B"
+      ],
+      "stromal": [
+        "COL1A1",
+        "COL1A2",
+        "COL3A1",
+        "DCN",
+        "LUM",
+        "PDGFRA",
+        "ACTA2"
+      ]
+    }
+  },
+  "label_crosswalk_version": "v01",
+  "eligibility_thresholds": {
+    "min_primary_labelled_spots": 100,
+    "min_tumour_spots": 20,
+    "min_non_tumour_spots": 20,
+    "min_primary_boundary_edges": 10
+  },
+  "preprocessing": {
+    "library_size": "sum all genes in count matrix",
+    "transform": "log1p(count/library*10000)",
+    "hvg_top_n": 2000,
+    "hvg_variance_ddof": 0,
+    "retain_present_panel_genes": true,
+    "marker_score": "per-gene z-score across fit spots on log-normalised matrix; mean tumour panel minus mean stromal panel"
+  },
+  "visium_coordinates": {
+    "x_um": "array_col * 50",
+    "y_um": "array_row * 50 * sqrt(3)",
+    "row_pitch_um": 86.6025,
+    "hex_offsets": [
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "outcomes_computed": false
+}

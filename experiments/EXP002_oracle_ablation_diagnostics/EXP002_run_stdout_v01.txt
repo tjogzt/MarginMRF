@@ -1,0 +1,18 @@
+warnings captured: 73800 total
+warnings by category: {'RuntimeWarning': 73800}
+warnings by category and message:
+  24600  RuntimeWarning | divide by zero encountered in matmul
+  24600  RuntimeWarning | invalid value encountered in matmul
+  24600  RuntimeWarning | overflow encountered in matmul
+validated metrics rows: 480
+NaN tau_est_um: 5 NaN tau_est_corrected_um: 5
+n_band<10 rows: 5
+summary rows: 8 overall rows: see file tau diagnostic rows: 16
+metrics: results/metrics/EXP002_ablation_metrics.csv
+summary: results/metrics/EXP002_summary_v01.csv
+summary_overall: results/metrics/EXP002_summary_overall_v01.csv
+tau_diagnostics: results/metrics/EXP002_tau_diagnostics_v01.csv
+warnings_summary: experiments/EXP002_oracle_ablation_diagnostics/EXP002_warnings_v01.csv
+figures: results/figures/main/FigEXP002_example_field_v01 results/figures/main/FigEXP002_paired_auc_diff_v01
+elapsed_seconds: 19.348
+EXP002 complete

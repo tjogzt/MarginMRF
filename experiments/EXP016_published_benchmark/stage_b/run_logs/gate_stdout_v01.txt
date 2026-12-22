@@ -1,0 +1,33 @@
+MODE gate task_pool 3 already_terminal 0 to_run 3 workers 3 timeout 3600
+PROGRESS 1 / 3 status success BREAST_Wu2021__1160920F__SpaGCN__K4 wall_s 7.8631 rss_mb 1281.56 this_run_success 1 failed 0 other 0
+PROGRESS 2 / 3 status success BREAST_Wu2021__1160920F__GraphST__K4 wall_s 124.1172 rss_mb 2981.39 this_run_success 2 failed 0 other 0
+PROGRESS 3 / 3 status success BREAST_Wu2021__1160920F__BayesSpace__K4 wall_s 1285.1934 rss_mb 2084.72 this_run_success 3 failed 0 other 0
+COUNTS {"success": 3}
+DONE_MODE gate {
+  "updated_at": "2026-12-22T03:11:50+08:00",
+  "mode": "gate",
+  "workers_this_run": 3,
+  "planned": 3,
+  "already_terminal_at_start": 0,
+  "completed_this_run": 3,
+  "terminal_total": 3,
+  "expected_total": 228,
+  "status_counts": {
+    "success": 3
+  },
+  "status_by_method": {
+    "BayesSpace": {
+      "success": 1
+    },
+    "SpaGCN": {
+      "success": 1
+    },
+    "GraphST": {
+      "success": 1
+    }
+  },
+  "min_available_gib_this_run": 32.80792236328125,
+  "started_at": "2026-12-22T02:50:24+08:00",
+  "outcome_metrics_computed": false
+}
+GATE_THRESHOLD_FLAGS []

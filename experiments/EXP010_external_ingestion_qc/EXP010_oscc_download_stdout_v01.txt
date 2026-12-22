@@ -1,0 +1,52 @@
+DONE GSE208253_RAW.tar 160829440 143.1 s md5 f74e56c9e119cc832acab48b4207a885
+ALREADY s1_possorted_genome_bam.loom
+ALREADY s2_possorted_genome_bam.loom
+ALREADY s3_possorted_genome_bam.loom
+ALREADY s4_possorted_genome_bam.loom
+ALREADY s5_possorted_genome_bam.loom
+ALREADY s6_possorted_genome_bam.loom
+DONE s7_possorted_genome_bam.loom 29086591 16.1 s md5 b9bb9f931836c12bcd37185cce1ae695
+DONE s8_possorted_genome_bam.loom 31349095 43.4 s md5 14db7fe3ad8813a39ce9fbfa02a087b0
+DONE s9_possorted_genome_bam.loom 35223625 13.5 s md5 31060e6f788da982bcaf7368be9d2481
+DONE s10_possorted_genome_bam.loom 36466733 55.9 s md5 00454280436095892d599ed82f4e0e19
+DONE s11_possorted_genome_bam.loom 19962271 58.5 s md5 7046cb9847364c54e8607fdc3a329692
+DONE s12_possorted_genome_bam.loom 16644652 54.9 s md5 e5a9ce432bd9baaf31e214794d27a892
+DONE sample_1.Robj 9161302 38.0 s md5 e0eb4fbd89d10890896399863a6ecc55
+DONE sample_2.Robj 14728942 20.4 s md5 5bb8d4cb3f804d2b6cb2ee536c16130c
+DONE sample_3.Robj 11036248 22.1 s md5 9b17c4ec299e4280f17fd9ff0838430c
+DONE sample_4.Robj 25653779 63.4 s md5 ecd2a32a6591b6371aa1ba40a043c252
+DONE sample_5.Robj 17776551 73.6 s md5 0e14191da9fc8e5fe11a6facde362b1b
+DONE sample_6.Robj 22951304 39.3 s md5 759066d8aa566faff9fb866abdd5288b
+DONE sample_7.Robj 20986044 81.1 s md5 a9338c54a3bfff38688a581f9331264d
+DONE sample_8.Robj 24650092 52.6 s md5 3d2e2d2277373891f886ca0d6c6c4c16
+DONE sample_9.Robj 27592267 74.8 s md5 543789502c212ed0472d833d68749a26
+DONE sample_10.Robj 28909728 73.3 s md5 efaa4d9c53772582e2bbfab7a00abb64
+DONE sample_11.Robj 18450043 46.4 s md5 66694805c1f21aeec6e8b523d160d325
+DONE sample_12.Robj 16664387 66.2 s md5 17dd79e3bdcb81b174b720c00330c3f0
+ALREADY GSE208253_RAW.tar
+ALREADY s1_possorted_genome_bam.loom
+ALREADY s2_possorted_genome_bam.loom
+ALREADY s3_possorted_genome_bam.loom
+ALREADY s4_possorted_genome_bam.loom
+ALREADY s5_possorted_genome_bam.loom
+ALREADY s6_possorted_genome_bam.loom
+ALREADY s7_possorted_genome_bam.loom
+ALREADY s8_possorted_genome_bam.loom
+ALREADY s9_possorted_genome_bam.loom
+ALREADY s10_possorted_genome_bam.loom
+ALREADY s11_possorted_genome_bam.loom
+ALREADY s12_possorted_genome_bam.loom
+ALREADY sample_1.Robj
+ALREADY sample_2.Robj
+ALREADY sample_3.Robj
+ALREADY sample_4.Robj
+ALREADY sample_5.Robj
+ALREADY sample_6.Robj
+ALREADY sample_7.Robj
+ALREADY sample_8.Robj
+ALREADY sample_9.Robj
+ALREADY sample_10.Robj
+ALREADY sample_11.Robj
+ALREADY sample_12.Robj
+DONE model.Robj 2158509653 23.0 s md5 3b491904d8f60d91796b6fe457e23124
+ALLDONE 23.2 s

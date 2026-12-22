@@ -1,0 +1,8 @@
+relative_path,kind,file_count,bytes,reason
+.pytest_cache,directory,6,19401,unreferenced cache/intermediate
+tests/__pycache__,directory,47,1611883,unreferenced cache/intermediate
+scripts/__pycache__,directory,42,993804,unreferenced cache/intermediate
+src/marginmrf/__pycache__,directory,16,122645,unreferenced cache/intermediate
+_bridge_cancelled_20261220,directory,11,39622,archive of cancelled bridge (not a cache); backup copy retained in backups/pre_reorg_20261222
+experiments/EXP010_external_ingestion_qc/zenodo_chunks_v01,directory,138,573780852,unreferenced cache/intermediate
+experiments/EXP010_external_ingestion_qc/zenodo_chunks_req16_v01,directory,72,1119330377,unreferenced cache/intermediate

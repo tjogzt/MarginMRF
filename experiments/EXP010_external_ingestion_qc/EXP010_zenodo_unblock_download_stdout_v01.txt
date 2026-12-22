@@ -1,0 +1,20 @@
+initial page: 403 Forbidden https://zenodo.org/records/7760264
+waiting restore page 0 正在确认你是不是机器人！
+restore page: Restore access · Zenodo https://zenodo.org/unblock?t=1797775827.sbH8m6-efSLj-KuFXxNwncNVMjP6qwAqEudteJ1ue2s&ref=59cde9484585af13ebf33f0bc4f129c9
+initial page: 403 Forbidden https://zenodo.org/records/7760264
+waiting restore page 0 Loading https://zenodo.org/.within.website/x/cmd/anubis/api/
+restore page: Restore access · Zenodo https://zenodo.org/unblock?t=1797775900.oJDFWFFXb_5jAAhfVtvGet7OB_8ADGC_T0rU1FxraFk&ref=a735336bc4d425afdf5e850cab3a9f13
+restore-link wait failed TimeoutError
+restore text: Restore access to Zenodo |  | Access to Zenodo from your network has been temporarily blocked, because we received an unusually high number of requests from it. This can happen when too many pages or file
+no restore link found
+initial page: 403 Forbidden https://zenodo.org/records/7760264
+waiting restore page 0 正在确认你是不是机器人！
+restore page: Restore access · Zenodo https://zenodo.org/unblock?t=1797775993.Ls8f_vfrV_R9ptR2_rvSz2OdAGtVlh8-ePkTZl3Nxcg&ref=4147fec6ec090f9688d3cb28a6680628
+restore text: Restore access to Zenodo |  | Access to Zenodo from your network has been temporarily blocked, because we received an unusually high number of requests from it. This can happen when too many pages or file
+clicked restore link
+poll 0 403
+poll 5 403
+poll 10 403
+poll 15 403
+poll 20 403
+poll 25 403

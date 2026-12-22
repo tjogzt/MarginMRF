@@ -1,0 +1,16 @@
+{
+  "task": "TASK015_affinity_mismatch_and_cohort_hunt",
+  "experiment": "EXP015_affinity_mismatch",
+  "status": "COMPLETE",
+  "date": "2026-12-21",
+  "n_datasets": 240,
+  "n_fits": 240,
+  "no_iso_fits": true,
+  "config_sha256": "15c36f1f08c2c9cc2d68a709ea9daa53cbf406d9f6696ea3cc0187d809143d2e",
+  "gate_passed": false,
+  "decision": "MISMATCH_MECHANISM_NOT_CONFIRMED__STOP_BRANCH",
+  "proxy_frozen": false,
+  "external_22_check_performed": false,
+  "tests": "56 passed, 111 warnings in 1.36s",
+  "metadata_hunt": "no fully qualifying cohort; GSE284100 strongest pathologist statement but annotation file not found; Zenodo 14620362 accessible manual labels pending pathologist verification"
+}

@@ -1,0 +1,89 @@
+{
+  "config_id": "EXP004_config_v01",
+  "experiment_id": "EXP004_tau_profile",
+  "created": "2026-12-20",
+  "runner": "scripts/13_run_tau_profile_estimators.py",
+  "spacings_um": [
+    50,
+    100,
+    200
+  ],
+  "geometries": [
+    "compact",
+    "infiltrative",
+    "multifocal"
+  ],
+  "tau_true_um": [
+    25,
+    75,
+    150,
+    300
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "extent_um": 1500,
+  "score_mode": "marker",
+  "model": "anisotropic",
+  "fixed_loadings": true,
+  "fixed_loadings_seed": 20261219,
+  "marker_panel_size": 8,
+  "simulation": {
+    "n_genes": 60,
+    "noise": 0.35
+  },
+  "model_params": {
+    "n_domains": 4,
+    "beta0": 0.45,
+    "kappa": 1.5,
+    "lambda_couple": 0.6,
+    "n_iter": 40,
+    "knn_k": 6,
+    "kmeans_n_init": 10,
+    "n_components": 6
+  },
+  "profile_s_max_um": 800,
+  "contour_band_abs_s_true_le_um": 500,
+  "diagnostics": {
+    "band_abs_m_field_lt": 0.35,
+    "min_band_nodes": 10,
+    "amplitude_percentiles": [
+      2,
+      98
+    ]
+  },
+  "estimators": [
+    "v0",
+    "corrected",
+    "profile_mfield",
+    "profile_m0",
+    "profile_true_s"
+  ],
+  "bootstrap": {
+    "n_resamples": 10000,
+    "rng_seed": 0,
+    "ci_level": 0.95,
+    "ci_method": "percentile",
+    "unit": "scenario",
+    "rng_scope": "fresh default_rng(rng_seed) for each spacing x tau x estimator group"
+  },
+  "n_nodes_expected": {
+    "50": 3721,
+    "100": 961,
+    "200": 256
+  },
+  "n_fits": 360,
+  "inferential_status": "descriptive_not_confirmatory",
+  "figure": {
+    "name": "FigEXP004_tau_estimators_v01"
+  }
+}

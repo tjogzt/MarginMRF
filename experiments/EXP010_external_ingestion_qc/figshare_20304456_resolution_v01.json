@@ -1,0 +1,211 @@
+{
+  "doi": "10.6084/m9.figshare.20304456.v1",
+  "article_id": 20304456,
+  "version": 1,
+  "file_count": 25,
+  "total_bytes": 2665483286,
+  "resolved_by": "reader proxy of official Figshare API (direct figshare api/ndownloader from default host IP returned HTTP 403)",
+  "official_api_url": "https://api.figshare.com/v2/articles/20304456",
+  "files": [
+    {
+      "id": 36265971,
+      "name": "s1_possorted_genome_bam.loom",
+      "size": 5988073,
+      "supplied_md5": "3a94df15f7fe149c27ff2d70a43f6dec",
+      "computed_md5": "3a94df15f7fe149c27ff2d70a43f6dec",
+      "download_url": "https://ndownloader.figshare.com/files/36265971"
+    },
+    {
+      "id": 36265974,
+      "name": "s2_possorted_genome_bam.loom",
+      "size": 17461872,
+      "supplied_md5": "24a73094ba5d9ddc3caddccb6ba88cad",
+      "computed_md5": "24a73094ba5d9ddc3caddccb6ba88cad",
+      "download_url": "https://ndownloader.figshare.com/files/36265974"
+    },
+    {
+      "id": 36265977,
+      "name": "s3_possorted_genome_bam.loom",
+      "size": 10468223,
+      "supplied_md5": "4a292f24511446c1524cdbd5cceb0a2d",
+      "computed_md5": "4a292f24511446c1524cdbd5cceb0a2d",
+      "download_url": "https://ndownloader.figshare.com/files/36265977"
+    },
+    {
+      "id": 36265980,
+      "name": "s4_possorted_genome_bam.loom",
+      "size": 14669724,
+      "supplied_md5": "cbed367dbd4e7903c27ac1e69c4cf6a8",
+      "computed_md5": "cbed367dbd4e7903c27ac1e69c4cf6a8",
+      "download_url": "https://ndownloader.figshare.com/files/36265980"
+    },
+    {
+      "id": 36265983,
+      "name": "s5_possorted_genome_bam.loom",
+      "size": 21471234,
+      "supplied_md5": "cf23d6b36cdb9511423b343eca848b70",
+      "computed_md5": "cf23d6b36cdb9511423b343eca848b70",
+      "download_url": "https://ndownloader.figshare.com/files/36265983"
+    },
+    {
+      "id": 36265986,
+      "name": "s6_possorted_genome_bam.loom",
+      "size": 29620853,
+      "supplied_md5": "867f9381377510c1af8ca775b983a178",
+      "computed_md5": "867f9381377510c1af8ca775b983a178",
+      "download_url": "https://ndownloader.figshare.com/files/36265986"
+    },
+    {
+      "id": 36265989,
+      "name": "s7_possorted_genome_bam.loom",
+      "size": 29086591,
+      "supplied_md5": "b9bb9f931836c12bcd37185cce1ae695",
+      "computed_md5": "b9bb9f931836c12bcd37185cce1ae695",
+      "download_url": "https://ndownloader.figshare.com/files/36265989"
+    },
+    {
+      "id": 36265992,
+      "name": "s8_possorted_genome_bam.loom",
+      "size": 31349095,
+      "supplied_md5": "14db7fe3ad8813a39ce9fbfa02a087b0",
+      "computed_md5": "14db7fe3ad8813a39ce9fbfa02a087b0",
+      "download_url": "https://ndownloader.figshare.com/files/36265992"
+    },
+    {
+      "id": 36265995,
+      "name": "s9_possorted_genome_bam.loom",
+      "size": 35223625,
+      "supplied_md5": "31060e6f788da982bcaf7368be9d2481",
+      "computed_md5": "31060e6f788da982bcaf7368be9d2481",
+      "download_url": "https://ndownloader.figshare.com/files/36265995"
+    },
+    {
+      "id": 36265998,
+      "name": "s10_possorted_genome_bam.loom",
+      "size": 36466733,
+      "supplied_md5": "00454280436095892d599ed82f4e0e19",
+      "computed_md5": "00454280436095892d599ed82f4e0e19",
+      "download_url": "https://ndownloader.figshare.com/files/36265998"
+    },
+    {
+      "id": 36266001,
+      "name": "s11_possorted_genome_bam.loom",
+      "size": 19962271,
+      "supplied_md5": "7046cb9847364c54e8607fdc3a329692",
+      "computed_md5": "7046cb9847364c54e8607fdc3a329692",
+      "download_url": "https://ndownloader.figshare.com/files/36266001"
+    },
+    {
+      "id": 36266004,
+      "name": "s12_possorted_genome_bam.loom",
+      "size": 16644652,
+      "supplied_md5": "e5a9ce432bd9baaf31e214794d27a892",
+      "computed_md5": "e5a9ce432bd9baaf31e214794d27a892",
+      "download_url": "https://ndownloader.figshare.com/files/36266004"
+    },
+    {
+      "id": 40178080,
+      "name": "sample_1.Robj",
+      "size": 9161302,
+      "supplied_md5": "e0eb4fbd89d10890896399863a6ecc55",
+      "computed_md5": "e0eb4fbd89d10890896399863a6ecc55",
+      "download_url": "https://ndownloader.figshare.com/files/40178080"
+    },
+    {
+      "id": 40180963,
+      "name": "sample_2.Robj",
+      "size": 14728942,
+      "supplied_md5": "5bb8d4cb3f804d2b6cb2ee536c16130c",
+      "computed_md5": "5bb8d4cb3f804d2b6cb2ee536c16130c",
+      "download_url": "https://ndownloader.figshare.com/files/40180963"
+    },
+    {
+      "id": 40180966,
+      "name": "sample_3.Robj",
+      "size": 11036248,
+      "supplied_md5": "9b17c4ec299e4280f17fd9ff0838430c",
+      "computed_md5": "9b17c4ec299e4280f17fd9ff0838430c",
+      "download_url": "https://ndownloader.figshare.com/files/40180966"
+    },
+    {
+      "id": 40180969,
+      "name": "sample_4.Robj",
+      "size": 25653779,
+      "supplied_md5": "ecd2a32a6591b6371aa1ba40a043c252",
+      "computed_md5": "ecd2a32a6591b6371aa1ba40a043c252",
+      "download_url": "https://ndownloader.figshare.com/files/40180969"
+    },
+    {
+      "id": 40180972,
+      "name": "sample_5.Robj",
+      "size": 17776551,
+      "supplied_md5": "0e14191da9fc8e5fe11a6facde362b1b",
+      "computed_md5": "0e14191da9fc8e5fe11a6facde362b1b",
+      "download_url": "https://ndownloader.figshare.com/files/40180972"
+    },
+    {
+      "id": 40180975,
+      "name": "sample_6.Robj",
+      "size": 22951304,
+      "supplied_md5": "759066d8aa566faff9fb866abdd5288b",
+      "computed_md5": "759066d8aa566faff9fb866abdd5288b",
+      "download_url": "https://ndownloader.figshare.com/files/40180975"
+    },
+    {
+      "id": 40180978,
+      "name": "sample_7.Robj",
+      "size": 20986044,
+      "supplied_md5": "a9338c54a3bfff38688a581f9331264d",
+      "computed_md5": "a9338c54a3bfff38688a581f9331264d",
+      "download_url": "https://ndownloader.figshare.com/files/40180978"
+    },
+    {
+      "id": 40180981,
+      "name": "sample_8.Robj",
+      "size": 24650092,
+      "supplied_md5": "3d2e2d2277373891f886ca0d6c6c4c16",
+      "computed_md5": "3d2e2d2277373891f886ca0d6c6c4c16",
+      "download_url": "https://ndownloader.figshare.com/files/40180981"
+    },
+    {
+      "id": 40180984,
+      "name": "sample_9.Robj",
+      "size": 27592267,
+      "supplied_md5": "543789502c212ed0472d833d68749a26",
+      "computed_md5": "543789502c212ed0472d833d68749a26",
+      "download_url": "https://ndownloader.figshare.com/files/40180984"
+    },
+    {
+      "id": 40180987,
+      "name": "sample_10.Robj",
+      "size": 28909728,
+      "supplied_md5": "efaa4d9c53772582e2bbfab7a00abb64",
+      "computed_md5": "efaa4d9c53772582e2bbfab7a00abb64",
+      "download_url": "https://ndownloader.figshare.com/files/40180987"
+    },
+    {
+      "id": 40180990,
+      "name": "sample_11.Robj",
+      "size": 18450043,
+      "supplied_md5": "66694805c1f21aeec6e8b523d160d325",
+      "computed_md5": "66694805c1f21aeec6e8b523d160d325",
+      "download_url": "https://ndownloader.figshare.com/files/40180990"
+    },
+    {
+      "id": 40180993,
+      "name": "sample_12.Robj",
+      "size": 16664387,
+      "supplied_md5": "17dd79e3bdcb81b174b720c00330c3f0",
+      "computed_md5": "17dd79e3bdcb81b174b720c00330c3f0",
+      "download_url": "https://ndownloader.figshare.com/files/40180993"
+    },
+    {
+      "id": 40687946,
+      "name": "model.Robj",
+      "size": 2158509653,
+      "supplied_md5": "3b491904d8f60d91796b6fe457e23124",
+      "computed_md5": "3b491904d8f60d91796b6fe457e23124",
+      "download_url": "https://ndownloader.figshare.com/files/40687946"
+    }
+  ]
+}

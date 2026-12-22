@@ -1,0 +1,808 @@
+#!/usr/bin/env python3
+# Purpose: Build benchmark claim ledger (analysis script).
+# Author: MarginMRF project team
+# Created: 2026-12-22
+# Inputs: versioned configuration (configs/scientific_constants_v01.json and
+#          experiment configs), previously frozen metrics/metadata files, and
+#          command-line arguments where applicable.
+# Outputs: deterministic metrics, tables, figures or validation receipts written
+#          under the project root; see module docstring and function signatures.
+"""TASK016 claim-evidence ledger: existing-evidence audit only (no new fits/outcomes)."""
+from pathlib import Path
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "manuscript" / "main" / "claim_evidence_ledger_v01.csv"
+ROWS = []
+
+def add(cid, ctype, status, exp, src, claim, estimand, n_units, unit_type, effect, uncertainty, scope,
+        allowed, forbidden, fig):
+    assert status in {"supported", "descriptive_only", "unsupported", "killed"}
+    ROWS.append(dict(claim_id=cid, claim=claim, claim_type=ctype, status=status, evidence_exp=exp,
+                     source_file=src, estimand=estimand, n_units=n_units, unit_type=unit_type,
+                     effect=effect, uncertainty=uncertainty, scope=scope,
+                     allowed_wording=allowed, forbidden_wording=forbidden, figure_or_table=fig))
+
+# ---------------- 1. anisotropic vs isotropic coupling ----------------
+add("ANISO-01", "aniso_vs_iso", "supported", "EXP008",
+    "results/metrics/EXP008_simulation_metrics.csv; results/metrics/EXP008_primary_contrasts.csv",
+    "In the aligned simulation edge-level evaluation, q_aniso improved D_disagreement over q_iso.",
+    "paired q_aniso−q_iso edge AUC, D_disagreement, edge-level grid4 truth", "120", "simulation_dataset",
+    # Patient-level percentile bootstrap with frozen seed and resample count.
+    "D 0.6948 vs 0.5963; Δ +0.0985", "95% bootstrap CI +0.0906 to +0.1067; 120/120 positive",
+    "EXP008 simulation edge-level; 3 geometry × 4 tau × 10 seeds",
+    "anisotropic coupling improved disagreement-based boundary discrimination in the aligned simulation",
+    "anisotropic coupling is universally superior", "Fig2A; SuppTable1")
+add("ANISO-02", "aniso_vs_iso", "supported", "EXP008",
+    "results/metrics/EXP008_simulation_metrics.csv; results/metrics/EXP008_primary_contrasts.csv",
+    "In the aligned simulation edge-level evaluation, q_aniso improved A_affinity_expected over q_iso.",
+    "paired q_aniso−q_iso edge AUC, A_affinity_expected", "120", "simulation_dataset",
+    "A 0.7796 vs 0.7544; Δ +0.0252", "95% CI +0.0220 to +0.0284; 107/120 positive",
+    "EXP008 simulation edge-level; 3 geometry × 4 tau × 10 seeds",
+    "anisotropic coupling improved affinity-state boundary discrimination in the aligned simulation",
+    "anisotropic coupling is universally superior", "Fig2A; SuppTable1")
+add("ANISO-03", "aniso_vs_iso", "supported", "EXP008",
+    "results/metrics/EXP008_simulation_metrics.csv",
+    "In the aligned simulation edge-level evaluation, q_aniso did not improve P_tumour_state over q_iso.",
+    "paired q_aniso−q_iso edge AUC, P_tumour_state", "120", "simulation_dataset",
+    "P 0.9593 vs 0.9618; Δ −0.0024", "41/120 paired datasets positive; no CI reported",
+    "EXP008 simulation edge-level; 3 geometry × 4 tau × 10 seeds",
+    "anisotropic coupling did not improve the product/tumour-state score in simulation",
+    "anisotropic coupling improves all boundary scores", "Fig2A; SuppTable1")
+add("ANISO-04", "aniso_vs_iso", "supported", "EXP008",
+    "results/metrics/EXP008_simulation_metrics.csv",
+    "In the aligned simulation edge-level evaluation, q_aniso improved C_current_product over q_iso.",
+    "paired q_aniso−q_iso edge AUC, C_current_product", "120", "simulation_dataset",
+    "C 0.8268 vs 0.7911; Δ +0.0357", "119/120 paired datasets positive; no CI reported",
+    "EXP008 simulation edge-level; 3 geometry × 4 tau × 10 seeds",
+    "anisotropic coupling improved C in the aligned simulation edge-level analysis",
+    "anisotropic coupling improves C on pathology data", "Fig2A; SuppTable1")
+add("ANISO-05", "aniso_vs_iso", "descriptive_only", "EXP008",
+    "results/metrics/EXP008_simulation_metrics.csv",
+    "Under node-adjacency mean_k6 truth in simulation, q_aniso−q_iso remained positive for D, A and C but negligible for P.",
+    "paired q_aniso−q_iso node-adjacency mean_k6 AUC", "120", "simulation_dataset",
+    "Δ D +0.0289 (118/120), A +0.0185 (116/120), P +0.0011 (94/120), C +0.0190 (117/120)",
+    "no CI reported; 120 paired datasets", "EXP008 simulation node-adjacency mean_k6; no pooling across truth types",
+    "the direction for D/A/C at node mean_k6 resembles the edge-level simulation result",
+    "node aggregation is equivalent to edge AUC", "SuppTable1")
+add("ANISO-06", "aniso_vs_iso", "descriptive_only", "EXP008",
+    "results/metrics/EXP008_her2st_metrics.csv",
+    "At HER2ST edge level (8 annotated sections), q_aniso−q_iso was small and inconsistent across the four scores.",
+    "paired section-level q_aniso−q_iso edge AUC, primary labels", "8", "section",
+    "D +0.0204 (4/8), A +0.0131 (4/8), P +0.0086 (5/8), C +0.0085 (4/8)",
+    "no CI; n=8 sections, descriptive only", "HER2ST edge level, primary labels, 8 annotated sections",
+    "HER2ST edge-level aniso-versus-iso differences were small and not consistently positive (n=8)",
+    "a robust anisotropic advantage is established on HER2ST", "Fig3A; SuppTable2")
+add("ANISO-07", "aniso_vs_iso", "descriptive_only", "EXP011",
+    "results/metrics/EXP011_patient_metrics_v01.csv; experiments/EXP011_external_evaluation/RUN_REPORT.md",
+    "Patient-level external primary-label q_aniso−q_iso differences were positive for D, A and C in all three cohorts; P differences were near zero/mixed.",
+    "patient-mean AUC difference q_aniso−q_iso, epithelial_primary edge", "10 OSCC; 6 CRC; 6 breast S2", "patient (cohort means)",
+    "D +0.0229/+0.0576/+0.0590; A +0.0225/+0.0600/+0.0583; C +0.0151/+0.0183/+0.0434; P +0.0124/−0.0043/+0.0033 (OSCC/CRC/breast S2)",
+    "no CI computed for these aniso−iso contrasts; descriptive patient means", "external epithelial_primary primary labels; 3 cohorts",
+    "in external primary-label cohorts, anisotropic coupling was more consistently positive for D/A/C than for P",
+    "anisotropic coupling was uniformly beneficial for every score", "Fig4A; SuppTable2")
+add("ANISO-08", "aniso_vs_iso", "descriptive_only", "EXP011;EXP013",
+    "results/metrics/EXP011_patient_metrics_v01.csv; results/metrics/EXP013_q_source_summary_v01.csv",
+    "Across the 12 external cohort×label-set groups (including exact alias label sets), q_aniso had higher mean D/A/P/C AUC than q_iso in all groups for D/A/C and in 9/12 for P.",
+    "mean of four patient-mean score AUCs per cohort×label-set", "12 cohort×label-set groups", "cohort×label_set (patient means)",
+    "D +0.016 to +0.062; A +0.020 to +0.060; C +0.013 to +0.058; P −0.007 to +0.015; 9/12 P-positive",
+    "descriptive means; alias label sets (OSCC S2/S3, CRC S3) duplicated primary and are not independent",
+    "EXPO11 eligible external epithelial_primary; all label sets",
+    "q_aniso gave the most consistent improvements for D/A (and C) across external label-set analyses",
+    "q_aniso is best for every score and every label set", "Fig4B; SuppTable2")
+add("ANISO-09", "aniso_vs_iso", "descriptive_only", "EXP006",
+    "results/metrics/EXP006_her2st_pilot_metrics.csv; experiments/EXP006_her2st_pilot/RUN_REPORT.md",
+    "In the HER2ST pilot, anisotropic mean primary boundary AUC was 0.6084 vs isotropic 0.5994; mean difference +0.0089 with only 3/8 sections positive.",
+    "paired section-level primary boundary AUC, anisotropic−isotropic", "8", "section",
+    "aniso 0.6084 vs iso 0.5994; Δ +0.0089; median Δ −0.0079; 3/8 positive",
+    # Patient-level percentile bootstrap with frozen seed and resample count.
+    "no p value/bootstrap; n=8 descriptive", "HER2ST 8 annotated sections, primary invasive-cancer label",
+    "the HER2ST pilot does not show a robust section-level anisotropic advantage",
+    "anisotropic coupling reliably improves boundary AUC in HER2ST", "Fig3A")
+add("ANISO-10", "aniso_vs_iso", "descriptive_only", "EXP011",
+    "results/metrics/EXP011_patient_metrics_v01.csv",
+    "The breast ERBB2 sensitivity panel showed the same directional aniso>iso pattern for D/A/C, with P near zero.",
+    "patient-mean AUC difference q_aniso−q_iso, breast_erbb2_sensitivity panel, 4 cohort×label groups", "10 patients (breast across 4 label-set groups; 6 main S2)", "patient (cohort×label means)",
+    "D +0.048 to +0.056; A +0.033 to +0.054; C +0.018 to +0.053; P −0.009 to +0.011 (3/4 groups positive)",
+    "no CI; descriptive", "breast ERBB2 sensitivity panel, all four label sets; independent n for S2=6",
+    "breast ERBB2-panel results show the same modest directional aniso benefit for D/A/C, not P",
+    "breast ERBB2 panel confirms generalisation", "SuppTable2")
+
+# ---------------- 2. absolute performance and contrasts by cohort ----------------
+add("ABS-01", "absolute_performance", "supported", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv; results/metrics/EXP011_contrasts_v01.csv",
+    "OSCC primary cohort (10 patients, 12 sections): q_aniso edge AUC D 0.6565, A 0.6597, P 0.5735, C 0.6271; A/D exceed C, while P is lower than D.",
+    "patient-mean q_aniso edge AUC; prespecified AUC contrasts", "10 patients / 12 sections", "patient (sections nested)",
+    "D 0.6565, A 0.6597, P 0.5735, C 0.6271; A−C +0.0326 [0.0168,0.0476]; D−C +0.0294 [0.0109,0.0492]; P−D −0.0830 [−0.1457,0.0009]; A−D +0.0032 [−0.0096,0.0163]",
+    # Patient-level percentile bootstrap with frozen seed and resample count.
+    "95% patient bootstrap, seed0, 10000 resamples; signs A−C 9/10, D−C 8/10, P−D 1/10, A−D 6/10",
+    "external OSCC primary, epithelial_primary panel, q_aniso edge-level",
+    "in OSCC primary, A/D exceed C while P is below D; A−D is unresolved",
+    "D/A beat C universally in external cohorts", "Fig4A; Table2; SuppTable1")
+add("ABS-02", "absolute_performance", "supported", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv; results/metrics/EXP011_contrasts_v01.csv",
+    "CRC primary cohort (6 patients, 12 sections): q_aniso edge AUC D 0.6031, A 0.5744, P 0.7055, C 0.6820; P is highest and C exceeds A/D.",
+    "patient-mean q_aniso edge AUC; prespecified AUC contrasts", "6 patients / 12 sections", "patient (sections nested)",
+    "D 0.6031, A 0.5744, P 0.7055, C 0.6820; A−C −0.1077 [−0.1385,−0.0698]; D−C −0.0789 [−0.1198,−0.0460]; P−D +0.1023 [−0.0419,0.2452]; A−D −0.0288 [−0.0516,−0.0030]",
+    # Patient-level percentile bootstrap with frozen seed and resample count.
+    "95% patient bootstrap; signs A−C 0/6, D−C 0/6, P−D 4/6, A−D 1/6",
+    "external CRC primary, epithelial_primary panel, q_aniso edge-level",
+    "in CRC primary, P is highest; C exceeds A and D; P−D CI crosses 0",
+    "the OSCC ordering generalises to CRC", "Fig4A; Table2; SuppTable1")
+add("ABS-03", "absolute_performance", "supported", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv; results/metrics/EXP011_contrasts_v01.csv",
+    "Breast S2 cohort (6 patients, 6 sections): q_aniso edge AUC D 0.5735, A 0.5600, P 0.6501, C 0.5798; P is highest and all prespecified contrasts have CIs crossing 0.",
+    "patient-mean q_aniso edge AUC; prespecified AUC contrasts", "6 patients / 6 sections", "patient (one section each)",
+    "D 0.5735, A 0.5600, P 0.6501, C 0.5798; A−C −0.0197 [−0.0503,0.0097]; D−C −0.0062 [−0.0304,0.0151]; P−D +0.0766 [−0.0219,0.1671]; A−D −0.0135 [−0.0379,0.0118]",
+    # Patient-level percentile bootstrap with frozen seed and resample count.
+    "95% patient bootstrap; signs A−C 2/6, D−C 2/6, P−D 5/6, A−D 2/6; all CIs cross 0",
+    "external breast S2, epithelial_primary panel, tumour-containing vs non-tumour label set, q_aniso edge-level",
+    "in breast S2, P is highest but all prespecified contrasts are uncertain; this is a different estimand from primary-label cohorts",
+    "breast S2 provides confirmatory proof of a score difference", "Fig4A; Table2; SuppTable1")
+add("ABS-04", "absolute_performance", "descriptive_only", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv; results/metrics/EXP011_contrasts_v01.csv",
+    "Breast S2 ERBB2 sensitivity panel: D 0.5694, A 0.5593, P 0.6516, C 0.5740; the ordering matches the epithelial-primary S2 panel.",
+    "patient-mean q_aniso edge AUC; breast_erbb2_sensitivity panel", "6 patients / 6 sections", "patient (one section each)",
+    "D 0.5694, A 0.5593, P 0.6516, C 0.5740; S2 primary-panel values: D 0.5735, A 0.5600, P 0.6501, C 0.5798",
+    "no formal CI transcribed for sensitivity panel; descriptive", "breast S2 breast_erbb2_sensitivity panel, q_aniso edge-level",
+    "ERBB2 sensitivity-panel results are numerically similar to the epithelial-primary S2 panel",
+    "ERBB2 panel validates or invalidates a general ranking", "SuppTable2")
+add("ABS-05", "absolute_performance", "supported", "EXP011",
+    "results/metrics/EXP011_cross_cohort_ranges_v01.csv; experiments/EXP011_external_evaluation/RUN_REPORT.md",
+    "Across cohorts, every primary-label AUC contrast range spans zero: A−C −0.1077 to +0.0326; D−C −0.0789 to +0.0294; P−D −0.0830 to +0.1023; A−D −0.0288 to +0.0032.",
+    "cross-cohort descriptive range of patient-mean contrast (no pooling)", "OSCC 10 + CRC 6 patients; breast primary n=1 excluded", "patient (cohort means)",
+    "A−C range 0.1402; D−C 0.1082; P−D 0.1853; A−D 0.0320; all intervals include 0",
+    "no CI for ranges; descriptive min-max only", "primary-label external cohorts; breast primary excluded from ranges by rule",
+    "no single boundary-score contrast has a consistent sign across primary-label external cohorts",
+    "all cohorts favour the same boundary score", "Fig4A; Table2")
+add("ABS-06", "absolute_performance", "descriptive_only", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv; experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "The CRC S1 sensitivity label set is the exception to C being never top: C AUC 0.6874 exceeds D 0.6018, A 0.5884 and P 0.6350 (6 patients).",
+    "patient-mean q_aniso edge AUC, CRC S1 label set", "6 patients / 12 sections", "patient (sections nested)",
+    "CRC S1: C 0.6874, D 0.6018, A 0.5884, P 0.6350; C is top among D/A/P/C",
+    "descriptive patient mean; no CI for ranking", "external CRC S1 tumour-vs-stroma label set, epithelial_primary panel",
+    "in CRC S1 sensitivity analysis, C was the highest-scoring D/A/P/C construction",
+    "C was never the best construction in any external evaluation", "SuppTable2")
+add("ABS-07", "absolute_performance", "descriptive_only", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv",
+    "Breast primary has n=1 patient (CID4535): D 0.6737, A 0.6765, P 0.6996, C 0.6914; it is single-patient description only.",
+    "patient-mean q_aniso edge AUC, patient-level count n=1", "1 patient / 1 section", "patient",
+    "D 0.6737, A 0.6765, P 0.6996, C 0.6914; A−C −0.0149; D−C −0.0176; P−D +0.0259; A−D +0.0027",
+    "single-patient descriptive; no inference", "breast primary label set; n=1 patient",
+    "breast primary is reported as a single-patient descriptive anchor only",
+    "breast primary is cohort-level evidence", "Table2")
+add("ABS-08", "absolute_performance", "supported", "EXP011;EXP013",
+    "results/metrics/EXP011_contrasts_v01.csv; experiments/EXP011_external_evaluation/RUN_REPORT.md",
+    "AUPRC contrasts largely track AUC direction, but with small numbers (3 primary-panel discordant cells all in breast n=1/n=2 or a tiny OSCC S1 A−D).",
+    "AUPRC contrast concordance across 48 primary-panel score×cohort cells", "48 score×cohort×label cells; 116 external sections", "cell (not independent)",
+    "AUC/AUPRC direction concordant in 45/48 primary-panel cells (57/64 including ERBB2)",
+    "descriptive concordance only; no test", "EXP011 external epithelial_primary panel and ERBB2 panel",
+    "AUPRC changes largely track AUC changes with noted exceptions",
+    "AUPRC independently validates the ranking", "SuppTable2")
+add("ABS-09", "absolute_performance", "supported", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv; experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "The highest-scoring D/A/P/C construction differs by external cohort: A in OSCC primary, P in CRC primary and breast S2, while CRC S1 (sensitivity) has C highest.",
+    "argmax D/A/P/C patient-mean q_aniso edge AUC", "3 main patient-level cohorts (10/6/6) plus label sets", "patient (cohort means)",
+    "OSCC primary best A 0.6597; CRC primary best P 0.7055; breast S2 best P 0.6501; CRC S1 exception C 0.6874",
+    "descriptive ranking; no test/winner selection", "external q_aniso edge-level patient means; epithelial_primary unless noted",
+    "the top boundary-score construction varies across cohorts and label sets",
+    "one boundary score is universally best", "Fig4A; Table2")
+
+# ---------------- 3. scoped C-never-best claim ----------------
+add("CBEST-01", "scope_claim", "supported", "EXP011;EXP013;EXP008",
+    "results/metrics/EXP013_absolute_values_v01.csv; results/metrics/EXP008_her2st_metrics.csv",
+    "Within the three main patient-level external primary/S2 analyses (OSCC primary n=10, CRC primary n=6, breast S2 n=6), C was never the top D/A/P/C construction; among HER2ST mean edge/node analyses C was also never top within any label_set×aggregation cell.",
+    "argmax of patient-mean q_aniso edge AUC among D/A/P/C; HER2ST mean q_aniso edge/node AUC", "3 main cohorts; 12 HER2ST label_set×level×aggregation mean cells", "patient (cohort means); section mean",
+    "OSCC best A; CRC primary and breast S2 best P. HER2ST: C never argmax in 12/12 mean cells (best A in 11, D max_k6 in 1).",
+    "descriptive ranking; n=8 HER2ST sections; no test", "primary-label external cohorts (3 main) and HER2ST primary/sensitivity mean metrics only",
+    "C was not the best-scoring construction in the main primary-label external cohort analyses or in HER2ST mean analyses",
+    "C was never best across all external label sets or all aggregation cells", "Fig4A; Fig3A")
+add("CBEST-02", "scope_claim", "killed", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv",
+    "The unrestricted statement that C was never the best boundary score in external evaluations is false: in CRC S1, C AUC 0.6874 is the highest D/A/P/C value.",
+    "argmax D/A/P/C patient-mean q_aniso edge AUC in all 16 absolute-value cohort×label×panel rows", "16 external row cells (aliases/single-patient included)", "row (patient-mean AUC)",
+    "C is top in CRC S1 (0.6874 > D 0.6018, A 0.5884, P 0.6350); C top in 1/16 rows",
+    "descriptive; aliases and n=1 rows included; no test", "all 16 external absolute-value rows",
+    "C was not the best construction in the pre-specified primary/S2 analyses and HER2ST, but not in every sensitivity analysis",
+    "C was never best in any external evaluation", "Table2; SuppTable2")
+add("CBEST-03", "scope_claim", "killed", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv; results/metrics/EXP007_her2st_baselines_summary.csv",
+    "A 'C is always dominated by another boundary-score construction' claim is not supported: in CRC S1 C is top among D/A/P/C, although baselines still beat it.",
+    "best D/A/P/C vs baseline comparisons by cohort×label set", "16 external rows; 8 HER2ST sections", "row (patient-mean AUC) / section",
+    "CRC S1: C top among D/A/P/C but marker gradient 0.7391 and m_field gradient 0.7412 exceed it; in 3 CRC epithelial-primary rows baselines exceed all D/A/P/C",
+    "descriptive; no test", "external absolute rows and HER2ST baseline summary",
+    "C was sometimes best among D/A/P/C but still below simple gradient baselines in CRC S1",
+    "C was never competitive with baselines", "Fig4A; SuppTable2")
+
+# ---------------- 4. baselines ----------------
+add("BASE-01", "baseline_comparison", "descriptive_only", "EXP007",
+    "results/metrics/EXP007_her2st_baselines_summary.csv; experiments/EXP007_her2st_baselines/RUN_REPORT.md",
+    "On HER2ST primary boundary AUC, simple marker-gradient and neighbour-contrast baselines were below anisotropic MarginMRF (0.5370, 0.5308 vs 0.6084; n=8).",
+    "mean section-level primary boundary AUC across 8 annotated sections, same spots/truth", "8", "section",
+    "marker_gradient 0.5370; neighbour_contrast 0.5308; smoothed_gradient 0.5602; GMM2 0.5865; KMeans4 0.5927; anisotropic 0.6084",
+    "n=8 descriptive; no p values or CI", "HER2ST primary label; 8 annotated sections; all methods same spots/edges",
+    "simple benchmarks were below anisotropic MarginMRF on HER2ST primary boundary AUC (n=8, descriptive)",
+    "simple baselines prove boundary-score superiority or generalisation", "Fig3B")
+add("BASE-02", "baseline_comparison", "descriptive_only", "EXP007",
+    "results/metrics/EXP007_her2st_baselines_summary.csv",
+    "Pure q_aniso edge domain disagreement was 0.6144 vs anisotropic 0.6084 on HER2ST (mean +0.0060, median +0.0004, 4/8 positive): a descriptive tie, not a benchmark win.",
+    "paired section-level primary boundary AUC difference method−anisotropic", "8", "section",
+    "pure D 0.6144; aniso 0.6084; mean diff +0.0060; 4/8 positive; AUPRC 0.3032 vs 0.2835",
+    "n=8 descriptive; no p value/CI", "HER2ST primary label; same 8 annotated sections",
+    "pure edge domain disagreement was a descriptive tie and not a superior replacement",
+    "pure domain disagreement is the winner", "Fig3B")
+add("BASE-03", "baseline_comparison", "supported", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv",
+    "In three CRC epithelial-primary rows (primary, S1, S3), marker-score or m_field gradients exceeded every D/A/P/C value.",
+    "max baseline AUC vs max D/A/P/C patient-mean q_aniso edge AUC", "3 cohort×label rows; 6 patients each", "patient (cohort means)",
+    "CRC primary baseline max 0.729 vs DAPC max 0.7055; CRC S1 0.7412 vs 0.6874; CRC S3 0.729 vs 0.7055",
+    "descriptive; no CI/formal test", "external CRC epithelial_primary rows; primary/S1/S3 labels",
+    "gradient baselines can beat all D/A/P/C constructions in CRC primary and S1/S3 external analyses",
+    "D/A/P/C models are always better than simple gradients", "Fig4B; Table2")
+add("BASE-04", "baseline_comparison", "supported", "EXP011;EXP013",
+    "results/metrics/EXP013_absolute_values_v01.csv",
+    "Baseline performance is cohort-dependent: in OSCC primary both gradients (0.532/0.537) were below all D/A/P/C, whereas CRC primary baselines exceeded all of them.",
+    "marker-score gradient and m_field_q_aniso gradient patient-mean AUC vs D/A/P/C", "3 main cohorts: 10/6/6 patients", "patient (cohort means)",
+    "OSCC primary baseline max 0.5375 vs DAPC max 0.6597; CRC primary max 0.7289 vs DAPC max 0.7055; breast S2 max 0.5756 vs P 0.6501",
+    "descriptive; no CI/test", "external epithelial_primary primary/S2 analyses",
+    "baseline competitiveness is cohort-dependent and cannot be assumed",
+    "baselines uniformly beat or lose to boundary-score constructions", "Fig4B; Table2")
+
+# ---------------- 5. HER2ST pilot and baseline evidence ----------------
+add("HER-01", "her2st_pilot", "descriptive_only", "EXP006",
+    "results/metrics/EXP006_her2st_pilot_metrics.csv; experiments/EXP006_her2st_pilot/RUN_REPORT.md",
+    "The HER2ST pilot included 8 pathologist-annotated sections (of 36) with 3,481 labelled evaluation spots, 1,758 primary-positive spots and 759 primary boundary-truth spots.",
+    "annotated HER2ST sections and primary-label evaluation counts", "8 annotated sections of 36; 3,481 spots", "section and spot",
+    "8 annotated sections; 3,481 labelled spots; 1,758 primary positive; 759 primary boundary_true; 8 annotated sections vs 36 total sections",
+    "descriptive inventory; one annotated section per patient assumed in registry n_patients=8", "HER2ST pilot evaluation set",
+    "HER2ST evidence is limited to 8 annotated sections; it is not 36 independent validation sections",
+    "HER2ST provides 36 validation sections", "Table1; Fig3")
+add("HER-02", "her2st_pilot", "descriptive_only", "EXP006",
+    "results/metrics/EXP006_her2st_pilot_metrics.csv",
+    "In HER2ST, tumour AUC was essentially equal between models (0.6727 vs 0.6722); sensitivity boundary AUC 0.6214 vs 0.6093 (mean difference +0.0121, 4/8 positive).",
+    "mean section-level tumour AUC and sensitivity boundary AUC, 8 annotated sections", "8", "section",
+    "tumor AUC aniso 0.6727 vs iso 0.6722; sensitivity boundary AUC 0.6214 vs 0.6093; mean diff +0.0121; 4/8 positive",
+    "descriptive n=8; no CI/p", "HER2ST 8 annotated sections; sensitivity label = invasive + cancer in situ",
+    "HER2ST tumour AUC is essentially equal between anisotropic and isotropic models",
+    "anisotropic coupling markedly improves tumour-state ranking", "Fig3A")
+add("HER-03", "her2st_pilot", "descriptive_only", "EXP006",
+    "results/metrics/EXP006_her2st_pilot_metrics.csv; experiments/EXP006_her2st_pilot/RUN_REPORT.md",
+    "HER2ST has heterogeneous per-section boundary prevalence and label composition; H1 has primary boundary_true 52/613 (8.5%), primary positive 90/613 (14.7%), and aniso boundary AUC 0.5030.",
+    "section-level boundary prevalence and AUC in 8 annotated sections", "8", "section",
+    "primary boundary_true range 31–195 per section; prevalence range 8.5%–33.2%; H1 aniso 0.5030/iso 0.4062; in-situ-rich outlier",
+    "descriptive n=8; cannot causally attribute H1", "HER2ST 8 annotated sections; primary label",
+    "HER2ST sections differ strongly in boundary prevalence and label composition; H1 is a low-prevalence outlier",
+    "section-level differences are caused by a specific biological mechanism", "Fig3A; SuppTable2")
+add("HER-04", "her2st_pilot", "descriptive_only", "EXP006",
+    "results/metrics/EXP006_her2st_pilot_metrics.csv; experiments/EXP006_her2st_pilot/RUN_REPORT.md",
+    "The HER2ST apparent tau profile median was 139.17 µm (range 6.47–230.53) at 200 µm array spacing; it is an apparent width, not a calibrated physical margin width.",
+    "tau_profile_um, all 36 HER2ST sections; anisotropic and isotropic similar", "36 sections (8 annotated)", "section",
+    "median 139.17 µm (range 6.47–230.53), spacing 200 µm; v0 median 977 µm and 70/72 >800 µm",
+    "descriptive; no ground-truth width", "HER2ST all 36 sections; 200 µm ST spacing",
+    "HER2ST tau values are apparent widths at 200 µm spacing and are not physical margin widths",
+    "HER2ST confirms a conserved physical boundary width", "SuppFig1; SuppTable3")
+
+# ---------------- 6. simulation factorial ----------------
+add("SIM-01", "simulation_factorial", "supported", "EXP008",
+    "results/metrics/EXP008_simulation_metrics.csv; results/metrics/EXP008_primary_contrasts.csv",
+    "In simulation edge-level q_aniso, mean AUC ordering was P 0.9593 > C 0.8268 > A 0.7796 > D 0.6948.",
+    "edge-level mean AUC, 120 datasets, q_aniso, all four constructions", "120", "simulation_dataset",
+    "P 0.9593; C 0.8268; A 0.7796; D 0.6948",
+    "descriptive mean across 120 aligned simulation datasets; no ci in this summary row", "EXP008 simulation edge-level, primary estimand; 3 geometry × 4 tau × 10 seeds",
+    "in the aligned simulation edge-level evaluation, P and C were the strongest constructions",
+    "this simulation ordering implies real-cohort superiority", "Fig2A; SuppTable1")
+add("SIM-02", "simulation_factorial", "supported", "EXP008",
+    "results/metrics/EXP008_primary_contrasts.csv",
+    "In q_aniso simulation edge-level, the current multiplier improved over D (D−C −0.1320), and affinity-state scores improved over D (A−D +0.0849; P−D +0.2646).",
+    "paired AUC contrasts, q_aniso edge-level, 120 datasets", "120", "simulation_dataset",
+    "D−C −0.1320; A−D +0.0849; P−D +0.2646",
+    "95% CIs: D−C −0.1386 to −0.1252; A−D 0.0810 to 0.0890; P−D 0.2478 to 0.2815; all 120/120 positive",
+    "EXP008 simulation edge-level q_aniso; paired by geometry/tau/seed",
+    "the simulation estimand strongly favours C over D and P over D",
+    "the C multiplier advantage is intrinsic to pathology boundary inference", "Fig2B; SuppTable1")
+add("SIM-03", "simulation_factorial", "descriptive_only", "EXP008",
+    "results/metrics/EXP008_simulation_metrics.csv",
+    "The best q source in simulation depends on the score: q_aniso best for D, q_init best for A and C, with q_init D very weak (0.3757).",
+    "edge-level mean AUC by q_source × edge_score", "3 q sources × 4 scores × 120 datasets", "simulation_dataset",
+    "D: q_aniso 0.6948, q_iso 0.5963, q_init 0.3757; A: q_init 0.8497 > q_aniso 0.7796 > q_iso 0.7544; C: q_init 0.8662 > q_aniso 0.8268 > q_iso 0.7911; P: q_init 0.9672 > q_aniso 0.9593 > q_iso 0.9618",
+    "descriptive means; q_aniso−q_iso CIs available for D/A in SuppTable1", "EXP008 simulation edge-level, 120 datasets per q source",
+    "q-source superiority is score-dependent; q_init is not uniformly worse or better",
+    "q_aniso is the best q source for every score", "SuppTable1")
+add("SIM-04", "simulation_factorial", "descriptive_only", "EXP008",
+    "results/metrics/EXP008_primary_contrasts.csv",
+    "In simulation node-adjacency truth, max_k6 aggregation improved D (max_k6−mean_k6 +0.0263) and A (+0.0193) modestly but not C (+0.0001, CI crosses 0); or_grid4 was worse than mean_k6 for D/A/C.",
+    "paired AUC aggregation contrasts, q_aniso node-adjacency truth", "120", "simulation_dataset",
+    "max_k6−mean_k6: D +0.0263, A +0.0193, C +0.0001; or_grid4−mean_k6: D −0.0059, A −0.0070, C −0.0105",
+    "95% CIs: D max +0.0221 to +0.0303; A max +0.0170 to +0.0215; C max −0.0027 to +0.0030",
+    "EXP008 simulation node-adjacency; mean_k6 reference; q_aniso",
+    "aggregation affects D/A modestly and depends on the aggregation rule; C is insensitive to k6 aggregation",
+    "a universally optimal aggregation exists", "SuppTable1")
+add("SIM-05", "simulation_factorial", "supported", "EXP008",
+    "results/metrics/EXP008_primary_contrasts.csv",
+    "The simulation edge-level ordering did not transport to HER2ST: D−C was −0.1320 in simulation but +0.0215 on HER2ST; P−D was +0.2646 in simulation but −0.0467 on HER2ST.",
+    "paired AUC contrast in EXP008 simulation vs HER2ST 8-section descriptive mean", "120 datasets vs 8 sections", "simulation_dataset / section",
+    "sim D−C −0.1320, HER2ST D−C +0.0215 (7/8 positive); sim P−D +0.2646, HER2ST P−D −0.0467",
+    "simulation 95% CI; HER2ST n=8 descriptive; no CI", "EXP008 simulation vs HER2ST primary edge-level; q_aniso",
+    "simulation-to-HER2ST transfer changed the sign of the key D−C and P−D contrasts",
+    "HER2ST confirms the simulation hierarchy", "Fig2A; Fig3A")
+add("SIM-06", "simulation_factorial", "supported", "EXP008",
+    "experiments/EXP008_boundary_score_factorial/EXP008_advancement_gate_v01.csv; experiments/EXP008_boundary_score_factorial/RUN_REPORT.md",
+    "Of 60 prespecified q_source×edge_score×aggregation combinations, 25 improved simulation edge-level mean AUC by ≥0.01, 20 also passed tau strata, and 0/60 passed all four advancement gates including HER2ST.",
+    "prespecified advancement gate counts", "60 candidate cells", "candidate (aggregation×score×q source)",
+    "25/60 simulation-improved; 20/60 tau-passed; 0/60 advancement_pass",
+    "gate counts only; no p values", "EXP008 60-cell factorial; q_aniso C mean_k6 comparator",
+    "no redesign candidate advanced from the factorial screen",
+    "a candidate boundary score was discovered or validated", "SuppTable1")
+add("SIM-07", "simulation_factorial", "descriptive_only", "EXP008",
+    "results/metrics/EXP008_simulation_metrics.csv; experiments/EXP008_boundary_score_factorial/RUN_REPORT.md",
+    "Node-band truth (abs distance ≤ spacing) and node-adjacency truth are different estimands with different AUC scales; they must not be pooled.",
+    "boundary estimand comparison, simulation node adjacency vs node band", "120", "simulation_dataset",
+    "The report documents higher overall AUC for node band than adjacency; no cross-estimand pooling; both are stored under separate truth labels",
+    "descriptive; no single pooled estimate reported", "EXP008 simulation; band and adjacency truths stored separately",
+    "boundary estimand choice changes the AUC level and must be stated explicitly",
+    "node-band and node-adjacency results are interchangeable", "SuppTable1")
+add("SIM-08", "simulation_factorial", "descriptive_only", "EXP009",
+    "results/metrics/EXP009_primary_contrasts.csv; experiments/EXP009_simulation_transportability/RUN_REPORT.md",
+    "The EXP009 13-regime transportability experiment showed that simulation ordering is not a single-factor phenomenon: weak quality reversed D−C, independent domains reversed P−D, and only combined_weak_independent reversed both.",
+    "q_aniso edge-level contrast means across 13 regimes × 120 datasets", "1560 datasets; 3120 fits", "simulation_dataset",
+    "quality_weak D−C +0.0167; independent Voronoi P−D −0.0758; combined_weak_independent D−C +0.0388, P−D −0.0528",
+    # Patient-level percentile bootstrap with frozen seed and resample count.
+    "95% bootstrap CIs for overall contrasts; no p-values", "EXP009 13 regimes; 3 geometry × 4 tau × 10 seeds; fixed loadings",
+    "transportability failure is multifactorial in simulation and no single mechanism is sufficient",
+    "a single mechanism explains all simulation-to-external ordering changes", "Fig2C; SuppTable1")
+add("SIM-09", "simulation_factorial", "descriptive_only", "EXP009",
+    "experiments/EXP009_simulation_transportability/RUN_REPORT.md; results/metrics/EXP009_calibration_diagnostics.csv",
+    "The EXP009 score-quality ladder (marker AUC 1.000 → 0.805) did not reach the HER2ST marker tumour AUC of 0.6479; the quality contrast is a strong-to-moderately-weak range only.",
+    "score tumour AUC calibration range across quality λ levels", "120 datasets per regime", "simulation_dataset",
+    "quality λ 0/0.6/1.2/2.0 gave score tumour AUC 1.000/0.988/0.915/0.805; HER2ST reference 0.6479",
+    "descriptive calibration means; no test", "EXP009 quality regimes vs HER2ST calibration reference",
+    "EXP009 tests a strong-to-moderately-weak score-quality range and does not fully cover the HER2ST weak score regime",
+    "EXP009 fully reproduced the HER2ST score-quality regime", "SuppTable1")
+
+# ---------------- 7. tau estimation / width ----------------
+add("TAU-01", "tau_estimation", "supported", "EXP001",
+    "results/metrics/EXP001_simulation_metrics.csv; experiments/EXP001_simulation_width_recovery/RUN_REPORT.md",
+    "The original tau estimator showed large positive bias at 100 µm spacing: anisotropic mean 109.1 µm (n=35 finite; range 62.8–140.1) and one insufficient-band NaN.",
+    "tau_est_um − tau_true_um by model; 72 fits", "36 anisotropic + 36 isotropic fits", "fit (3 geometry×4 tau×3 seeds; model)",
+    "aniso mean bias +109.1 µm, isotropic +111.4 µm; aniso bias range +62.8 to +140.1; 1/72 tau NaN (insufficient band)",
+    "descriptive; no CI; no ground-truth-free calibration", "EXP001 simulation at 100 µm spacing; seeds 0–2, 3 geometries, 4 tau",
+    "the original tau estimator is positively biased at 100 µm spacing; it is not an unbiased width estimator",
+    "the simulation shows unbiased boundary-width recovery", "SuppFig1; SuppTable3")
+add("TAU-02", "tau_estimation", "supported", "EXP002",
+    "results/metrics/EXP002_summary_overall_v01.csv; experiments/EXP002_oracle_ablation_diagnostics/RUN_REPORT.md",
+    "Under pc1 score input the tau bias is much larger than under oracle score input: overall 219.52 vs 108.48 µm (v0, anisotropic); amplitude correction leaves residual +189.54 vs +90.34 µm.",
+    "mean tau bias (tau_est−tau_true), v0 and amplitude-corrected, anisotropic overall 120 fits", "120", "simulation_dataset",
+    "pc1 v0 +219.52; oracle v0 +108.48; pc1 corrected +189.54; oracle corrected +90.34",
+    "descriptive mean; 5/480 NaN", "EXP002 pc1 vs oracle, 100 µm spacing, 120 paired scenarios per score mode",
+    "tau bias is score-input dependent and amplitude correction does not remove it",
+    "amplitude correction yields a calibrated tau estimator", "SuppTable3")
+add("TAU-03", "tau_estimation", "supported", "EXP003",
+    "results/metrics/EXP003_summary_overall_v01.csv; experiments/EXP003_score_construction/RUN_REPORT.md",
+    "With marker score input, the original tau bias falls to 53.59 µm (corrected 41.64) and per-tau v0 bias is 101.9/68.4/34.7/9.4 µm; corrected residual at tau=300 is −9.1 µm.",
+    "anisotropic tau bias by score input; 120 fits per score mode", "120 per score mode", "simulation_dataset",
+    "marker v0 +53.59, corrected +41.64; per-tau marker v0 +101.9/+68.4/+34.7/+9.4; corrected +91.0/+58.4/+26.2/−9.1",
+    "descriptive means; 0 NaN for marker", "EXP003 fixed-loading simulation; 3 geometry × 4 tau × 10 seeds",
+    "marker score reduces tau bias but leaves a substantial residual bias; the estimator is not calibrated",
+    "marker input removes tau bias", "SuppFig1; SuppTable3")
+add("TAU-04", "tau_estimation", "supported", "EXP004",
+    "results/metrics/EXP004_summary_v01.csv; experiments/EXP004_tau_profile/RUN_REPORT.md",
+    "The profile_mfield tau estimator at 100 µm spacing had per-tau signed bias +39.08, +16.41, −11.74, −69.08 µm (overall −6.33 due to cancellation); it is not globally better than v0.",
+    "tau bias by spacing×tau for profile_mfield, anisotropic; 30 fits per cell", "360 fits; 30 per spacing×tau", "simulation_dataset",
+    "taup50: 17.59; tau75: 16.41; tau150: −11.74; tau300: −69.08; overall −6.33",
+    "descriptive means; no p; 0/360 profile NaN", "EXP004 50/100/200 µm spacing; 3 geometry×4 tau×10 seeds; fixed loadings, marker score",
+    "profile_mfield reduces low-tau bias but has systematic high-tau bias and is not a calibrated unbiased width estimator",
+    "the tau profile estimator provides an unbiased physical margin width", "SuppFig1; SuppTable3")
+add("TAU-05", "tau_estimation", "supported", "EXP006;EXP004",
+    "results/metrics/EXP006_her2st_pilot_metrics.csv; experiments/EXP006_her2st_pilot/RUN_REPORT.md",
+    "HER2ST apparent tau_profile median is 139.17 µm (range 6.47–230.53) at 200 µm spacing; EXP004 shows large spacing/tau-dependent tau bias.",
+    "tau_profile_um over 36 HER2ST sections; simulation tau bias at 200 µm spacing", "36 sections (8 annotated)", "section",
+    "HER2ST tau median 139.17 µm, range 6.47–230.53; v0 median 977 µm (70/72 >800)",
+    "no ground-truth width; descriptive", "HER2ST 200 µm array spacing; all 36 sections",
+    "HER2ST tau estimates are apparent widths at 200 µm spacing and cannot be read as physical boundary widths",
+    "HER2ST provides a calibrated physical boundary width", "SuppFig1; SuppTable3")
+add("TAU-06", "width_claim", "killed", "EXP001;EXP003;EXP004;EXP006",
+    "experiments/EXP004_tau_profile/RUN_REPORT.md; experiments/EXP006_her2st_pilot/RUN_REPORT.md",
+    "A claim of conserved boundary width across cancers is not supported: tau estimators are biased and spacing-dependent in simulation, and HER2ST apparent widths are variable with no ground-truth width.",
+    "tau recovery/bias and HER2ST apparent widths", "simulation 360–480 fits; HER2ST 36 sections", "simulation_dataset / section",
+    "bias ranges from +109 µm (EXP001) to −69 µm at tau300 (EXP004); HER2ST apparent range 6.47–230.53 µm; no cross-cancer test",
+    "no test; no calibrated width data", "all available tau/width evidence",
+    "boundary-width claims are exploratory and cannot be written as conserved physical margin width",
+    "the data demonstrate a conserved boundary width across cancers", "SuppFig1; SuppTable3")
+add("TAU-07", "width_claim", "unsupported", "EXP001;EXP004;EXP006",
+    "results/metrics/EXP001_simulation_metrics.csv; results/metrics/EXP004_summary_v01.csv",
+    "A calibrated absolute boundary-width estimate with known accuracy is not supported: the observed estimators have bias, the simulation has no independent width gold standard, and HER2ST has no width annotation.",
+    "calibrated physical margin-width accuracy", "simulation fits; HER2ST 36 sections", "simulation_dataset / section",
+    "no calibration/in-vivo width reference exists; all tau bias metrics show non-zero bias",
+    "missing ground truth; cannot quantify accuracy", "all tau analyses",
+    "tau is reported as an apparent estimator with stated bias, not a calibrated physical width",
+    "tau is a calibrated physical measurement of margin width", "SuppFig1")
+
+# ---------------- 8. score-input construction ----------------
+add("SCORE-01", "score_input_construction", "supported", "EXP003",
+    "results/metrics/EXP003_summary_overall_v01.csv; experiments/EXP003_score_construction/RUN_REPORT.md",
+    "In EXP003 simulation (960 fits), mean boundary AUC differed strongly by input score: marker 0.9356, oracle 0.8979, pc_selected 0.7840, pc1 0.7635 (anisotropic overall).",
+    "mean boundary AUC by score_mode, anisotropic overall; 120 datasets per score input", "120 per score_mode; 960 fits", "simulation_dataset",
+    "aniso: oracle 0.8979, pc1 0.7635, marker 0.9356, pc_selected 0.7840; iso: 0.8823/0.7459/0.9232/0.7687",
+    "descriptive paired means; 5/960 NaN all in oracle infiltrative tau25", "EXP003 fixed-loading simulation 3 geometry×4 tau×10 seeds; 4 score modes",
+    "boundary AUC in simulation depends strongly on the input score construction; marker score outperformed the oracle malignant_score",
+    "marker score is intrinsically best or generalises to external cohorts", "SuppFig3")
+add("SCORE-02", "score_input_construction", "supported", "EXP003",
+    "results/metrics/EXP003_summary_overall_v01.csv",
+    "Anisotropic coupling was positive in all four score modes (mean paired AUC differences 0.0124–0.0176; all 95% CIs >0; fraction positive 93.3–100%).",
+    "paired aniso−iso boundary AUC by score input", "120 per score mode", "simulation_dataset",
+    "oracle +0.0155; pc1 +0.0176; marker +0.0124; pc_selected +0.0153",
+    "95% CIs: oracle 0.0139–0.0170; pc1 0.0157–0.0195; marker 0.0115–0.0133; pc_selected 0.0137–0.0170",
+    "EXP003 simulation, 4 score modes; no external score-mode comparison",
+    "anisotropic coupling was positive across the four simulation score inputs",
+    "the same score-mode ordering applies to external pathology cohorts", "SuppFig3")
+add("SCORE-03", "score_input_construction", "unsupported", "EXP003",
+    "experiments/EXP003_score_construction/RUN_REPORT.md",
+    "No external evaluation of the oracle/pc1/pc_selected score inputs exists; only the marker score was taken into external cohorts, so no cross-score-mode transportability conclusion is possible.",
+    "cross-score-mode external evaluation", "n/a (no external non-marker score fit)", "not evaluated",
+    "EXP003 compared 4 modes only in simulation; external EXP011 used marker scores only",
+    "missing evidence; no external score-mode comparison", "simulation-to-external score-input transportability",
+    "score-input transportability remains a limitation; external claims are specific to marker-score inputs",
+    "we showed the optimal input score generalises across cohorts", "Fig2; SuppFig3")
+
+# ---------------- 9. marker panels ----------------
+add("PANEL-01", "panel_robustness", "supported", "EXP005",
+    "results/metrics/EXP005_summary_v01.csv; experiments/EXP005_marker_robustness/RUN_REPORT.md",
+    "Across 8 prespecified marker-panel/noise conditions (1920 fits), anisotropic boundary AUC stayed above isotropic (paired diffs +0.0092 to +0.0197) and all mean tau profiles stayed monotone.",
+    "boundary AUC pair difference and tau profile across 8 conditions ×120 scenarios", "120 scenarios per condition; 1920 fits", "simulation_dataset",
+    "AIC aniso range 0.8770–0.9356; iso 0.8656–0.9232; paired diff +0.0092 to +0.0197; AUC loss 0.0069–0.0586",
+    # Patient-level percentile bootstrap with frozen seed and resample count.
+    "95% bootstrap CIs for paired differences all >0; no p values", "EXP005 fixed-loading simulation; 8 marker/noise conditions",
+    "the anisotropic boundary AUC advantage survived all 8 prespecified marker/noise robustness conditions in simulation",
+    "panel robustness guarantees external transfer", "SuppFig2; SuppTable4")
+add("PANEL-02", "panel_robustness", "supported", "EXP005",
+    "experiments/EXP005_marker_robustness/RUN_REPORT.md; results/metrics/EXP005_summary_v01.csv",
+    "Single-axis degradation hurt AUC most for noise070 (loss 0.0344) and 4-gene panels (k4 loss 0.0251; k2 0.0237); combined degradation gave 0.8770 vs baseline 0.9356 (loss 0.0586).",
+    "anisotropic mean AUC loss versus baseline by condition", "120 scenarios per condition", "simulation_dataset",
+    "losses: k2 0.0237; k4 0.0251; contam25 0.0069; contam50 0.0230; noise035 0.0119; noise070 0.0344; combined 0.0586",
+    "descriptive; same 120 scenarios; no test", "EXP005 8 conditions, simulation marker/noise",
+    "marker panel size and added expression noise degrade simulation boundary AUC, with combined degradation strongest",
+    "the panel robustness experiment establishes the true real-data panel sensitivity", "SuppFig2; SuppTable4")
+add("PANEL-03", "panel_robustness", "descriptive_only", "EXP011;EXP013",
+    "results/metrics/EXP013_her2st_panel_comparison_v01.csv; experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "On HER2ST re-scoring, changing from the original HER2ST panel to external epithelial_primary or BB ERBB2 sensitivity panels changed mean D/A/P/C AUC by −0.0099/−0.0087 (primary label) and ERBB2 vs external primary by +0.0011/+0.0050; panels had small average effects.",
+    "mean section AUC differences across 3 panels, 8 HER2ST sections", "8 sections × 3 panels", "section",
+    "external primary − original: −0.0099 (primary label), −0.0111 (sensitivity); ERBB2 − external primary: +0.0011 (primary), +0.0050 (sensitivity)",
+    "descriptive; no CI; panel-specific baselines not recomputed for new panels", "HER2ST reference re-scoring; 3 panels; original EXP008 gate only for original panel",
+    "HER2ST panel changes had small average effects in this re-scoring, but panel choice is not a validated invariance",
+    "marker-panel choice has no effect on external performance", "SuppTable4")
+add("PANEL-04", "panel_robustness", "killed", "EXP006;EXP011",
+    "experiments/EXP006_her2st_pilot/RUN_REPORT.md; experiments/EXP011_external_evaluation/RUN_REPORT.md",
+    "An ERBB2-driven or ERBB2-only marker claim is not supported: no ERBB2-only score was run, ERBB2 sensitivity panel effects were small and numerical, and the breast-specific panel was one sensitivity check.",
+    "ERBB2-only/ERBB2-driven contribution to boundary performance", "HER2ST 8 sections; breast S2 6 patients", "section / patient",
+    "ERBB2 sensitivity panel difference vs external primary +0.0011 (HER2ST); no ERBB2-only fit/comparison exists",
+    "missing; no ERBB2-only experiment", "HER2ST and breast ERBB2 sensitivity panel only",
+    "ERBB2 was tested only as a sensitivity-panel addition; no ERBB2-specific mechanism claim is supported",
+    "ERBB2 is necessary or drives the marker-score boundary signal", "SuppTable4")
+
+# ---------------- 10. EXP009 transportability ----------------
+add("TRANSPORT-01", "transportability", "descriptive_only", "EXP009",
+    "results/metrics/EXP009_primary_contrasts.csv; experiments/EXP009_simulation_transportability/RUN_REPORT.md",
+    "Only the combined weak independent regime reversed both simulation contrasts: D−C +0.0388 (95% CI 0.0312–0.0463; 83.3% positive) and P−D −0.0528 (−0.0715 to −0.0346; 42.5% positive).",
+    "q_aniso edge AUC contrast and interaction vs baseline, 120 paired datasets", "120", "simulation_dataset",
+    "combined_weak_independent D−C +0.0388; P−D −0.0528; interactions +0.1449 and −0.2819",
+    # Patient-level percentile bootstrap with frozen seed and resample count.
+    "95% bootstrap CI; 10,000 resamples; no p values", "EXP009 13-regime transportability simulation; 3 geometry×4 tau×10 seeds",
+    "a combined weak-score, independent-domain, realistic-expression regime can reverse both simulation contrasts",
+    "a single isolated mechanism was sufficient for the full reversal", "Fig2C; SuppTable1")
+add("TRANSPORT-02", "transportability", "descriptive_only", "EXP009",
+    "results/metrics/EXP009_primary_contrasts.csv; experiments/EXP009_simulation_transportability/RUN_REPORT.md",
+    "Single regimes reversed one contrast only or attenuated: quality_weak/veryweak reversed D−C, independent Voronoi reversed P−D, annotation_smooth/spacing_200 attenuated both, expression_realism did not help.",
+    "contrast means and interactions vs baseline by regime", "120 per regime; 13 regimes", "simulation_dataset",
+    "quality_weak D−C +0.0167, P−D +0.2701; quality_veryweak D−C +0.0365, P−D +0.2170; independent Voronoi P−D −0.0758, D−C −0.0557; annotation_smooth P−D +0.1304, D−C −0.0395; spacing_200 P−D +0.1313, D−C −0.0832",
+    "95% overall interaction CIs reported in EXP009; no p values", "EXP009 13-regime simulation",
+    "the simulation transportability failure is multifactorial rather than caused by one isolated factor",
+    "the 13-regime analysis identified one dominant mechanism", "Fig2C; SuppTable1")
+add("TRANSPORT-03", "transportability", "supported", "EXP009",
+    "experiments/EXP009_simulation_transportability/RUN_REPORT.md",
+    "No boundary-score candidate was advanced from EXP009, and no single-factor ordering reversal was observed; the result is a construction/label/resolution dependency rather than a winner.",
+    "prespecified mechanism interpretation and advancement decision", "13 regimes ×120 datasets", "simulation_dataset",
+    "no single mechanism achieved full reversal; combined weak independent reversed both; no candidate advanced",
+    "descriptive; no p values", "EXP009 13 regimes, q_aniso edge AUC, baseline comparator",
+    "the transportability evidence is descriptive and does not identify a single mechanism or winner",
+    "EXP009 provides a validated causal mechanism for external heterogeneity", "Fig2C; SuppTable1")
+add("TRANSPORT-04", "transportability", "supported", "EXP009",
+    "results/metrics/EXP009_calibration_diagnostics.csv; experiments/EXP009_simulation_transportability/RUN_REPORT.md",
+    "The EXP009 quality ladder did not reach the HER2ST marker-score weakness (simulation score AUC 0.805 at lowest λ vs HER2ST 0.6479); score-quality conclusions are limited to the tested range.",
+    "score tumour AUC calibration across quality λ levels", "120 per regime", "simulation_dataset",
+    "quality λ 0/0.6/1.2/2.0 score tumour AUC 1.000/0.988/0.915/0.805; HER2ST 0.6479",
+    "descriptive calibration means; no test", "EXP009 quality regimes vs HER2ST marker reference",
+    "the simulation quality range is stronger than the HER2ST weak-score regime; do not over-generalise the quality result",
+    "EXP009 simulated the full HER2ST score-quality range", "SuppTable1")
+
+# ---------------- 11. moderator ----------------
+add("MOD-01", "moderator", "supported", "EXP013",
+    "results/metrics/EXP013_moderator_spearman_v01.csv; experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "The score-AUC moderator hypothesis was not supported in the 22 external patients: pooled Spearman (score tumour AUC vs P−D) −0.072 (p=0.751); vs D−C −0.313 (p=0.156).",
+    "Spearman correlation of patient-level marker_score_tumour_auc with patient contrast; 22 pooled rows", "22 patients", "patient (pooled mixes label sets)",
+    "P−D rho −0.0717, p=0.7511; D−C rho −0.3134, p=0.1556; A−C −0.2411 p=.2797; A−D .1598 p=.4775",
+    "two-sided unadjusted p; no multiplicity; hypothesis-generating only", "22 composed patients: OSCC primary10 + CRC primary6 + breast S2 6",
+    "the score-AUC moderator hypothesis was not supported in the post-hoc 22-patient analysis",
+    "score AUC predicts which cohort has higher P−D or D−C", "Fig5A; SuppTable5")
+add("MOD-02", "moderator", "supported", "EXP013",
+    "results/metrics/EXP013_moderator_sign_groups_v01.csv; experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "Score-AUC sign groups did not separate: P−D positive/negative groups had median score AUC 0.699 vs 0.731; D−C groups 0.709 vs 0.745 (n=22).",
+    "median score tumour AUC by contrast sign group", "22 patients", "patient",
+    "P−D group medians 0.699 vs 0.731; D−C 0.709 vs 0.745",
+    "descriptive medians; unadjusted p context from MOD-01", "22-patient external pool; no formal test here",
+    "score AUC did not show a clear sign-group separation for either contrast",
+    "score AUC separates positive from negative contrast cohorts", "Fig5A")
+add("MOD-03", "moderator", "supported", "EXP013",
+    "results/metrics/EXP013_moderator_spearman_v01.csv; experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "Within-cohort score-AUC correlations were all small and non-significant (all p≥0.40, n=10/6/6); exploratory other-moderator correlations were not confirmatory and were not selected.",
+    "within-cohort Spearman for marker score AUC vs contrasts and other moderators", "10 OSCC; 6 CRC; 6 breast S2", "patient (within cohort)",
+    "OSCC P−D rho .079 p=.829; CRC P−D −.429 p=.397; breast P−D −.257 p=.623; no prespecified confirmatory moderator surfaced",
+    "unadjusted two-sided p; 80-row moderator grid; exploratory; multiple comparisons unaddressed", "EXP013 exploratory moderator analysis; no formal inference",
+    "no moderator finding is confirmatory; the score-AUC hypothesis was not supported",
+    "a moderator was confirmed or found for clinical use", "Fig5A; SuppTable5")
+add("MOD-04", "moderator", "descriptive_only", "EXP013",
+    "results/metrics/EXP013_moderator_spearman_v01.csv",
+    "Exploratory moderator correlations can be large (e.g. CRC n=6 affinity_range vs A−C rho −1.00) but are post-hoc, unadjusted, and do not establish a moderator.",
+    "all moderator×contrast correlations across pooled/within-cohort scopes", "80 rows; n=22/10/6/6", "patient (exploratory)",
+    "largest absolute rho: within-cohort affinity_range vs A−C CRC n=6 rho −1.00; no multiplicity adjustment; no validation",
+    "unadjusted; exploratory; small n; not confirmatory", "EXP013 post-hoc moderator grid; not for inference",
+    "other moderator correlations are hypothesis-generating only and cannot be claimed as findings",
+    "a specific other moderator is established or is a basis for validation", "SuppTable5")
+add("MOD-05", "moderator", "killed", "EXP013",
+    "experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "Any claim that score AUC explains P failure is not supported by the external data: pooled correlations were small and non-significant, and all were post-hoc.",
+    "moderator claim for score-AUC vs P−D/D−C", "22 patients", "patient (pooled mixed label sets)",
+    "rho vs P−D −0.072 (p=.751); vs D−C −0.313 (p=.156); sign groups overlap",
+    "exploratory; no multiple-testing correction; no confirmation", "EXP013 post-hoc 22 patients",
+    "the score-AUC moderation hypothesis failed and must not be presented as a mechanism",
+    "score AUC explains the P−D or D−C heterogeneity", "Fig5A; SuppTable5")
+
+# ---------------- 12. EXP014 ----------------
+add("EXP14-01", "simulation_moderator", "descriptive_only", "EXP014",
+    "results/metrics/EXP014_factorial_metrics_wide_v01.csv; experiments/EXP014_simulation_causal_moderators/RUN_REPORT.md",
+    "In EXP014 truth-sign q_aniso, P−D averaged +0.231 and was positive in 350/360 datasets; P−D fell to +0.005 (band100) and −0.006 (band200), but band variants were near-ceiling.",
+    "edge AUC mean by label_variant, 360 datasets", "360", "simulation_dataset",
+    "truth: D .708, A .790, P .939, C .704, P−D +.231; band100: D .962,A .985,P .967,C .948, P−D +.005; band200: D 1.000,A 1.000,P .994,C .984, P−D −.006",
+    "descriptive; 360 datasets ×3 label variants; no CI in this row", "EXP014 3 geometry×4 tau×3 SNR×10 seeds; q_aniso Delaunay truth-sign edges",
+    "the truth-sign simulation had large P advantage and almost never a P failure; band exclusion made all scores near-perfect",
+    "band exclusion demonstrates that mixed-label removal creates P advantage", "Fig5B; SuppTable1")
+add("EXP14-02", "simulation_moderator", "supported", "EXP014",
+    "results/metrics/EXP014_factor_effect_v01.csv; results/metrics/EXP014_sign_flip_summary_v01.csv",
+    "In EXP014 simulation, tau was not the main sign-flip factor: cell-mean eta² for tau was 0.012 (P−D) and 0.031 (D−C); sign-flip strata were 8/27 and 7/27.",
+    "one-way eta² of 108 cell means; sign-flip strata counts", "108 cell means", "simulation cell",
+    "P−D: label_variant eta² .802, SNR .038, tau .012, geometry .009; D−C: SNR .693, label .034, tau .031, geometry .003; tau sign-flip strata 8/27 and 7/27",
+    "descriptive; no formal test; cell mean sign", "EXP014 108 cell means; fixed other factors for flip counts",
+    "tau was not the primary moderator or sign-flip driver in EXP014",
+    "tau is the main switch controlling P−D or D−C sign", "Fig5B; SuppTable1")
+add("EXP14-03", "simulation_moderator", "supported", "EXP014",
+    "results/metrics/EXP014_factor_effect_v01.csv; results/metrics/EXP014_flip_surface_v01.csv",
+    "In EXP014, score SNR was the main sign-flip factor for D−C: mean D−C was −0.018 (high), +0.012 (medium), +0.040 (low), with eta² 0.693 and sign changes in 26/36 strata.",
+    "cell-mean D−C by score SNR level; eta²", "108 cell means", "simulation cell",
+    "D−C high −0.018, medium +0.012, low +0.040; eta² .693; sign flips 26/36 strata; P−D high .091, medium .096, low .043",
+    "descriptive; no formal test", "EXP014 score SNR levels λ=.6/1.2/2.0; 3 geometry×4 tau",
+    "in EXP014 simulation, score SNR drove a D−C sign reversal from high to low SNR",
+    "this simulation SNR effect validates an external score-quality mechanism", "Fig5B; SuppTable1")
+add("EXP14-04", "simulation_moderator", "descriptive_only", "EXP014",
+    "results/metrics/EXP014_factorial_metrics_wide_v01.csv; experiments/EXP014_simulation_causal_moderators/RUN_REPORT.md",
+    "Expanding the label variant to band-exclusion produced widespread AUC ceiling: 206/360 band100 and 357/360 band200 datasets had at least one D/A/P/C AUC equal to 1; 180 band200 datasets had P−D exactly 0.",
+    "counts of AUC=1 and P−D ties by label variant", "360 datasets per variant", "simulation_dataset",
+    "band100: 206 datasets with max D/A/P/C AUC=1; band200: 357; P−D exactly0 in 180 band200 and 0 truth-sign datasets",
+    "descriptive count; ceiling invalidates mechanism interpretation", "EXP014 label variants; 360 datasets per variant",
+    "the band-excluded label variants suffer ceiling effects and their contrast means are not interpretable as a structural mechanism",
+    "the label-variant contrast is evidence that mixed-band exclusion creates P advantage", "Fig5B")
+add("EXP14-05", "simulation_moderator", "supported", "EXP014",
+    "results/metrics/EXP014_factor_effect_v01.csv",
+    "Geometry had little effect on EXP014 sign behavior: eta² 0.009 for P−D and 0.003 for D−C.",
+    "one-way eta² of 108 cell means by geometry", "108 cell means", "simulation cell",
+    "geometry eta² P−D .009, D−C .003; cell-mean ranges exist in EXP014_flip_surface_v01.csv",
+    "descriptive; no formal test", "EXP014 3 geometry levels×4 tau×3 SNR×3 label variants",
+    "geometry was a weak factor for EXP014 simulation contrasts",
+    "geometry is a major determinant of boundary-score sign", "SuppTable1")
+add("EXP14-06", "simulation_moderator", "killed", "EXP014",
+    "results/metrics/EXP014_factor_effect_v01.csv; results/metrics/EXP014_flip_surface_v01.csv",
+    "A structural mechanism claim based on label-variant eta² 0.802 is not supported because of ceiling saturation and because P−D was positive in 350/360 truth-sign datasets.",
+    "mechanistic interpretation of label-variant eta²", "108 cell means; 360 datasets", "simulation cell",
+    "label-variant eta² .802 but band100/band200 max D/A/P/C AUC=1 in 206/357 of 360 datasets; P−D truth 350/360 positive",
+    "ceiling/saturation invalidates percentage-scale interpretation; descriptive only", "EXP014 label-variant factorial",
+    "label-variant differences are dominated by ceiling artefacts and cannot be claimed as mechanism",
+    "mixed-band exclusion explains P advantage structurally", "Fig5B")
+add("EXP14-07", "simulation_moderator", "supported", "EXP014",
+    "experiments/EXP014_simulation_causal_moderators/RUN_REPORT.md; results/metrics/EXP014_factor_effect_v01.csv",
+    "Because tau was not the main flip factor, the EXP014 proxy branch was not entered: no gradient/score proxy or threshold was frozen and the 22 patients were not rechecked.",
+    "prespecified branch decision", "0 external checks", "decision record",
+    "condition_met=false; proxy_frozen=false; external_22_check.performed=false",
+    "not applicable (no threshold/proxy chosen)", "EXP014 simulation-only branch; no external check",
+    "EXP014 did not freeze a score-gradient/AUC proxy or validate it in the 22 patients",
+    "a simulation-derived proxy was frozen and confirmed externally", "SuppTable5")
+
+# ---------------- 13. EXP015 ----------------
+add("EXP15-01", "affinity_mismatch", "supported", "EXP015",
+    "results/metrics/EXP015_mismatch_metrics_v01.csv; results/metrics/EXP015_mismatch_cell_summary_v01.csv",
+    "In EXP015 the pooled cell-mean P−D declined monotonically from 0.1959 to 0.1678 but never crossed zero; 0/24 cell means and 0/240 datasets had P−D<0 (min cell mean 0.1408).",
+    "mean P−D AUC by delta score-SD; 240 datasets", "240 datasets; 24 cell means", "simulation_dataset",
+    "P−D: .1959→.1886→.1779→.1678; min cell mean .1408; min dataset .0106; 0/240 negative; 5/6 cell curves monotone",
+    "descriptive means; prespecified gate; no CI", "EXP015 3 geometry×4 delta×2 edge fractions×10 seeds",
+    "the affinity-mismatch simulation did not reproduce P−D inversion; the gate failed",
+    "affinity mismatch confirms the P failure mechanism in simulation", "Fig5C")
+add("EXP15-02", "affinity_mismatch", "supported", "EXP015",
+    "results/metrics/EXP015_mismatch_metrics_v01.csv; results/metrics/EXP015_prespecified_gate_v01.json",
+    "D absolute AUC was essentially unchanged by delta (0.763→0.768; max cell Δ=0.0084), while A rose 0.817→0.840 and stayed between D and P in all 24 cells.",
+    "pooled mean D/A/P AUC by delta; cell-level D<A<P check", "240 datasets; 24 cell means", "simulation_dataset",
+    "D .7634→.7682→.7679; A .8166→.8402; P .9592→.9357; 24/24 cells D<A<P; max cell |ΔD|=0.0084",
+    "descriptive; gate checks in EXP015_prespecified_gate_v01.json", "EXP015 240 datasets; truth-sign Delaunay edges",
+    "D was stable and A remained intermediate while P−D declined; the full mechanism gate still failed on the sign reversal",
+    "D and A prove the mismatch mechanism", "Fig5C")
+add("EXP15-03", "affinity_mismatch", "supported", "EXP015",
+    "experiments/EXP015_affinity_mismatch/EXP015_prespecified_gate_v01.json; experiments/EXP015_affinity_mismatch/EXP015_proxy_freeze_v01.json",
+    "The EXP015 prespecified mismatch gate failed; no proxy threshold was frozen and no 22-patient check was performed.",
+    "prespecified gate and proxy decision", "240 datasets / 24 cells", "simulation_dataset",
+    "gate_passed=false; decision=MISMATCH_MECHANISM_NOT_CONFIRMED__STOP_BRANCH; proxy_frozen=false; external_22_check_performed=false",
+    "not applicable; gate logic only", "EXP015 after TASK014 acceptance; no external cohort use for this branch",
+    "the affinity-mismatch branch failed its gate; the manuscript stops at the null result and does not claim proof of mechanism",
+    "affinity mismatch is confirmed or falsified", "Fig5C")
+add("EXP15-04", "affinity_mismatch", "descriptive_only", "EXP015",
+    "experiments/EXP015_affinity_mismatch/RUN_REPORT.md",
+    "The failure to flip P−D is a null simulation result, not a falsification of the real OSCC mechanism: edge mean score fell below stroma by delta=1.5 (−0.942 vs −0.346) but learned K=4 edge-cluster affinity did not fully invert.",
+    "post-hoc design diagnosis; edge score and affinity diagnostics", "240 datasets; 24 cells", "simulation_dataset",
+    "delta=1.5 mean edge score −0.942 vs stroma −0.346; edge-cluster affinity −0.041→−0.186; P AUC .936; score tumour AUC .912→.782",
+    "descriptive; no formal test", "EXP015 operationalization at K=4 q_aniso; truth-sign only",
+    "the EXP015 operationalization did not fully create affinity ranking inversion; the real OSCC pEMT hypothesis remains unconfirmed, not disproven",
+    "the simulated null falsifies the affinity-mismatch hypothesis in OSCC", "Fig5C")
+add("EXP15-05", "affinity_mismatch", "descriptive_only", "EXP015",
+    "results/metrics/EXP015_proxy_candidate_eval_v01.csv; experiments/EXP015_affinity_mismatch/EXP015_proxy_freeze_v01.json",
+    "All four label-free proxy candidates were computed, but no binary AUC for P−D<0 is defined because there were zero positive P−D<0 cells; no threshold could be selected or frozen.",
+    "cell-level proxy evaluation against P−D<0", "24 cell means; 240 datasets", "cell",
+    "0/24 cells and 0/240 datasets P−D<0; AUC undefined for affinity_range, affinity_vector_entropy, corr_p_marker_score, p_bimodality_coefficient; Spearman descriptive −.620 to .435",
+    "AUC undefined (no positive class); no threshold", "EXP015 proxy candidates; no external check",
+    "proxy candidate evaluation was inconclusive by design because the gate failed; no proxy should be frozen",
+    "a label-free proxy for P−D was discovered", "Fig5C")
+add("EXP15-06", "affinity_mismatch", "killed", "EXP014;EXP015",
+    "experiments/EXP014_simulation_causal_moderators/RUN_REPORT.md; experiments/EXP015_affinity_mismatch/RUN_REPORT.md",
+    "The hypothesis that affinity mismatch explains P failure is not established by the current simulation: EXP014 truth-sign P−D was +0.231 with 350/360 positive datasets, and EXP015's later mismatch scan failed its prespecified gate.",
+    "combined evidence across EXP014 and EXP015", "360 + 240 simulation datasets", "simulation_dataset",
+    "EXP014 truth P−D mean +.231 (350/360 positive); EXP015 pooled P−D .196→.168 with 0/24 cell means below zero",
+    "descriptive; no proof from simulation", "EXP014/EXP015 simulations only; not an OSCC experimental test",
+    "the simulation evidence does not support a mechanistic claim that affinity mismatch explains P failure",
+    "affinity mismatch is established as the cause of P failure", "Fig5B; Fig5C")
+
+# ---------------- 14. post-hoc affinity range ----------------
+add("POSTHOC-01", "posthoc_descriptive", "descriptive_only", "EXP015",
+    "results/metrics/EXP015_affinity_range_posthoc_v01.csv",
+    "Post-hoc patient-level median affinity range was 0.621 for OSCC (n=10), 0.701 for CRC (n=6) and 0.675 for breast S2 (n=6); ranges overlap.",
+    "patient-level median affinity_range from EXP011 moderator roster", "22 patients", "patient",
+    "medians OSCC 0.621, CRC 0.701, breast S2 0.675; min-max ranges overlap across all three cohorts",
+    "post-hoc descriptive; no test; no p value", "EXP011 22-patient roster; no confounder adjustment",
+    "affinity range is descriptively similar/mixed across cohorts and is not a validated proxy",
+    "affinity range separates cohorts or revives the proxy hypothesis", "SuppTable5")
+add("POSTHOC-02", "posthoc_descriptive", "descriptive_only", "EXP015",
+    "results/metrics/EXP015_affinity_range_posthoc_v01.csv",
+    "Post-hoc section-level median affinity range was 0.607 (OSCC primary, 12 sections), 0.639 (CRC primary, 12) and 0.675 (breast S2, 6).",
+    "section-level median affinity_range from EXP011 calibration, cohort-defining label sets", "30 sections", "section",
+    "medians OSCC .607; CRC .639; breast .675",
+    "post-hoc descriptive; no test; n=12/12/6", "EXP011 calibration cohort-defining label sets only",
+    "section-level affinity-range medians are similar regardless of inference unit",
+    "the section-level and patient-level summaries differ materially or prove a trend", "SuppTable5")
+add("POSTHOC-03", "posthoc_descriptive", "killed", "EXP015",
+    "results/metrics/EXP015_affinity_range_posthoc_v01.csv; experiments/EXP015_affinity_mismatch/EXP015_proxy_freeze_v01.json",
+    "Affinity-range cohort differences cannot revive the proxy: they are post-hoc descriptive, distributions overlap, no test was performed, and no proxy threshold was frozen.",
+    "affinity range as candidate proxy", "22 patients; 30 sections", "patient / section",
+    "OSCC median .621 vs CRC .701 vs breast .675; overlap; no test; no threshold",
+    "no formal comparison; post-hoc descriptive only", "EXP015 C post-hoc section; not confirmation",
+    "affinity-range directions are descriptive context only and cannot be used to claim a validated proxy",
+    "affinity range is a validated cohort-level proxy", "SuppTable5")
+
+# ---------------- 15. q_init and aggregation ----------------
+add("QINIT-01", "q_source", "supported", "EXP013",
+    "results/metrics/EXP013_q_source_summary_v01.csv",
+    "Across 16 external cohort×label×panel rows, the mean D/A/P/C AUC averaged higher for q_aniso than q_iso and q_init; q_aniso had the highest four-score mean in all 16 rows.",
+    "mean of four D/A/P/C patient-mean AUCs by q_source", "16 cohort×label×panel rows; 116 sections", "cohort×label×panel",
+    "q_aniso mean DAPC 0.6306 vs q_iso 0.6053 vs q_init 0.6019; q_aniso best 16/16; 45/48 per-score cells >q_iso; 39/48 >q_init",
+    "descriptive; no CI or test", "EXP011 external epithelial_primary + ERBB2 panels, all label sets",
+    "q_aniso had the highest average D/A/P/C performance in the external analyses",
+    "q_aniso is better for every score and every label set", "Fig4B; SuppTable2")
+add("QINIT-02", "q_source", "supported", "EXP013",
+    "results/metrics/EXP013_q_source_summary_v01.csv; experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "q_init was not uniformly worse: in CRC primary it exceeded q_aniso for C (0.723 vs 0.682) and P (0.732 vs 0.705).",
+    "patient-mean AUC by q_source in CRC primary", "6 patients", "patient (cohort means)",
+    "CRC primary q_init C 0.723 vs q_aniso 0.682; q_init P 0.732 vs q_aniso 0.705",
+    "descriptive; no CI/test", "external CRC primary, epithelial_primary panel",
+    "q_init showed score-specific exceptions and cannot be dismissed as uniformly worse than q_aniso",
+    "q_aniso dominates q_init for every score and cohort", "Fig4B; SuppTable2")
+add("QINIT-03", "q_source", "descriptive_only", "EXP008",
+    "results/metrics/EXP008_simulation_metrics.csv",
+    "In simulation q_init was the best q source for A (0.8497) and C (0.8662) but weak for D (0.3757); q_aniso was best for D (0.6948); q_source superiority is score-dependent.",
+    "simulation edge-level mean AUC by q_source×score", "120 datasets", "simulation_dataset",
+    "D q_aniso .6948 vs q_iso .5963 vs q_init .3757; A q_init .8497 > q_aniso .7796; C q_init .8662 > q_aniso .8268; q_aniso−q_init A −.0701, D +.3190",
+    "95% CIs in EXP008 primary contrasts; no p", "EXP008 simulation edge-level, q_aniso/q_iso/q_init",
+    "no single q source is best for all boundary-score constructions; q_init is a diagnostic competitor, not a universal choice",
+    "q_init is always worse or always better than q_aniso", "SuppTable1")
+add("QINIT-04", "q_source", "supported", "EXP008;EXP013",
+    "results/metrics/EXP008_primary_contrasts.csv; results/metrics/EXP013_q_source_summary_v01.csv",
+    "Aggregation and q-source choices change D/A performance but not C uniformly: simulation max_k6 improved D/A modestly; external q_aniso mean was higher but score-specific exceptions exist.",
+    "aggregation and q-source effects across simulation/external", "120 simulation datasets; 16 external rows", "simulation_dataset / cohort×label×panel",
+    "max_k6−mean_k6 D +.0263, A +.0193, C +.0001; external q_aniso overall .6306 vs q_iso .6053 vs q_init .6019; q_init exceptions in CRC primary",
+    "descriptive; no unified formal model", "EXP008 simulation and EXP013 external q-source table",
+    "aggregation and q-source choices are part of boundary-score construction and do not have one universal optimum",
+    "aggregation is irrelevant or a single q source wins everywhere", "SuppTable1; SuppTable2")
+add("QINIT-05", "q_source", "killed", "EXP008;EXP013",
+    "results/metrics/EXP008_primary_contrasts.csv; results/metrics/EXP013_q_source_summary_v01.csv",
+    "No claim that q_aniso or q_init is a universally optimal posterior source is supported: q_init can beat q_aniso on specific scores, while q_aniso is most consistent overall.",
+    "universal q-source winner claim", "120 sim datasets; 16 external rows", "simulation_dataset / cohort×label×panel",
+    "score-dependent exceptions exist; no universal optimum",
+    "descriptive; no formal test", "EXP008 simulation and EXP013 external q-source summaries",
+    "q-source choice interacts with boundary-score construction; do not claim a universal q-source winner",
+    "one q source is universally best for all outcomes", "SuppTable1; SuppTable2")
+
+# ---------------- 16. forbidden terms / scope claims ----------------
+add("WORD-01", "killed_language", "killed", "all",
+    "src/marginmrf/01_marginmrf_mean_field_model.py; src/marginmrf/02_boundary_score_constructions.py; experiments/EXP008_boundary_score_factorial/RUN_REPORT.md",
+    "The model is not a learnable GNN/HMRF-GNN: it uses a fixed standardize-SVD6-two-round-k6-smoothing encoder, fixed KMeans4 initialization, and fixed mean-field MRF message passing with no trainable parameters.",
+    "model architecture claim", "n/a", "architecture",
+    "01_marginmrf_mean_field_model.py: fixed SVD/neighbour smoothing; KMeans n_init10; fixed beta0 .45 kappa1.5 lambda .6 n_iter40; no loss/optimizer/training",
+    "code inspection; no training loop exists", "all MarginMRF analyses",
+    "describe as a fixed-encoder, KMeans-initialized mean-field MRF prototype",
+    "learnable HMRF-GNN; GNN; trained end-to-end", "Table1; Methods")
+add("WORD-02", "killed_language", "killed", "all",
+    "src/marginmrf/01_marginmrf_mean_field_model.py; experiments/EXP011_external_evaluation/RUN_REPORT.md",
+    "Boundary scores are not calibrated probabilities: boundary_prob is a heuristic derivation from q and m_field, with no reliability, Brier, log-loss, or calibration analysis.",
+    "probabilistic/calibrated margin field claim", "n/a", "metric definition",
+    "boundary_prob = mean edge_margin; no probability model or calibration metrics exist; D/A/P/C edge scores are ranking scores",
+    "no calibration evidence", "all boundary-score results",
+    "call these boundary-score rankings or heuristic scores, not calibrated probabilities",
+    "probabilistic margin field; calibrated boundary probability; probability of malignancy boundary", "Methods; Discussion")
+add("WORD-03", "killed_language", "killed", "EXP011;EXP013",
+    "results/metrics/EXP011_cross_cohort_ranges_v01.csv; results/metrics/EXP013_absolute_values_v01.csv",
+    "Pan-cancer generalisation is not supported: external evidence covers 3 cancer types from 3 cohorts (22 patients; plus 8 HER2ST sections), and all cross-cohort primary contrast ranges include zero.",
+    "pan-cancer/generalisation claim", "3 external cohorts; 22 patients; 8 HER2ST sections", "patient / section",
+    "OSCC 10, CRC 6, breast S2 6 patients; primary-label contrast ranges cross zero; no pan-cancer dataset set",
+    "no pre-specified pan-cancer sampling frame or validation", "external evaluated cohorts only",
+    "describe cohort-specific external evaluation, not pan-cancer generalisation",
+    "pan-cancer generalisation; universal across cancers", "Fig4; Discussion")
+add("WORD-04", "killed_language", "killed", "EXP001;EXP004;EXP006",
+    "results/metrics/EXP001_simulation_metrics.csv; results/metrics/EXP004_summary_v01.csv; experiments/EXP006_her2st_pilot/RUN_REPORT.md",
+    "Conserved boundary width is not supported: tau estimators are biased/spacing-dependent and HER2ST apparent widths are variable; no cross-cancer invariant width analysis exists.",
+    "conserved boundary width claim", "all tau/width analyses", "simulation_dataset / section",
+    "tau bias positive 109 µm; profile biases +39 to −69 µm by tau; HER2ST apparent range 6.47–230.53 µm; no conserved-width test",
+    "no calibrated width ground truth", "all available width evidence",
+    "report tau as an apparent, biased estimator; do not claim conserved boundary width",
+    "conserved boundary width; universal margin width across cancers", "SuppFig1; Discussion")
+add("WORD-05", "killed_language", "killed", "all",
+    "experiments/EXP011_external_evaluation/RUN_REPORT.md; experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "Immune permeability is not measured: the external work used pathology labels (tumour/non-tumour and label-set sensitivities), not immune cell states, lymphatic markers, or permeability outcomes.",
+    "immune permeability claim", "n/a", "not measured",
+    "no immune/permeability endpoint in EXP011/EXP013 metrics; no permeability experiment exists",
+    "no measurement exists", "all evidence",
+    "omit immune-permeability interpretation; it is outside the evidence",
+    "immune permeability; immune exclusion validated", "Discussion")
+add("WORD-06", "killed_language", "killed", "all",
+    "experiments/EXP011_external_evaluation/RUN_REPORT.md; data/metadata/dataset_registry.csv",
+    "Clinical association is not supported: no clinical endpoint, outcome, survival, response, or treatment variable was analysed; available clinical fields are labels only.",
+    "clinical association claim", "n/a", "not analysed",
+    "no clinical endpoint in any primary outcome; dataset_registry clinical_fields blank for all used cohorts",
+    "no clinical data analysis", "all evidence",
+    "report pathology-label transportability only, not clinical association",
+    "clinical association; prognostic biomarker; predictive of response", "Discussion")
+add("WORD-07", "killed_language", "killed", "all",
+    "experiments/EXP001–EXP015; docs/reviewer_attack_log.md",
+    "No state-of-the-art or benchmark-superiority claim is supported: no benchmark against published spatial-domain methods was run; only internal baselines were evaluated.",
+    "state-of-the-art claim", "n/a", "not benchmarked",
+    "no published spatial-domain method benchmark in any completed experiment; only marker gradient, m_field gradient, GMM, KMeans, pure D baselines",
+    "no comparative benchmark evidence", "all evidence",
+    "state explicitly that no published-method benchmark was performed",
+    "state of the art; outperforms existing spatial-domain methods", "Discussion; reviewer audit")
+add("WORD-08", "killed_language", "killed", "EXP013;EXP014;EXP015",
+    "experiments/EXP013_external_moderator/RUN_REPORT.md; experiments/EXP014_simulation_causal_moderators/RUN_REPORT.md; experiments/EXP015_affinity_mismatch/RUN_REPORT.md",
+    "No winner, causal mechanism, or clinical translation is established: the moderator hypothesis failed, the tau/SNR scan is an exploratory factorial, and the affinity-mismatch gate failed.",
+    "winner/mechanism/translation claim", "n/a", "evidence synthesis",
+    "no moderator confirmed; EXP014 descriptive; EXP015 gate_passed=false; no 22-patient recheck",
+    "no confirmatory analysis or replication", "whole evidence base",
+    "frame the work as a boundary-score transportability audit with unresolved mechanisms",
+    "winner boundary score; validated mechanism; clinical translation", "Discussion; reviewer audit")
+
+df = pd.DataFrame(ROWS, columns=["claim_id","claim","claim_type","status","evidence_exp","source_file","estimand","n_units","unit_type","effect","uncertainty","scope","allowed_wording","forbidden_wording","figure_or_table"])
+assert df.claim_id.is_unique
+OUT.parent.mkdir(parents=True, exist_ok=True)
+# Write deterministic output table for provenance tracking.
+df.to_csv(OUT, index=False)
+print("wrote", OUT, df.shape)
+print(df.status.value_counts().to_dict())
+print("claim_types", df.claim_type.value_counts().to_dict())

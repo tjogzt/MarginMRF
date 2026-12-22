@@ -1,0 +1,80 @@
+{
+  "experiment": "EXP011_external_evaluation",
+  "task": "TASK012_external_evaluation",
+  "completed": "2026-12-20",
+  "config_sha256": "798e609bdffaad50200bfad4ce23cae13b6d135d7b6513115535eabd8c294df8",
+  "amendment02_sha256": "719a756a7209ea10fa287eb5c3e7fe8ba26bf1957ee3681e2aa3793fac8e3520",
+  "her2st_gate": {
+    "passed": true,
+    "tolerance": 5e-07,
+    "n_compared_edge_rows": 192,
+    "n_compared_edge_auc_primary_label": 96,
+    "max_abs_diff_auc_all_edge": 4.989342272665453e-13,
+    "max_abs_diff_auc_primary_label": 4.989342272665453e-13,
+    "max_abs_diff_auprc_all_edge": 4.942157794118884e-13,
+    "reference_panel": "her2st_original_panel (EXP008 original 12-gene marker panel: EPCAM,KRT8,KRT18,KRT19,CDH1,ERBB2 + COL1A1,COL3A1,DCN,LUM,ACTA2,PDGFRA)",
+    "definition_note": "The external primary panel excludes ERBB2 and adds COL1A2; only EXP008 original-panel rescoring can reproduce EXP008. We therefore gate the original-panel rescoring and separately report external epithelial_primary and breast_erbb2_sensitivity HER2ST reference rescores."
+  },
+  "eligibility": {
+    "BREAST_Wu2021__S1": {
+      "sections": 1,
+      "patients": 1
+    },
+    "BREAST_Wu2021__S2": {
+      "sections": 6,
+      "patients": 6
+    },
+    "BREAST_Wu2021__S3": {
+      "sections": 2,
+      "patients": 2
+    },
+    "BREAST_Wu2021__primary": {
+      "sections": 1,
+      "patients": 1
+    },
+    "CRC_CMS_Valdeolivas2024__S1": {
+      "sections": 12,
+      "patients": 6
+    },
+    "CRC_CMS_Valdeolivas2024__S2": {
+      "sections": 12,
+      "patients": 6
+    },
+    "CRC_CMS_Valdeolivas2024__S3": {
+      "sections": 12,
+      "patients": 6
+    },
+    "CRC_CMS_Valdeolivas2024__primary": {
+      "sections": 12,
+      "patients": 6
+    },
+    "OSCC_Arora2023__S1": {
+      "sections": 12,
+      "patients": 10
+    },
+    "OSCC_Arora2023__S2": {
+      "sections": 12,
+      "patients": 10
+    },
+    "OSCC_Arora2023__S3": {
+      "sections": 12,
+      "patients": 10
+    },
+    "OSCC_Arora2023__primary": {
+      "sections": 12,
+      "patients": 10
+    }
+  },
+  "fit_manifest": {
+    "fitted_rows": 36,
+    "not_fitted_rows": 2,
+    "external_primary_sections_fitted": 30,
+    "breast_erbb2_sections_fitted": 6,
+    "n_external_aniso_iso_fits": 72,
+    "n_her2st_aniso_iso_fits": 48,
+    "total_fits": 120,
+    "affinity_range_zero_sections": 0
+  },
+  "no_winner_rule": true,
+  "outcome_dependent_changes_after_stage_b": 0
+}

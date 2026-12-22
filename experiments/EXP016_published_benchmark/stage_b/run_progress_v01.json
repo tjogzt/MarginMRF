@@ -1,0 +1,27 @@
+{
+  "already_terminal_at_start": 0,
+  "completed_this_run": 225,
+  "expected_total": 228,
+  "min_available_gib_this_run": 33.188690185546875,
+  "mode": "remaining",
+  "outcome_metrics_computed": false,
+  "planned": 225,
+  "started_at": "2026-12-22T03:12:05+08:00",
+  "status_by_method": {
+    "BayesSpace": {
+      "success": 76
+    },
+    "GraphST": {
+      "success": 76
+    },
+    "SpaGCN": {
+      "success": 76
+    }
+  },
+  "status_counts": {
+    "success": 228
+  },
+  "terminal_total": 228,
+  "updated_at": "2026-12-22T04:43:44+08:00",
+  "workers_this_run": 8
+}

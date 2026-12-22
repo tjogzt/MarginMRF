@@ -1,0 +1,3 @@
+model,n_sections,n_finite,median_tau_profile_um,min_tau_profile_um,max_tau_profile_um,q25_tau_profile_um,q75_tau_profile_um,median_tau_v0_um
+anisotropic,36,36,139.174231908,6.46638894619,230.52600168,111.996843696,159.139475733,977.002653494
+isotropic,36,36,139.214783016,6.35722577864,240.627193542,112.44317951,154.511223397,983.61495919

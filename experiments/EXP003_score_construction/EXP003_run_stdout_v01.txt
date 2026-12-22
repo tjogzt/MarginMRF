@@ -1,0 +1,13 @@
+warnings captured: 147240 total
+warnings by category: {'RuntimeWarning': 147240}
+warnings by category and message:
+  49080  RuntimeWarning | divide by zero encountered in matmul
+  49080  RuntimeWarning | invalid value encountered in matmul
+  49080  RuntimeWarning | overflow encountered in matmul
+validated metrics rows: 960
+NaN tau_est_um: 5 NaN tau_est_corrected_um: 5
+n_band<10 rows: 5
+selected pc distribution: {0.0: 102, 1.0: 10, 2.0: 8}
+wrote: results/metrics/EXP003_score_metrics.csv, results/metrics/EXP003_summary_v01.csv, results/metrics/EXP003_summary_overall_v01.csv, results/metrics/EXP003_chosen_pc_v01.csv, experiments/EXP003_score_construction/EXP003_warnings_v01.csv, results/figures/main/FigEXP003_score_modes_v01.pdf, results/figures/main/FigEXP003_score_modes_v01.png, results/figures/source_data/FigEXP003_score_modes_v01_source_data.csv
+elapsed_seconds: 39.304
+EXP003 complete

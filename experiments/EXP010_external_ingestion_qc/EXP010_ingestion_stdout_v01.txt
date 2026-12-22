@@ -1,0 +1,36 @@
+TASK011 ingestion: 20 approved items / 4,486,789,716 bytes; config/manifest/protocol/amendment hashes verified
+discovered sections 32 Counter({'CRC_CMS_Valdeolivas2024': 14, 'OSCC_Arora2023': 12, 'BREAST_Wu2021': 6})
+PROCESSED OSCC_Arora2023 sample_1 fit 1184 primary 1131 eligible yes
+PROCESSED OSCC_Arora2023 sample_10 fit 2731 primary 2688 eligible yes
+PROCESSED OSCC_Arora2023 sample_11 fit 2130 primary 1872 eligible yes
+PROCESSED OSCC_Arora2023 sample_12 fit 1559 primary 1437 eligible yes
+PROCESSED OSCC_Arora2023 sample_2 fit 1836 primary 1747 eligible yes
+PROCESSED OSCC_Arora2023 sample_3 fit 969 primary 919 eligible yes
+PROCESSED OSCC_Arora2023 sample_4 fit 2046 primary 1749 eligible yes
+PROCESSED OSCC_Arora2023 sample_5 fit 1678 primary 1628 eligible yes
+PROCESSED OSCC_Arora2023 sample_6 fit 3311 primary 2854 eligible yes
+PROCESSED OSCC_Arora2023 sample_7 fit 2860 primary 2439 eligible yes
+PROCESSED OSCC_Arora2023 sample_8 fit 2475 primary 2352 eligible yes
+PROCESSED OSCC_Arora2023 sample_9 fit 3591 primary 3325 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN048_A121573_Rep1 fit 2203 primary 880 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN048_A121573_Rep2 fit 2385 primary 1007 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN048_A416371_Rep1 fit 2317 primary 1400 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN048_A416371_Rep2 fit 1803 primary 1151 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN123_A551763_Rep1 fit 691 primary 445 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN123_A595688_Rep1 fit 1192 primary 525 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN123_A798015_Rep1 fit 1685 primary 83 eligible no
+PROCESSED CRC_CMS_Valdeolivas2024 SN123_A938797_Rep1_X fit 2128 primary 1572 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN124_A551763_Rep2 fit 1219 primary 748 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN124_A595688_Rep2 fit 387 primary 262 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN124_A798015_Rep2 fit 1656 primary 89 eligible no
+PROCESSED CRC_CMS_Valdeolivas2024 SN124_A938797_Rep2 fit 1691 primary 1205 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN84_A120838_Rep1 fit 328 primary 199 eligible yes
+PROCESSED CRC_CMS_Valdeolivas2024 SN84_A120838_Rep2 fit 1048 primary 642 eligible yes
+PROCESSED BREAST_Wu2021 1142243F fit 4784 primary 470 eligible no
+PROCESSED BREAST_Wu2021 1160920F fit 4895 primary 1679 eligible no
+PROCESSED BREAST_Wu2021 CID4290 fit 2426 primary 122 eligible no
+PROCESSED BREAST_Wu2021 CID4465 fit 1211 primary 76 eligible no
+PROCESSED BREAST_Wu2021 CID44971 fit 1160 primary 569 eligible no
+PROCESSED BREAST_Wu2021 CID4535 fit 1125 primary 664 eligible yes
+QC rows 32 spots 62715 eligible 25
+WROTE canonical outputs, archive inventory, patient map, label vocabulary, section QC and join QC

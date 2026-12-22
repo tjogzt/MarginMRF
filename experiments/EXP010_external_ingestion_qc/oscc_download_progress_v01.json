@@ -1,0 +1,108 @@
+{
+  "GSE208253_RAW.tar": {
+    "status": "ALREADY",
+    "size": 160829440
+  },
+  "s1_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 5988073
+  },
+  "s2_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 17461872
+  },
+  "s3_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 10468223
+  },
+  "s4_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 14669724
+  },
+  "s5_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 21471234
+  },
+  "s6_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 29620853
+  },
+  "s7_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 29086591
+  },
+  "s8_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 31349095
+  },
+  "s9_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 35223625
+  },
+  "s10_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 36466733
+  },
+  "s11_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 19962271
+  },
+  "s12_possorted_genome_bam.loom": {
+    "status": "ALREADY",
+    "size": 16644652
+  },
+  "sample_1.Robj": {
+    "status": "ALREADY",
+    "size": 9161302
+  },
+  "sample_2.Robj": {
+    "status": "ALREADY",
+    "size": 14728942
+  },
+  "sample_3.Robj": {
+    "status": "ALREADY",
+    "size": 11036248
+  },
+  "sample_4.Robj": {
+    "status": "ALREADY",
+    "size": 25653779
+  },
+  "sample_5.Robj": {
+    "status": "ALREADY",
+    "size": 17776551
+  },
+  "sample_6.Robj": {
+    "status": "ALREADY",
+    "size": 22951304
+  },
+  "sample_7.Robj": {
+    "status": "ALREADY",
+    "size": 20986044
+  },
+  "sample_8.Robj": {
+    "status": "ALREADY",
+    "size": 24650092
+  },
+  "sample_9.Robj": {
+    "status": "ALREADY",
+    "size": 27592267
+  },
+  "sample_10.Robj": {
+    "status": "ALREADY",
+    "size": 28909728
+  },
+  "sample_11.Robj": {
+    "status": "ALREADY",
+    "size": 18450043
+  },
+  "sample_12.Robj": {
+    "status": "ALREADY",
+    "size": 16664387
+  },
+  "model.Robj": {
+    "status": "COMPLETE",
+    "size": 2158509653,
+    "md5": "3b491904d8f60d91796b6fe457e23124",
+    "seconds": 23.0
+  }
+}

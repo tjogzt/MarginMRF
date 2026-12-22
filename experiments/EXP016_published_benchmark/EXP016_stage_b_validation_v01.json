@@ -1,0 +1,57 @@
+{
+  "stage": "B",
+  "n_tasks": 228,
+  "status_counts": {
+    "success": 228
+  },
+  "all_terminal": true,
+  "n_success": 228,
+  "max_runtime_sec": 1613.4515,
+  "max_peak_rss_mb": 2981.39,
+  "runtime_sum_sec": 45196.687300000005,
+  "runtime_sum_hours": 12.554635361111112,
+  "all_below_gate_thresholds": true,
+  "stage_a_a1_hash_matches": {
+    "BayesSpace_K4": true,
+    "BayesSpace_K2": true,
+    "SpaGCN_K4": true,
+    "SpaGCN_K2": true,
+    "GraphST_K4": true,
+    "GraphST_K2": true
+  },
+  "n_auc_status_ok": 227,
+  "n_undefined_single_score_class": 1,
+  "undefined_auc_tasks": [
+    {
+      "scope": "external",
+      "cohort_id": "CRC_CMS_Valdeolivas2024",
+      "section_id": "SN123_A551763_Rep1",
+      "patient_id": "A551763",
+      "method": "BayesSpace",
+      "K": 2,
+      "auc_status": "undefined_single_score_class"
+    }
+  ],
+  "n_patient_complete": 131,
+  "n_patient_incomplete": 1,
+  "latest_completed_at": "2026-12-22T04:43:42+08:00",
+  "outcome_section_metrics_mtime": "2026-12-22 04:47:31.326898575+08:00",
+  "outcome_files_written_after_all_terminal": true,
+  "counts": {
+    "section_metrics": 228,
+    "patient_metrics": 132,
+    "contrasts": 48,
+    "cell_summary": 24,
+    "unit_paired_differences": 358,
+    "ari_section": 228,
+    "softd_section": 76
+  },
+  "gate": {
+    "status": "PASS",
+    "threshold": "30 min / 32 GiB per fit",
+    "threshold_triggered": false,
+    "workers": 8,
+    "workers_gate": 3,
+    "min_available_gib_main": 33.188690185546875
+  }
+}

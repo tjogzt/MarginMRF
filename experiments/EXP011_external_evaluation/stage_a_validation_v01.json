@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "breast_primary_eligible": 1,
+    "breast_primary_ids": [
+      "CID4535"
+    ],
+    "breast_S2_eligible": 6,
+    "crc_primary_eligible_sections": 12,
+    "crc_primary_eligible_patients": 6,
+    "oscc_primary_eligible": 12,
+    "oscc_patients": 10
+  },
+  "expected_ok": true
+}

@@ -1,0 +1,42 @@
+section_id,label,n_meta,n_used_matched_count
+A1,adipose tissue,12,12
+A1,cancer in situ,21,21
+A1,connective tissue,24,24
+A1,immune infiltrate,2,2
+A1,invasive cancer,284,282
+A1,undetermined,5,5
+B1,adipose tissue,70,70
+B1,breast glands,41,41
+B1,connective tissue,95,95
+B1,invasive cancer,63,63
+B1,undetermined,26,26
+C1,adipose tissue,3,3
+C1,connective tissue,37,37
+C1,invasive cancer,128,127
+C1,undetermined,9,9
+D1,connective tissue,111,109
+D1,immune infiltrate,7,7
+D1,invasive cancer,140,139
+D1,undetermined,51,51
+E1,connective tissue,17,17
+E1,immune infiltrate,177,177
+E1,invasive cancer,340,340
+E1,undetermined,53,53
+F1,connective tissue,56,56
+F1,immune infiltrate,27,26
+F1,invasive cancer,577,577
+F1,undetermined,32,32
+G2,adipose tissue,106,98
+G2,breast glands,17,17
+G2,cancer in situ,20,20
+G2,connective tissue,110,110
+G2,immune infiltrate,17,17
+G2,invasive cancer,140,140
+G2,undetermined,65,65
+H1,adipose tissue,112,112
+H1,breast glands,39,39
+H1,cancer in situ,97,97
+H1,connective tissue,169,169
+H1,immune infiltrate,23,23
+H1,invasive cancer,90,90
+H1,undetermined,83,83

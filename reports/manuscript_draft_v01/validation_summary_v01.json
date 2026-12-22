@@ -1,0 +1,107 @@
+{
+  "task": "TASK017_literature_positioning_and_draft_v01",
+  "date": "2026-12-21",
+  "word_counts": {
+    "Abstract": 194,
+    "Introduction": 606,
+    "Discussion": 490
+  },
+  "word_counts_all_sections": {
+    "Abstract": 194,
+    "Introduction": 606,
+    "Results": 1891,
+    "Discussion": 490,
+    "Methods": 1986,
+    "Data and code availability": 107,
+    "Limitations": 180
+  },
+  "word_caps": {
+    "Abstract": 220,
+    "Introduction": 900,
+    "Discussion": 1200
+  },
+  "word_cap_margins": {
+    "Abstract": {
+      "cap": 220,
+      "margin": 26
+    },
+    "Introduction": {
+      "cap": 900,
+      "margin": 294
+    },
+    "Discussion": {
+      "cap": 1200,
+      "margin": 710
+    }
+  },
+  "paragraphs": 58,
+  "claim_map_rows": 58,
+  "paragraph_map_complete": true,
+  "claim_ids_in_map": 76,
+  "ledger_claims": 91,
+  "claims_not_used": [
+    "ABS-04",
+    "ABS-08",
+    "CBEST-03",
+    "POSTHOC-01",
+    "POSTHOC-02",
+    "POSTHOC-03",
+    "QINIT-04",
+    "SIM-02",
+    "SIM-07",
+    "TAU-02",
+    "WORD-03",
+    "WORD-04",
+    "WORD-05",
+    "WORD-06",
+    "WORD-08"
+  ],
+  "literature_keys_in_map": 25,
+  "bib_entries": 25,
+  "unknown_claim_ids": [],
+  "unknown_literature_keys": [],
+  "numeric_paragraphs": 51,
+  "numeric_paragraphs_without_claim_id_in_outcome_sections": [
+    "P-DISC-02"
+  ],
+  "numeric_without_claim_resolved_by_literature": [
+    "P-DISC-02"
+  ],
+  "numeric_without_claim_empirical": [],
+  "unmapped_empirical_paragraphs": [],
+  "claim_ids_leaked_to_prose": [],
+  "banned_term_hits": {
+    "learnable GNN": 0,
+    "HMRF-GNN": 0,
+    "probabilistic boundary score": 0,
+    "calibrated boundary score": 0,
+    "pan-cancer": 0,
+    "conserved width": 0,
+    "conserved boundary width": 0,
+    "immune permeability": 0,
+    "clinical association": 0,
+    "state of the art": 0,
+    "winner": 0,
+    "determines": 0,
+    "C was never": 0,
+    "never best": 0
+  },
+  "literature_records": 25,
+  "literature_verification_counts": {
+    "yes_abstract": 12,
+    "yes_fulltext": 7,
+    "yes_metadata": 6
+  },
+  "search_log_rows": 62,
+  "protected_task016_hashes_ok": true,
+  "protected_task016_files": [
+    "manuscript/main/claim_evidence_ledger_v01.csv",
+    "manuscript/main/manuscript_architecture_v01.md",
+    "manuscript/main/figure_table_plan_v01.csv",
+    "manuscript/main/reviewer_attack_audit_v01.md",
+    "manuscript/main/methods_provenance_checklist_v01.csv",
+    "manuscript/main/manuscript_outline.md",
+    "docs/reviewer_attack_log.md"
+  ],
+  "draft_sha256": "65824c7fb8b6d314a3ad2855135b50da102baef121d024ea4b6b40fa926970df"
+}

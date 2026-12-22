@@ -1,0 +1,39 @@
+cohort_id,section_id,patient_id,sample_status,panel,fit_required,fit_performed,fit_status,n_fit_spots,n_genes_used,panel_genes_found,panel_genes_missing,affinity_range,affinity_range_zero,elapsed_sec,label_sets_eligible,reason
+BREAST_Wu2021,1142243F,1142243F,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,4784,2002,12,,0.4688353673023547,False,2.0123507976531982,S2,
+BREAST_Wu2021,1160920F,1160920F,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,4895,2001,12,,0.8556174379990275,False,2.074826955795288,S2,
+BREAST_Wu2021,CID4290,CID4290,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2426,2002,12,,0.13890201597065074,False,1.3449578285217285,S2,
+BREAST_Wu2021,CID4465,CID4465,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1211,2002,12,,0.8139777962012278,False,0.47010087966918945,S2,
+BREAST_Wu2021,CID44971,CID44971,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1160,2001,12,,0.5363885260468392,False,0.3885030746459961,S2;S3,
+BREAST_Wu2021,CID4535,CID4535,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1125,2002,12,,0.9754662472247311,False,0.4228169918060303,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN048_A121573_Rep1,A121573,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2203,2004,12,,0.5971181797652643,False,1.2206737995147705,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN048_A121573_Rep2,A121573,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2385,2005,12,,0.5957501422945001,False,1.3075106143951416,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN048_A416371_Rep1,A416371,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2317,2004,12,,0.3302606988920294,False,1.269779920578003,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN048_A416371_Rep2,A416371,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1803,2003,12,,0.3008328155426719,False,0.9159057140350342,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN123_A551763_Rep1,A551763,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,691,2003,12,,0.5248629035393967,False,0.19251585006713867,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN123_A595688_Rep1,A595688,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1192,2001,12,,0.6808197628885512,False,0.4141390323638916,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN123_A798015_Rep1,A798015,NON_NEOPLASTIC_SAMPLE_NO_ELIGIBLE_SECTION,epithelial_primary,no,no,not_fitted,,,,,,,,,no eligible label set; n_pos=0 under all label sets; A798015 NON_NEOPLASTIC_SAMPLE_NO_ELIGIBLE_SECTION
+CRC_CMS_Valdeolivas2024,SN123_A938797_Rep1_X,A938797,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2128,2000,12,,1.1568095519502666,False,1.094362735748291,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN124_A551763_Rep2,A551763,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1219,2001,12,,0.355412228634979,False,0.4870460033416748,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN124_A595688_Rep2,A595688,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,387,2001,12,,0.9319564432176406,False,0.08930516242980957,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN124_A798015_Rep2,A798015,NON_NEOPLASTIC_SAMPLE_NO_ELIGIBLE_SECTION,epithelial_primary,no,no,not_fitted,,,,,,,,,no eligible label set; n_pos=0 under all label sets; A798015 NON_NEOPLASTIC_SAMPLE_NO_ELIGIBLE_SECTION
+CRC_CMS_Valdeolivas2024,SN124_A938797_Rep2,A938797,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1691,2000,12,,1.1698260057307166,False,0.7882089614868164,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN84_A120838_Rep1,A120838,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,328,2001,12,,0.9667422656950617,False,0.07137823104858398,S1;S2;S3;primary,
+CRC_CMS_Valdeolivas2024,SN84_A120838_Rep2,A120838,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1048,2001,12,,1.1302987597158793,False,0.33557724952697754,S1;S2;S3;primary,
+OSCC_Arora2023,sample_1,P1,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1184,2006,12,,0.637382389535534,False,0.4565608501434326,S1;S2;S3;primary,
+OSCC_Arora2023,sample_10,P8,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2731,2005,12,,0.766762156662311,False,1.59014892578125,S1;S2;S3;primary,
+OSCC_Arora2023,sample_11,P9,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2130,2002,12,,0.28380728842867153,False,1.200282096862793,S1;S2;S3;primary,
+OSCC_Arora2023,sample_12,P10,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1559,2005,12,,0.6358981406822776,False,0.7173328399658203,S1;S2;S3;primary,
+OSCC_Arora2023,sample_2,P2,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1836,2005,12,,0.6626173479538688,False,0.9208950996398926,S1;S2;S3;primary,
+OSCC_Arora2023,sample_3,P3,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,969,2005,12,,0.6062968397734353,False,0.32634592056274414,S1;S2;S3;primary,
+OSCC_Arora2023,sample_4,P4,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2046,2005,12,,0.7569792384996558,False,1.141983985900879,S1;S2;S3;primary,
+OSCC_Arora2023,sample_5,P5,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,1678,2005,12,,0.583280933628818,False,0.779325008392334,S1;S2;S3;primary,
+OSCC_Arora2023,sample_6,P6,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,3311,2005,12,,0.552902008965831,False,1.8156769275665283,S1;S2;S3;primary,
+OSCC_Arora2023,sample_7,P7,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2860,2003,12,,0.07287748933538574,False,1.5478692054748535,S1;S2;S3;primary,
+OSCC_Arora2023,sample_8,P7,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,2475,2006,12,,0.4546748748652929,False,1.4030089378356934,S1;S2;S3;primary,
+OSCC_Arora2023,sample_9,P8,TUMOUR_SAMPLE,epithelial_primary,yes,yes,fitted,3591,2005,12,,0.6074541330499277,False,2.033313035964966,S1;S2;S3;primary,
+BREAST_Wu2021,1142243F,1142243F,TUMOUR_SAMPLE,breast_erbb2_sensitivity,yes,yes,fitted,4784,2002,13,,0.4676971350564503,False,2.023237943649292,S2,ERBB2 sensitivity panel fit (all 6 breast sections)
+BREAST_Wu2021,1160920F,1160920F,TUMOUR_SAMPLE,breast_erbb2_sensitivity,yes,yes,fitted,4895,2001,13,,0.8981251019185024,False,2.2515499591827393,S2,ERBB2 sensitivity panel fit (all 6 breast sections)
+BREAST_Wu2021,CID4290,CID4290,TUMOUR_SAMPLE,breast_erbb2_sensitivity,yes,yes,fitted,2426,2002,13,,0.14513986518067654,False,1.3354179859161377,S2,ERBB2 sensitivity panel fit (all 6 breast sections)
+BREAST_Wu2021,CID4465,CID4465,TUMOUR_SAMPLE,breast_erbb2_sensitivity,yes,yes,fitted,1211,2002,13,,0.7983713326161108,False,0.4761829376220703,S2,ERBB2 sensitivity panel fit (all 6 breast sections)
+BREAST_Wu2021,CID44971,CID44971,TUMOUR_SAMPLE,breast_erbb2_sensitivity,yes,yes,fitted,1160,2001,13,,0.5585036379862183,False,0.3866250514984131,S2;S3,ERBB2 sensitivity panel fit (all 6 breast sections)
+BREAST_Wu2021,CID4535,CID4535,TUMOUR_SAMPLE,breast_erbb2_sensitivity,yes,yes,fitted,1125,2002,13,,0.9798420894020616,False,0.4232370853424072,S1;S2;S3;primary,ERBB2 sensitivity panel fit (all 6 breast sections)

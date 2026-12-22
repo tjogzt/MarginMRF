@@ -1,0 +1,5 @@
+metric,n_sections_total,n_sections_anisotropic_finite,n_sections_isotropic_finite,n_sections_paired_finite,mean_anisotropic,mean_isotropic,mean_difference,median_difference,fraction_positive,inferential_status
+boundary_auc_primary,8,8,8,8,0.60838569566,0.599448712064,0.00893698359619,-0.0079392298484,0.375,descriptive_only_n8_no_p_no_bootstrap
+tumor_auc_primary,8,8,8,8,0.672684658722,0.672158281356,0.000526377366522,0.000162866621501,0.5,descriptive_only_n8_no_p_no_bootstrap
+boundary_auc_sensitivity,8,8,8,8,0.621410550953,0.609341093542,0.0120694574109,0.0019742656417,0.5,descriptive_only_n8_no_p_no_bootstrap
+tumor_auc_sensitivity,8,8,8,8,0.700025339507,0.699853586528,0.000171752979041,-0.000453597067092,0.375,descriptive_only_n8_no_p_no_bootstrap

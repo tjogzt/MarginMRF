@@ -1,0 +1,4 @@
+category,message,count
+RuntimeWarning,divide by zero encountered in matmul,49080
+RuntimeWarning,overflow encountered in matmul,49080
+RuntimeWarning,invalid value encountered in matmul,49080

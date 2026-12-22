@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "tolerance": 5e-07,
+  "n_compared_edge_rows": 192,
+  "n_compared_edge_auc_primary_label": 96,
+  "max_abs_diff_auc_all_edge": 4.989342272665453e-13,
+  "max_abs_diff_auc_primary_label": 4.989342272665453e-13,
+  "max_abs_diff_auprc_all_edge": 4.942157794118884e-13,
+  "reference_panel": "her2st_original_panel (EXP008 original 12-gene marker panel: EPCAM,KRT8,KRT18,KRT19,CDH1,ERBB2 + COL1A1,COL3A1,DCN,LUM,ACTA2,PDGFRA)",
+  "definition_note": "The external primary panel excludes ERBB2 and adds COL1A2; only EXP008 original-panel rescoring can reproduce EXP008. We therefore gate the original-panel rescoring and separately report external epithelial_primary and breast_erbb2_sensitivity HER2ST reference rescores."
+}

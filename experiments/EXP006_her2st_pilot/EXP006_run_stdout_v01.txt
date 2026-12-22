@@ -1,0 +1,22 @@
+warnings captured: 8820 total
+warnings by category: {'RuntimeWarning': 8820}
+warnings by category and message:
+   2940  RuntimeWarning | divide by zero encountered in matmul
+   2940  RuntimeWarning | invalid value encountered in matmul
+   2940  RuntimeWarning | overflow encountered in matmul
+validated metrics rows: 72
+fit_status: {'ok': 72}
+profile_status: {'ok': 72}
+tau_status: {'ok': 72}
+eval status primary: {'ok': 16}
+eval status sensitivity: {'ok': 16}
+n_genes_used range: 2001 2007
+panel_genes_found unique: [12]
+panel_genes_missing: ['']
+eval summary rows 4 tau summary rows 2
+example candidate: D1
+example section: D1
+example section: D1
+wrote: results/metrics/EXP006_her2st_pilot_metrics.csv, results/metrics/EXP006_her2st_annotated_summary_v01.csv, results/metrics/EXP006_her2st_tau_summary_v01.csv, experiments/EXP006_her2st_pilot/EXP006_warnings_v01.csv, results/figures/main/FigEXP006_her2st_example_v01.pdf, results/figures/main/FigEXP006_her2st_example_v01.png, results/figures/source_data/FigEXP006_her2st_example_v01_source_data.csv, results/figures/main/FigEXP006_her2st_paired_v01.pdf, results/figures/main/FigEXP006_her2st_paired_v01.png, results/figures/source_data/FigEXP006_her2st_paired_v01_source_data.csv
+elapsed_seconds: 20.237
+EXP006 complete

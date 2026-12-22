@@ -1,0 +1,7 @@
+scope,cohort_id,cancer_type,label_set,n_units,median_affinity_range,q1,q3,min,max,posthoc_descriptive,no_test,note
+patient_level_22,OSCC_Arora2023,OSCC,primary,10,0.6210974902278564,0.5604967401315777,0.6563086083492852,0.2637761821003393,0.7569792384996558,True,True,post-hoc descriptive only; 22-patient EXP011 moderator roster; no test
+patient_level_22,CRC_CMS_Valdeolivas2024,CRC,primary,6,0.7014111320414891,0.4792117148228614,0.9879874102923768,0.3155467572173506,1.1633177788404916,True,True,post-hoc descriptive only; 22-patient EXP011 moderator roster; no test
+patient_level_22,BREAST_Wu2021,breast,S2,6,0.6751831611240335,0.4857236569884758,0.8452075275495775,0.1389020159706507,0.9754662472247312,True,True,post-hoc descriptive only; 22-patient EXP011 moderator roster; no test
+section_level_calibration,OSCC_Arora2023,OSCC,primary,12,0.6068754864116814,0.5283452254406964,0.6436911291401177,0.0728774893353857,0.766762156662311,True,True,post-hoc descriptive only; cohort-defining label set; section-level calibration; no test
+section_level_calibration,CRC_CMS_Valdeolivas2024,CRC,primary,12,0.6389689713269078,0.4825002348132923,1.007631389200266,0.3008328155426719,1.1698260057307166,True,True,post-hoc descriptive only; cohort-defining label set; section-level calibration; no test
+section_level_calibration,BREAST_Wu2021,breast,S2,6,0.6751831611240335,0.4857236569884758,0.8452075275495775,0.1389020159706507,0.9754662472247312,True,True,post-hoc descriptive only; cohort-defining label set; section-level calibration; no test

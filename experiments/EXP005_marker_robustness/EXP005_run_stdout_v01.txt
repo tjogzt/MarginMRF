@@ -1,0 +1,14 @@
+warnings captured: 294120 total
+warnings by category: {'RuntimeWarning': 294120}
+warnings by category and message:
+  98040  RuntimeWarning | divide by zero encountered in matmul
+  98040  RuntimeWarning | invalid value encountered in matmul
+  98040  RuntimeWarning | overflow encountered in matmul
+validated metrics rows: 1920
+tau_status counts: {'ok': 1920}
+profile_status counts: {'ok': 960, 'not_applicable_isotropic': 960}
+tau_profile NaN anisotropic: 0
+summary rows: 40
+wrote: results/metrics/EXP005_robustness_metrics.csv, results/metrics/EXP005_summary_v01.csv, experiments/EXP005_marker_robustness/EXP005_warnings_v01.csv, results/figures/main/FigEXP005_marker_robustness_v01.pdf, results/figures/main/FigEXP005_marker_robustness_v01.png, results/figures/source_data/FigEXP005_marker_robustness_v01_source_data.csv
+elapsed_seconds: 44.638
+EXP005 complete

@@ -1,0 +1,13 @@
+processed A1: n=346, aniso boundary AUC=0.737786
+processed B1: n=295, aniso boundary AUC=0.788978
+processed C1: n=176, aniso boundary AUC=0.652936
+processed D1: n=306, aniso boundary AUC=0.573777
+processed E1: n=587, aniso boundary AUC=0.592412
+processed F1: n=691, aniso boundary AUC=0.537752
+processed G2: n=467, aniso boundary AUC=0.529632
+processed H1: n=613, aniso boundary AUC=0.501885
+VALIDATION OK: 9 methods x 8 identical sections; finite metrics
+wrote /Users/taozhu/my researches/MarginMRF/results/metrics/EXP007_her2st_baselines_metrics.csv /Users/taozhu/my researches/MarginMRF/results/metrics/EXP007_her2st_baselines_summary.csv /Users/taozhu/my researches/MarginMRF/results/metrics/EXP007_her2st_section_covariates_v01.csv /Users/taozhu/my researches/MarginMRF/results/metrics/EXP007_her2st_auc_correlations_v01.csv /Users/taozhu/my researches/MarginMRF/experiments/EXP007_her2st_baselines/EXP007_failure_decomposition_v01.csv
+wrote /Users/taozhu/my researches/MarginMRF/results/figures/main/FigEXP007_her2st_baselines_v01.pdf /Users/taozhu/my researches/MarginMRF/results/figures/main/FigEXP007_her2st_baselines_v01.png /Users/taozhu/my researches/MarginMRF/results/figures/source_data/FigEXP007_her2st_baselines_v01_source_data.csv
+elapsed_seconds: 6.263
+EXP007 complete

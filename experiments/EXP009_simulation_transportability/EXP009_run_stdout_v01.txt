@@ -1,0 +1,18 @@
+regime baseline_oracle_100 done: 120 datasets, 8.2s
+regime marker_input done: 120 datasets, 8.2s
+regime quality_moderate done: 120 datasets, 8.3s
+regime quality_weak done: 120 datasets, 8.4s
+regime quality_veryweak done: 120 datasets, 8.5s
+regime spacing_200 done: 120 datasets, 4.7s
+regime domain_tumour_stroma done: 120 datasets, 9.7s
+regime domain_independent_voronoi done: 120 datasets, 8.1s
+regime expression_realism done: 120 datasets, 9.0s
+regime annotation_smooth done: 120 datasets, 8.6s
+regime annotation_majority_minregion done: 120 datasets, 8.9s
+regime combined_moderate_region done: 120 datasets, 5.4s
+regime combined_weak_independent done: 120 datasets, 5.1s
+VALIDATION OK metrics 18720 calib 1560 contrasts 520
+wrote /Users/taozhu/my researches/MarginMRF/results/metrics/EXP009_regime_metrics.csv /Users/taozhu/my researches/MarginMRF/results/metrics/EXP009_calibration_diagnostics.csv /Users/taozhu/my researches/MarginMRF/results/metrics/EXP009_primary_contrasts.csv /Users/taozhu/my researches/MarginMRF/results/metrics/EXP009_regime_summary_v01.csv
+wrote /Users/taozhu/my researches/MarginMRF/results/figures/main/FigEXP009_simulation_transportability_v01.pdf /Users/taozhu/my researches/MarginMRF/results/figures/main/FigEXP009_simulation_transportability_v01.png /Users/taozhu/my researches/MarginMRF/results/figures/source_data/FigEXP009_simulation_transportability_v01_source_data.csv
+elapsed_seconds 102.653
+EXP009 complete

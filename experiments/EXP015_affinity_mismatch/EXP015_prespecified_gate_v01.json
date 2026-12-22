@@ -1,0 +1,65 @@
+{
+  "record_id": "EXP015_prespecified_gate_v01",
+  "date": "2026-12-21",
+  "config_sha256": "15c36f1f08c2c9cc2d68a709ea9daa53cbf406d9f6696ea3cc0187d809143d2e",
+  "criteria": {
+    "p_minus_d_monotone_and_flip": {
+      "criterion": "pooled cell-mean P−D strictly decreases over delta 0->0.5->1->1.5 and P−D(1.5)<0",
+      "passed": false,
+      "pooled_P_minus_D": {
+        "0.0": 0.1958974208896719,
+        "0.5": 0.18860251811362472,
+        "1.0": 0.17790470798248673,
+        "1.5": 0.1677816779616415
+      },
+      "strictly_decreasing": true,
+      "negative_at_1.5": false,
+      "n_cells_monotone": 5,
+      "n_cells_total": 6,
+      "n_cells_negative_at_1.5": 0
+    },
+    "d_absolute_auc_stable": {
+      "criterion": "|mean D(1.5)-mean D(0)| <= 0.03",
+      "passed": true,
+      "pooled_D": {
+        "0.0": 0.7633513059877207,
+        "0.5": 0.7651065318785446,
+        "1.0": 0.7681830777003286,
+        "1.5": 0.7678816579060653
+      },
+      "overall_abs_change_0_to_1.5": 0.004530351918344611,
+      "max_cell_abs_change_0_to_1.5": 0.008369686549737576,
+      "max_cell_abs_change_any_delta": 0.010294817011952562
+    },
+    "a_intermediate": {
+      "criterion": "pooled mean D < A < P at every delta (and all 24 geometry x edge_fraction x delta cell means)",
+      "passed": true,
+      "pooled_D_A_P": {
+        "0.0": {
+          "D": 0.7633513059877207,
+          "A": 0.8165977969774529,
+          "P": 0.9592487268773926
+        },
+        "0.5": {
+          "D": 0.7651065318785446,
+          "A": 0.8202614646089742,
+          "P": 0.9537090499921693
+        },
+        "1.0": {
+          "D": 0.7681830777003286,
+          "A": 0.8277760391929853,
+          "P": 0.9460877856828154
+        },
+        "1.5": {
+          "D": 0.7678816579060653,
+          "A": 0.8401606462325139,
+          "P": 0.935663335867707
+        }
+      },
+      "cells_A_between_D_P": 24,
+      "n_cells": 24
+    }
+  },
+  "gate_passed": false,
+  "decision": "MISMATCH_MECHANISM_NOT_CONFIRMED__STOP_BRANCH"
+}

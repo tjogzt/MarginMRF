@@ -1,0 +1,14 @@
+warnings captured: 52560 total
+warnings by category: {'RuntimeWarning': 52560}
+warnings by category and message:
+  17520  RuntimeWarning | divide by zero encountered in matmul
+  17520  RuntimeWarning | invalid value encountered in matmul
+  17520  RuntimeWarning | overflow encountered in matmul
+validated metrics rows: 360
+status counts: {'ok': 360}
+s_est_status: {'ok': 360}
+NaN by estimator: {'v0': 36, 'corrected': 36, 'profile_mfield': 0, 'profile_m0': 0, 'profile_true_s': 0}
+summary rows: 60
+wrote: results/metrics/EXP004_tau_profile_metrics.csv, results/metrics/EXP004_summary_v01.csv, experiments/EXP004_tau_profile/EXP004_warnings_v01.csv, results/figures/main/FigEXP004_tau_estimators_v01.pdf, results/figures/main/FigEXP004_tau_estimators_v01.png, results/figures/source_data/FigEXP004_tau_estimators_v01_source_data.csv
+elapsed_seconds: 16.266
+EXP004 complete

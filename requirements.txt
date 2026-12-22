@@ -1,0 +1,11 @@
+# Lock exact versions after the first working prototype.
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+anndata
+scanpy
+squidpy
+torch
+pyyaml

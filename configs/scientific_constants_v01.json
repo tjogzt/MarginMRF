@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "config_id": "scientific_constants_v01",
+    "description": "Frozen scientific design constants from accepted experiment protocols; values must not be altered without re-validation.",
+    "source": "Accepted task protocols and frozen experiment configs; see docs/tasks/TASK001-TASK020 and results/OUTPUT_MANIFEST.csv",
+    "created": "2026-12-22"
+  },
+  "marginmrf_model": {
+    "beta0": 0.45,
+    "kappa": 1.5,
+    "lambda_couple": 0.6,
+    "n_neighbours": 6,
+    "encoder_components": 6,
+    "smoothing_weight": 0.5,
+    "distance_scale": 2,
+    "gate_expression_coef": 1.2,
+    "gate_marker_coef": 2,
+    "gate_offset": 0.5,
+    "m_field_marker_weight": 0.7,
+    "m_field_posterior_weight": 0.3,
+    "edge_margin_clip": 0.5,
+    "band_threshold": 0.35,
+    "min_band_spots": 10,
+    "percentile_high": 98,
+    "percentile_low": 2,
+    "max_iterations": 40,
+    "convergence_tol": 0.000001,
+    "epsilon": 1e-8,
+    "n_domains": 4,
+    "smoothing_passes": 2,
+    "field_scale": 2,
+    "kmeans_n_init": 10
+  },
+  "simulation": {
+    "geometries": [
+      "compact",
+      "infiltrative",
+      "multifocal"
+    ],
+    "default_tau_um": 75,
+    "default_spacing_um": 100,
+    "default_extent_um": 1500,
+    "default_n_genes": 60,
+    "noise_sd": 0.35,
+    "fixed_loadings_seed": 20261219,
+    "fixed_marker_panel_size": 8,
+    "taus": [
+      25,
+      75,
+      150,
+      300
+    ],
+    "tumor_idx": [
+      40,
+      46,
+      44,
+      56,
+      32,
+      1,
+      24,
+      53
+    ],
+    "stromal_idx": [
+      54,
+      30,
+      16,
+      12,
+      27,
+      10,
+      0,
+      42
+    ],
+    "domain_noise_seed_base": 15000000,
+    "quality_noise_seed_base": 1000000,
+    "domain_code_seed": 424242,
+    "domain_amplitude": 1,
+    "domain_noise_sd": 0.35
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 0,
+    "confidence_level": 0.95,
+    "section_bootstrap_seed": 0
+  },
+  "simulation_geometry": {
+    "compact_radius_um": 800,
+    "infiltrative_base_radius_um": 700,
+    "infiltrative_amp1_um": 180,
+    "infiltrative_freq1": 3,
+    "infiltrative_amp2_um": 90,
+    "infiltrative_freq2": 7,
+    "infiltrative_phase2": 0.7,
+    "multifocal_center1_um": [
+      -450,
+      0
+    ],
+    "multifocal_radius1_um": 550,
+    "multifocal_center2_um": [
+      500,
+      200
+    ],
+    "multifocal_radius2_um": 450,
+    "domain_inner_threshold_um": -200,
+    "domain_band_width_um": 200,
+    "latent_dim": 12,
+    "latent_field_smoothing_passes": 3,
+    "latent_smooth_center": 0.5,
+    "latent_smooth_neighbour": 0.125,
+    "loading_scale": 0.7,
+    "loading_first_factor_boost": 1.6,
+    "expression_neighbour_weight": 0.3,
+    "malignant_score_noise_sd": 0.15,
+    "min_denominator": 1,
+    "latent_band_threshold_um": -100,
+    "latent_decay_scale_um": 400,
+    "latent_band_sigma_um": 100
+  },
+  "tau_profile": {
+    "s_max_um": 800,
+    "min_nodes": 30,
+    "a_bounds": [
+      0.05,
+      2
+    ],
+    "b_bounds": [
+      -0.5,
+      0.5
+    ],
+    "tau_bounds": [
+      5,
+      1000
+    ],
+    "initial_tau_um": 100,
+    "percentile_high": 98,
+    "percentile_low": 2
+  }
+}

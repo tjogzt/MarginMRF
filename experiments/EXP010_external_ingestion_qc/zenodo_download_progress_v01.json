@@ -1,0 +1,44 @@
+[
+  {
+    "file_name": "SN124_A551763_Rep2.zip",
+    "cohort_id": "CRC_CMS_Valdeolivas2024",
+    "status": "ALREADY_VERIFIED",
+    "bytes": 61982650
+  },
+  {
+    "file_name": "SN123_A938797_Rep1_X.zip",
+    "cohort_id": "CRC_CMS_Valdeolivas2024",
+    "status": "ALREADY_VERIFIED",
+    "bytes": 108570769
+  },
+  {
+    "file_name": "SN123_A595688_Rep1.zip",
+    "cohort_id": "CRC_CMS_Valdeolivas2024",
+    "status": "ALREADY_VERIFIED",
+    "bytes": 99165165
+  },
+  {
+    "file_name": "SN048_A416371_Rep2.zip",
+    "cohort_id": "CRC_CMS_Valdeolivas2024",
+    "status": "COMPLETE",
+    "bytes": 133062616,
+    "seconds": 0.3,
+    "md5": "9a49067a4a6d89521601b562011dc02e"
+  },
+  {
+    "file_name": "SN84_A120838_Rep2.zip",
+    "cohort_id": "CRC_CMS_Valdeolivas2024",
+    "status": "COMPLETE",
+    "bytes": 83617743,
+    "seconds": 167.3,
+    "md5": "d59ffee02162ba7b900199786e536a30"
+  },
+  {
+    "file_name": "SN84_A120838_Rep1.zip",
+    "cohort_id": "CRC_CMS_Valdeolivas2024",
+    "status": "COMPLETE",
+    "bytes": 53827477,
+    "seconds": 295.0,
+    "md5": "4a185c5e1bf88995ee0c03dbb4e8b63c"
+  }
+]

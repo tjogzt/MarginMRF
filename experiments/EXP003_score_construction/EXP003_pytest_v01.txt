@@ -1,0 +1,112 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/96_test_scores.py::test_marker_score_positive_with_m_true
+tests/96_test_scores.py::test_select_pc_score_valid_and_finite_diagnostics
+tests/96_test_scores.py::test_encoder_embedding_pc1_matches_independent_model_path
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_fixed_loadings_and_markers_identical_across_seeds_and_geometries
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /Users/taozhu/my researches/MarginMRF/src/marginmrf/03_tissue_margin_simulator.py:63: RuntimeWarning: divide by zero encountered in matmul
+    X = Z @ W + rng.normal(scale=noise, size=(n, n_genes))
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/96_test_scores.py::test_marker_score_positive_with_m_true
+tests/96_test_scores.py::test_select_pc_score_valid_and_finite_diagnostics
+tests/96_test_scores.py::test_encoder_embedding_pc1_matches_independent_model_path
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_fixed_loadings_and_markers_identical_across_seeds_and_geometries
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /Users/taozhu/my researches/MarginMRF/src/marginmrf/03_tissue_margin_simulator.py:63: RuntimeWarning: overflow encountered in matmul
+    X = Z @ W + rng.normal(scale=noise, size=(n, n_genes))
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/96_test_scores.py::test_marker_score_positive_with_m_true
+tests/96_test_scores.py::test_select_pc_score_valid_and_finite_diagnostics
+tests/96_test_scores.py::test_encoder_embedding_pc1_matches_independent_model_path
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_fixed_loadings_and_markers_identical_across_seeds_and_geometries
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /Users/taozhu/my researches/MarginMRF/src/marginmrf/03_tissue_margin_simulator.py:63: RuntimeWarning: invalid value encountered in matmul
+    X = Z @ W + rng.normal(scale=noise, size=(n, n_genes))
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /opt/anaconda3/lib/python3.12/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: divide by zero encountered in matmul
+    ret = a @ b
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /opt/anaconda3/lib/python3.12/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: overflow encountered in matmul
+    ret = a @ b
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /opt/anaconda3/lib/python3.12/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: invalid value encountered in matmul
+    ret = a @ b
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /opt/anaconda3/lib/python3.12/site-packages/sklearn/cluster/_kmeans.py:237: RuntimeWarning: divide by zero encountered in matmul
+    current_pot = closest_dist_sq @ sample_weight
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /opt/anaconda3/lib/python3.12/site-packages/sklearn/cluster/_kmeans.py:237: RuntimeWarning: overflow encountered in matmul
+    current_pot = closest_dist_sq @ sample_weight
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /opt/anaconda3/lib/python3.12/site-packages/sklearn/cluster/_kmeans.py:237: RuntimeWarning: invalid value encountered in matmul
+    current_pot = closest_dist_sq @ sample_weight
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /Users/taozhu/my researches/MarginMRF/src/marginmrf/01_marginmrf_mean_field_model.py:88: RuntimeWarning: divide by zero encountered in matmul
+    m_field = 0.7*m0 + 0.3*(q @ affinity)
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /Users/taozhu/my researches/MarginMRF/src/marginmrf/01_marginmrf_mean_field_model.py:88: RuntimeWarning: overflow encountered in matmul
+    m_field = 0.7*m0 + 0.3*(q @ affinity)
+
+tests/95_test_model_diagnostics.py::test_diagnostics_keys_and_formulas
+tests/95_test_model_diagnostics.py::test_tau_status_insufficient_band_known_exp001_nan_case
+tests/95_test_model_diagnostics.py::test_v0_tau_est_unchanged_against_exp001_csv
+tests/97_test_simulate.py::test_shapes_and_boundary
+tests/98_test_simulate_fixed_loadings.py::test_legacy_mode_unchanged_and_no_extra_fixed_keys
+  /Users/taozhu/my researches/MarginMRF/src/marginmrf/01_marginmrf_mean_field_model.py:88: RuntimeWarning: invalid value encountered in matmul
+    m_field = 0.7*m0 + 0.3*(q @ affinity)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 72 warnings in 1.15s

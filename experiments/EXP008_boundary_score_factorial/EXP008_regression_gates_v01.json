@@ -1,0 +1,15 @@
+{
+  "aniso_current_max_abs_diff": 4.68070027181966e-13,
+  "aniso_current_mean": 0.6083856956604756,
+  "aniso_current_mean_ref": 0.608385695660625,
+  "iso_current_max_abs_diff": 3.299582829185965e-13,
+  "iso_current_mean": 0.5994487120642864,
+  "iso_current_mean_ref": 0.59944871206425,
+  "edge_domain_max_abs_diff": 4.961586697049825e-13,
+  "edge_domain_mean": 0.6143948630266303,
+  "edge_domain_mean_ref": 0.6143948630265,
+  "exp001_anisotropic_n": 36,
+  "exp001_anisotropic_max_abs_diff": 1.1102230246251565e-16,
+  "exp001_isotropic_n": 36,
+  "exp001_isotropic_max_abs_diff": 1.1102230246251565e-16
+}

@@ -1,0 +1,62 @@
+{
+  "SN123_A798015_Rep1.zip": {
+    "status": "COMPLETE",
+    "bytes": 81914465,
+    "seconds": 36.1,
+    "md5": "0e589a2c96546fff5ca21cb18d597791"
+  },
+  "SN123_A551763_Rep1.zip": {
+    "status": "COMPLETE",
+    "bytes": 77094190,
+    "seconds": 114.9,
+    "md5": "b26940f8bf3b3e9855b0a116825e638c"
+  },
+  "SN048_A416371_Rep1.zip": {
+    "status": "COMPLETE",
+    "bytes": 155662933,
+    "seconds": 33.7,
+    "md5": "8aec27998074f672fcdaba6faa609da0"
+  },
+  "SN048_A121573_Rep2.zip": {
+    "status": "COMPLETE",
+    "bytes": 153572136,
+    "seconds": 34.2,
+    "md5": "a9f516ca415ad68be283ef0b431c35ce"
+  },
+  "SN124_A798015_Rep2.zip": {
+    "status": "COMPLETE",
+    "bytes": 93813784,
+    "seconds": 35.6,
+    "md5": "db421ccd3e1be463573be562c3266aef"
+  },
+  "SN124_A938797_Rep2.zip": {
+    "status": "COMPLETE",
+    "bytes": 141363392,
+    "seconds": 37.0,
+    "md5": "ee145e0f97146586baa8ef95edae05b0"
+  },
+  "SN124_A595688_Rep2.zip": {
+    "status": "COMPLETE",
+    "bytes": 56124799,
+    "seconds": 37.5,
+    "md5": "808ed49a24eea7d41c575d8c238caa76"
+  },
+  "SN048_A121573_Rep1.zip": {
+    "status": "COMPLETE",
+    "bytes": 149798389,
+    "seconds": 34.1,
+    "md5": "608a39f21da059024121407967a76b8a"
+  },
+  "filtered_count_matrices.tar.gz": {
+    "status": "COMPLETE",
+    "bytes": 155703418,
+    "seconds": 36.1,
+    "md5": "ea1220f0606c4d4e9307468fb2d5427a"
+  },
+  "spatial.tar.gz": {
+    "status": "COMPLETE",
+    "bytes": 54282871,
+    "seconds": 33.7,
+    "md5": "29b02ae433d459d19dc52b75a529e8e9"
+  }
+}

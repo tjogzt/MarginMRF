@@ -1,0 +1,21 @@
+cohort_id,file_name,source_url_or_accession,file_size,file_type,contains_counts,contains_coordinates,contains_annotations,required_or_optional,approval_status
+CRC_CMS_Valdeolivas2024,SN124_A551763_Rep2.zip,https://zenodo.org/records/7760264/files/SN124_A551763_Rep2.zip,61982650,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN123_A938797_Rep1_X.zip,https://zenodo.org/records/7760264/files/SN123_A938797_Rep1_X.zip,108570769,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN123_A595688_Rep1.zip,https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip,99165165,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN048_A416371_Rep2.zip,https://zenodo.org/records/7760264/files/SN048_A416371_Rep2.zip,133062616,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN84_A120838_Rep2.zip,https://zenodo.org/records/7760264/files/SN84_A120838_Rep2.zip,83617743,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN84_A120838_Rep1.zip,https://zenodo.org/records/7760264/files/SN84_A120838_Rep1.zip,53827477,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN123_A798015_Rep1.zip,https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip,81914465,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN123_A551763_Rep1.zip,https://zenodo.org/records/7760264/files/SN123_A551763_Rep1.zip,77094190,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN048_A416371_Rep1.zip,https://zenodo.org/records/7760264/files/SN048_A416371_Rep1.zip,155662933,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN048_A121573_Rep2.zip,https://zenodo.org/records/7760264/files/SN048_A121573_Rep2.zip,153572136,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,Pathology_SpotAnnotations.zip,https://zenodo.org/records/7760264/files/Pathology_SpotAnnotations.zip,702660,zip,no,UNVERIFIED,yes,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN124_A798015_Rep2.zip,https://zenodo.org/records/7760264/files/SN124_A798015_Rep2.zip,93813784,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN124_A938797_Rep2.zip,https://zenodo.org/records/7760264/files/SN124_A938797_Rep2.zip,141363392,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN124_A595688_Rep2.zip,https://zenodo.org/records/7760264/files/SN124_A595688_Rep2.zip,56124799,zip,yes,UNVERIFIED,no,required,APPROVED
+CRC_CMS_Valdeolivas2024,SN048_A121573_Rep1.zip,https://zenodo.org/records/7760264/files/SN048_A121573_Rep1.zip,149798389,zip,yes,UNVERIFIED,no,required,APPROVED
+BREAST_Wu2021,filtered_count_matrices.tar.gz,https://zenodo.org/records/4739739/files/filtered_count_matrices.tar.gz,155703418,tar.gz,yes,no,no,required,APPROVED
+BREAST_Wu2021,spatial.tar.gz,https://zenodo.org/records/4739739/files/spatial.tar.gz,54282871,tar.gz,no,yes,no,required,APPROVED
+BREAST_Wu2021,metadata.tar.gz,https://zenodo.org/records/4739739/files/metadata.tar.gz,217533,tar.gz,no,no,yes,required,APPROVED
+OSCC_Arora2023,GSE208253_RAW.tar,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,160829440,tar,yes,yes,no,required,APPROVED
+OSCC_Arora2023,figshare_20304456_v1_full_dataset_bundle,https://doi.org/10.6084/m9.figshare.20304456.v1,2665483286,figshare dataset bundle (ZIP),UNVERIFIED,UNVERIFIED,yes (article: pathologist annotations imported into Seurat; processed Seurat objects deposited on Figshare),required,APPROVED

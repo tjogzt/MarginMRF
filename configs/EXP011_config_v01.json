@@ -1,0 +1,256 @@
+{
+  "config_id": "EXP011_config_v01",
+  "experiment_id": "EXP011_external_evaluation",
+  "task": "TASK012_external_evaluation",
+  "created": "2026-12-20",
+  "created_at": "2026-12-20T22:58:28+08:00",
+  "runner": "scripts/34_run_external_cohort_evaluation.py",
+  "stage_a_helper": "scripts/35_prepare_external_evaluation_stage_a.py",
+  "protocol_files": {
+    "v01": "docs/decisions/EXTERNAL_EVALUATION_PROTOCOL_v01.md",
+    "amendment01": "docs/decisions/EXTERNAL_EVALUATION_PROTOCOL_v01_amendment01_20261220.md",
+    "amendment02": "docs/decisions/EXTERNAL_EVALUATION_PROTOCOL_v01_amendment02_20261220.md"
+  },
+  "protocol_sha256": {
+    "v01": "f2bc5b440945305caa2dd269e29105301fde4c349d37d1e4b64964a113edaa99",
+    "amendment01": "45e79f5dd56bd16bb2eec05a812401b0fb370de938038415196004cc251ea198",
+    "amendment02": "719a756a7209ea10fa287eb5c3e7fe8ba26bf1957ee3681e2aa3793fac8e3520"
+  },
+  "inputs": {
+    "canonical_root": "data/interim/external_v01",
+    "label_crosswalk_v02": "results/metrics/EXP011_label_crosswalk_v02.csv",
+    "eligibility_v01": "results/metrics/EXP011_eligibility_v01.csv",
+    "patient_section_map_v02": "results/metrics/EXP011_patient_section_map_v02.csv",
+    "oscc_supplementary_table1": "results/metrics/EXP011_oscc_supplementary_table1_v01.csv",
+    "oscc_geo_characteristics": "results/metrics/EXP011_oscc_geo_characteristics_v01.csv",
+    "her2st_exp008_config": "configs/EXP008_config_v01.json",
+    "her2st_exp008_metrics": "results/metrics/EXP008_her2st_metrics.csv"
+  },
+  "cohorts": [
+    "OSCC_Arora2023",
+    "CRC_CMS_Valdeolivas2024",
+    "BREAST_Wu2021"
+  ],
+  "label_sets": {
+    "primary": "v01 primary as amended by amendment02: OSCC/CRC/breast pure tumour vs unambiguous non-tumour; mixed excluded",
+    "S1": "tumour vs stroma only; positive as primary; negative restricted per amendment02 §5",
+    "S2": "mixed tumour-containing categories counted as tumour; CRC tumor&stroma* positive; OSCC S2=primary; DCIS still excluded",
+    "S3": "DCIS counted as tumour; mixed still excluded; breast only (other cohorts S3=primary by v01 definition)"
+  },
+  "label_set_alias_rules": {
+    "OSCC_Arora2023": {
+      "S2": "primary",
+      "S3": "primary"
+    },
+    "CRC_CMS_Valdeolivas2024": {
+      "S3": "primary"
+    },
+    "BREAST_Wu2021": {}
+  },
+  "panels": {
+    "epithelial_primary": {
+      "tumor": [
+        "EPCAM",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "CDH1"
+      ],
+      "stromal": [
+        "COL1A1",
+        "COL1A2",
+        "COL3A1",
+        "DCN",
+        "LUM",
+        "PDGFRA",
+        "ACTA2"
+      ]
+    },
+    "breast_erbb2_sensitivity": {
+      "tumor": [
+        "EPCAM",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "CDH1",
+        "ERBB2"
+      ],
+      "stromal": [
+        "COL1A1",
+        "COL1A2",
+        "COL3A1",
+        "DCN",
+        "LUM",
+        "PDGFRA",
+        "ACTA2"
+      ]
+    },
+    "her2st_original_panel": {
+      "tumor": [
+        "EPCAM",
+        "KRT8",
+        "KRT18",
+        "KRT19",
+        "CDH1",
+        "ERBB2"
+      ],
+      "stromal": [
+        "COL1A1",
+        "COL3A1",
+        "DCN",
+        "LUM",
+        "ACTA2",
+        "PDGFRA"
+      ],
+      "source": "EXP008_config_v01.json marker_panel (unchanged original HER2ST reference)"
+    }
+  },
+  "preprocessing": {
+    "fit_set": "all fit_included spots; labels never enter fit",
+    "library_size": "sum over all genes in source count matrix",
+    "transform": "log1p(count / library_size * 10000)",
+    "hvg_top_n": 2000,
+    "hvg_measure": "variance ddof=0 of log-normalised counts across fit spots; stable descending argsort",
+    "always_retain_panel_genes": true,
+    "marker_score": "per-gene z-score across fit spots on log-normalised selected matrix; mean tumour-side minus mean stromal-side",
+    "missing_panel_genes": "stop",
+    "library_size_target": 10000
+  },
+  "coordinates": {
+    "x": "array_col * 50",
+    "y": "array_row * 50 * sqrt(3) = array_row * 86.6025",
+    "hex_offsets": [
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "model_params": {
+    "n_domains": 4,
+    "beta0": 0.45,
+    "kappa": 1.5,
+    "lambda_couple": 0.6,
+    "n_iter": 40,
+    "knn_k": 6,
+    "seed": 0
+  },
+  "eligibility_thresholds": {
+    "n_labelled": 100,
+    "n_pos": 20,
+    "n_neg": 20,
+    "n_boundary_edges": 10
+  },
+  "evaluation": {
+    "q_sources": [
+      "q_aniso",
+      "q_iso",
+      "q_init"
+    ],
+    "edge_scores": [
+      "D_disagreement",
+      "A_affinity_expected",
+      "P_tumour_state",
+      "C_current_product"
+    ],
+    "node_aggregations": [
+      "mean_k6",
+      "max_k6"
+    ],
+    "baselines": [
+      "marker_score_gradient",
+      "m_field_q_aniso_gradient"
+    ],
+    "primary_estimand": "q_aniso edge AUC",
+    "primary_contrasts": [
+      "A-C",
+      "D-C",
+      "P-D",
+      "A-D"
+    ],
+    "contrast_definitions": {
+      "A-C": "A_affinity_expected - C_current_product",
+      "D-C": "D_disagreement - C_current_product",
+      "P-D": "P_tumour_state - D_disagreement",
+      "A-D": "A_affinity_expected - D_disagreement"
+    },
+    "edge_graph": "Visium hexagonal array offsets; both endpoints must be labelled under the label set",
+    "node_definition": "labelled spot adjacent to opposite-label labelled spot; score restricted to labelled neighbours; zero-labelled-neighbour spots excluded and counted",
+    "aggregation": "patient-first mean across eligible sections; never pool sections or cohorts",
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 0,
+      "method": "patient bootstrap percentile 95% CI",
+      "descriptive": true,
+      "n_lt_8_descriptive": true
+    },
+    "nmi_definition": "normalized_mutual_info_score(label 0/1, argmax q_aniso domain) on labelled fit spots"
+  },
+  "her2st_reference": {
+    "annotated_section_ids": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1",
+      "F1",
+      "G2",
+      "H1"
+    ],
+    "spacing_um": 200,
+    "label_sets": [
+      "primary",
+      "sensitivity"
+    ],
+    "panels": [
+      "her2st_original_panel",
+      "epithelial_primary",
+      "breast_erbb2_sensitivity"
+    ],
+    "gate": "max abs difference of our her2st_original_panel edge AUC vs EXP008_her2st_metrics edge AUC <= 5e-7",
+    "gate_tolerance": 5e-07
+  },
+  "oscc_mapping": {
+    "source": "Arora et al. Nat Commun 2023 Supplementary Information MOESM1, Supplementary Table 1 page 2 + GEO GSE208253 characteristics",
+    "sections": 12,
+    "patients": 10,
+    "fallback_used": false,
+    "fallback_partition_counts": {
+      "two_disjoint_pairs": 1485,
+      "triple": 220
+    },
+    "fallback_note": "if no mapping, enumerate unknown-clustering bounds; mapping found, so fallback not used"
+  },
+  "outputs": {
+    "experiment_dir": "experiments/EXP011_external_evaluation",
+    "section_metrics": "results/metrics/EXP011_section_metrics_v01.csv",
+    "patient_metrics": "results/metrics/EXP011_patient_metrics_v01.csv",
+    "contrasts": "results/metrics/EXP011_contrasts_v01.csv",
+    "calibration": "results/metrics/EXP011_calibration_v01.csv",
+    "her2st_reference": "results/metrics/EXP011_her2st_reference_v01.csv",
+    "her2st_gate": "experiments/EXP011_external_evaluation/EXP011_her2st_gate_v01.json",
+    "fit_manifest": "results/metrics/EXP011_fit_manifest_v01.csv",
+    "cross_cohort_ranges": "results/metrics/EXP011_cross_cohort_ranges_v01.csv"
+  },
+  "no_winner_rule": true
+}

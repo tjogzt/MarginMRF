@@ -1,0 +1,19 @@
+{
+  "section": "A1",
+  "n_spots": 346,
+  "n_genes": 2005,
+  "n_edges": 638,
+  "n_boundary_edges": 30,
+  "n_primary_positive": 282,
+  "n_primary_boundary_spots": 49,
+  "spacing_um": 200.0,
+  "array_col_min": 3,
+  "array_col_max": 26,
+  "array_row_min": 12,
+  "array_row_max": 28,
+  "x_um_min": 600.0,
+  "x_um_max": 5200.0,
+  "y_um_min": 2400.0,
+  "y_um_max": 5600.0,
+  "source": "scripts/17_run_her2st_pilot.py::_prepare_section(A1)"
+}

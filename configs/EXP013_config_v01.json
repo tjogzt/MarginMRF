@@ -1,0 +1,79 @@
+{
+  "config_id": "EXP013_config_v01",
+  "experiment_id": "EXP013_external_moderator",
+  "task": "TASK013_moderator_absolute_tables",
+  "created": "2026-12-20",
+  "created_at": "2026-12-20T23:28:14+08:00",
+  "prerequisite": "TASK012/EXP011 complete and accepted",
+  "mode": "post-hoc descriptive / hypothesis-generating; no refit; no model fitting",
+  "no_refit": true,
+  "inputs": {
+    "patient_metrics": "results/metrics/EXP011_patient_metrics_v01.csv",
+    "section_metrics": "results/metrics/EXP011_section_metrics_v01.csv",
+    "calibration": "results/metrics/EXP011_calibration_v01.csv",
+    "contrasts": "results/metrics/EXP011_contrasts_v01.csv",
+    "eligibility": "results/metrics/EXP011_eligibility_v01.csv",
+    "her2st_reference": "results/metrics/EXP011_her2st_reference_v01.csv",
+    "exp007_her2st_baselines": "results/metrics/EXP007_her2st_baselines_metrics.csv",
+    "exp008_her2st_metrics": "results/metrics/EXP008_her2st_metrics.csv"
+  },
+  "moderator_cohort_label_sets": [
+    {
+      "cohort_id": "OSCC_Arora2023",
+      "label_set": "primary",
+      "n_patients": 10,
+      "estimand": "pure tumour vs non-tumour; OSCC primary"
+    },
+    {
+      "cohort_id": "CRC_CMS_Valdeolivas2024",
+      "label_set": "primary",
+      "n_patients": 6,
+      "estimand": "pure tumour vs non-tumour; CRC primary"
+    },
+    {
+      "cohort_id": "BREAST_Wu2021",
+      "label_set": "S2",
+      "n_patients": 6,
+      "estimand": "tumour-containing vs non-tumour; breast pre-specified sensitivity S2"
+    }
+  ],
+  "moderators": [
+    "marker_score_tumour_auc",
+    "m_field_q_aniso_tumour_auc",
+    "affinity_range",
+    "boundary_edge_prevalence",
+    "label_prevalence"
+  ],
+  "contrasts": [
+    "A-C",
+    "D-C",
+    "P-D",
+    "A-D"
+  ],
+  "moderator_aggregation": "patient mean across eligible sections (1 or 2), from EXP011_calibration_v01.csv; contrasts from EXP011_patient_metrics_v01.csv",
+  "correlation": "scipy.stats.spearmanr; two-sided unadjusted p reported descriptively; overall n=22 mixes label sets (OSCC/CRC primary; breast S2) and cohorts; hypothesis-generating only; within-cohort n=10/6/6 also reported",
+  "absolute_table_definition": "q_aniso edge patient-mean AUC/AUPRC for D/A/P/C and marker_score_gradient, m_field_q_aniso_gradient; cohorts x 4 label sets; breast ERBB2 sensitivity panel separately in panel column",
+  "her2st_panel_definition": "EXP011_her2st_reference q_aniso edge AUC for original/EXTERNAL primary/ERBB2 panels; original-panel baselines from EXP007 where available; new-panel baselines not recomputed (no refit)",
+  "outputs": {
+    "moderator_common": "results/metrics/EXP011_moderator_v01.csv",
+    "moderator_spearman": "results/metrics/EXP013_moderator_spearman_v01.csv",
+    "moderator_sign_groups": "results/metrics/EXP013_moderator_sign_groups_v01.csv",
+    "absolute_values": "results/metrics/EXP013_absolute_values_v01.csv",
+    "s1_score_comparison": "results/metrics/EXP013_s1_score_comparison_v01.csv",
+    "s1_contrast_comparison": "results/metrics/EXP013_s1_contrast_comparison_v01.csv",
+    "s1_calibration_comparison": "results/metrics/EXP013_s1_calibration_comparison_v01.csv",
+    "q_source_comparison": "results/metrics/EXP013_q_source_summary_v01.csv",
+    "node_adjacency_summary": "results/metrics/EXP013_node_adjacency_summary_v01.csv",
+    "auprc_concordance": "results/metrics/EXP013_auprc_concordance_v01.csv",
+    "her2st_panel_comparison": "results/metrics/EXP013_her2st_panel_comparison_v01.csv",
+    "her2st_panel_deltas": "results/metrics/EXP013_her2st_panel_deltas_v01.csv",
+    "figure_png": "results/figures/main/FigEXP011_moderator_v01.png",
+    "figure_pdf": "results/figures/main/FigEXP011_moderator_v01.pdf",
+    "figure_source_data": "results/figures/source_data/FigEXP011_moderator_v01_source_data.csv",
+    "report": "experiments/EXP013_external_moderator/RUN_REPORT.md",
+    "absolute_values_long": "results/metrics/EXP013_absolute_values_long_v01.csv",
+    "her2st_baseline_reference": "results/metrics/EXP013_her2st_baseline_reference_v01.csv"
+  },
+  "no_winner_rule": true,
+  "notes": "No model refits; all values derive from accepted EXP011/EXP007/EXP008 CSV outputs. HER2ST baselines for the two new panels were not saved by TASK012 and cannot be computed without refitting; not recomputed per TASK013."
+}

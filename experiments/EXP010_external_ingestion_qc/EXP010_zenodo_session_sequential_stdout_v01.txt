@@ -1,0 +1,7 @@
+HTTP metadata.tar.gz 403 772 expected 217533 2.7 s
+FAIL_STOP metadata.tar.gz 403 772
+ALLDONE
+HTTP metadata.tar.gz 200 217533 expected 217533 3.4 s
+DONE metadata.tar.gz 3.4 s
+HTTP Pathology_SpotAnnotations.zip 200 702660 expected 702660 4.6 s
+DONE Pathology_SpotAnnotations.zip 4.6 s

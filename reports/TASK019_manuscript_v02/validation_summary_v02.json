@@ -1,0 +1,49 @@
+{
+  "task": "TASK019_manuscript_v02",
+  "date": "2026-12-22",
+  "word_counts": {
+    "Abstract": 262,
+    "Introduction": 615,
+    "Discussion": 1185
+  },
+  "word_counts_all_sections": {
+    "Abstract": 262,
+    "Introduction": 615,
+    "Results": 2306,
+    "Discussion": 1185,
+    "Methods": 2291,
+    "Data and code availability": 107,
+    "Limitations": 242
+  },
+  "word_caps": {
+    "Abstract": 300,
+    "Introduction": 900,
+    "Discussion": 1200
+  },
+  "paragraphs": 65,
+  "claim_map_rows": 65,
+  "claim_ids_in_map": 83,
+  "ledger_claims": 98,
+  "literature_keys_in_map": 25,
+  "bib_entries": 25,
+  "numeric_paragraphs": 55,
+  "unknown_claim_ids": [],
+  "banned_term_hits": {
+    "\\bTASK\\d{3}\\b": 0,
+    "\\bEXP\\d{3}\\b": 0,
+    "docs/": 0,
+    "configs/": 0,
+    "results/": 0,
+    "scripts/": 0,
+    "often treated as if interchangeable": 0,
+    "no published-method benchmark": 0,
+    "state of the art": 0,
+    "winner": 0,
+    "determines": 0,
+    "U\\[:,1:6\\]": 0
+  },
+  "v01_draft_sha256_unchanged": true,
+  "draft_v02_sha256": "2f8277904d086c7324d25ad147b9fcbd385e613e277da862952e48a2cf0bf506",
+  "claim_map_v02_sha256": "6f09ad82d8a595b2e931e277a5914017af6eceb98aaf060a4f83986a48791020",
+  "references_v02_sha256": "a69449094ef1b8075482b0f6bb43786091d45b46ff83849636066bcb1c6f13d4"
+}

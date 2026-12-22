@@ -1,0 +1,12 @@
+{
+  "files": {
+    "A1_X.npy": "bb7870125e8a3f0f45066401b076d8098371910eabe8f53db979b7460464a9ad",
+    "A1_X.mtx": "bd051b4cc83db90155e39dbdc686afc1da5d640f83d0206117bce687589cc214",
+    "A1_coords.tsv": "415c6c300520cfa677bfe620f41c8d0f48e2f729bb9de8123ae32b3d62d27bbb",
+    "A1_genes.tsv": "4273d0426d24213db0e5329987748e10d18cc652b26d376d330cc34d2d598a46",
+    "A1_meta.json": "c635489669dc5068d3eedeb382973e9f61346d590810a465e5d71c72c1984232",
+    "data/raw/HER2ST/count-matrices/A1.tsv.gz": "d91035e5d8a9c4ce7865e4c61446deec1a7318602d41b3220e9fcb3ce7e41fe3",
+    "data/raw/HER2ST/spot-selections/A1_selection.tsv.gz": "9618e2a3e543dd997274d45c622b1b4dcc3b8a7be6938393e55e2dc37025981d",
+    "data/raw/HER2ST/meta/A1_labeled_coordinates.tsv": "23a0a68dccd54a8397ea4066994edb7110e88373d5b3bc6e35254dda9253fa5f"
+  }
+}

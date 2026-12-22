@@ -1,0 +1,43 @@
+{
+  "stage": "A",
+  "status": "all_nine_attempts_success",
+  "protocol_sha256": "a798f4757ad7ec95db8e01e1566e28a68e6ab1974fc65b8e0cb21065d9c83cc1",
+  "config_sha256": "28052fb444272191f7c7cf3f047b74aebf4c997951e846ff47c0352d392e18cf",
+  "input_manifest_sha256": "b7137f9c5bff79c1e388d98cccbf54576f3834107a9d05c3bdb5dafaa8bd8ec4",
+  "n_attempts_success": 9,
+  "n_methods": 3,
+  "K_primary": 4,
+  "K_sensitivity": 2,
+  "seed_repeatable_K4": {
+    "BayesSpace": true,
+    "SpaGCN": true,
+    "GraphST": true
+  },
+  "outcome_metrics_computed": false,
+  "projection": {
+    "eligible_sections": 38,
+    "eligible_spot_total": 62844,
+    "mean_spots": 1653.7894736842106,
+    "median_spots": 1389.0,
+    "min_spots": 176,
+    "max_spots": 4895,
+    "a1_spots": 346,
+    "total_spot_ratio_vs_A1": 181.63005780346822,
+    "sum_spot_sq_ratio_vs_A1": 1295.977196030606,
+    "method_mean_A1_wall_sec": {
+      "BayesSpace": 85.87819999999999,
+      "SpaGCN": 3.4492,
+      "GraphST": 9.8744
+    },
+    "total_a1_x228_hours": 2.0942602222222217,
+    "total_spot_linear_hours": 10.010015926782273,
+    "total_quadratic_sensitivity_hours": 9.592823205018544,
+    "total_quadratic_sensitivity_with_BayesSpace_linear_hours": 18.258413443939546,
+    "assumption": "A1 mean wall time per fit; spot-linear scaling for all; a quadratic-in-n sensitivity is shown only for SpaGCN/GraphST, whose installed 10X paths build dense n*n adjacency.",
+    "no_stage_b_run": true
+  },
+  "files": {
+    "metrics": "experiments/EXP016_published_benchmark/STAGE_A_SMOKE_METRICS_v01.csv",
+    "projection": "experiments/EXP016_published_benchmark/STAGE_A_SMOKE_PROJECTION_v01.csv"
+  }
+}

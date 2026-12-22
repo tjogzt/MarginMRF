@@ -1,0 +1,15 @@
+graphs:  {('compact', 'truth_sign'): (2760, 107), ('compact', 'exclude_band_100'): (2460, 79), ('compact', 'exclude_band_200'): (2184, 68), ('infiltrative', 'truth_sign'): (2760, 116), ('infiltrative', 'exclude_band_100'): (2490, 81), ('infiltrative', 'exclude_band_200'): (2232, 57), ('multifocal', 'truth_sign'): (2760, 118), ('multifocal', 'exclude_band_100'): (2412, 84), ('multifocal', 'exclude_band_200'): (2097, 65)}
+processed 30 /360 1.2 s
+processed 60 /360 2.6 s
+processed 90 /360 3.8 s
+processed 120 /360 5.0 s
+processed 150 /360 6.2 s
+processed 180 /360 7.4 s
+processed 210 /360 8.5 s
+processed 240 /360 9.7 s
+processed 270 /360 10.8 s
+processed 300 /360 12.0 s
+processed 330 /360 13.1 s
+processed 360 /360 14.2 s
+wrote wide (1080, 35) long (6480, 19) elapsed 14.2
+nonfinite 0

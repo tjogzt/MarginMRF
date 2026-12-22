@@ -1,0 +1,298 @@
+MODE remaining task_pool 225 already_terminal 0 to_run 225 workers 8 timeout 3600
+PROGRESS 1 / 225 status success BREAST_Wu2021__1160920F__SpaGCN__K2 wall_s 7.0016 rss_mb 1162.83 this_run_success 1 failed 0 other 0
+PROGRESS 2 / 225 status success BREAST_Wu2021__1142243F__SpaGCN__K2 wall_s 7.507 rss_mb 1159.86 this_run_success 2 failed 0 other 0
+PROGRESS 3 / 225 status success BREAST_Wu2021__1142243F__SpaGCN__K4 wall_s 7.8309 rss_mb 1298.22 this_run_success 3 failed 0 other 0
+PROGRESS 4 / 225 status success BREAST_Wu2021__1142243F__GraphST__K4 wall_s 228.7651 rss_mb 2911.17 this_run_success 4 failed 0 other 0
+PROGRESS 5 / 225 status success BREAST_Wu2021__1160920F__GraphST__K2 wall_s 234.4953 rss_mb 2977.64 this_run_success 5 failed 0 other 0
+COUNTS {"success": 8}
+PROGRESS 6 / 225 status success BREAST_Wu2021__1142243F__GraphST__K2 wall_s 227.8201 rss_mb 2922.09 this_run_success 6 failed 0 other 0
+PROGRESS 7 / 225 status success OSCC_Arora2023__sample_9__SpaGCN__K4 wall_s 8.0353 rss_mb 986.3 this_run_success 7 failed 0 other 0
+PROGRESS 8 / 225 status success OSCC_Arora2023__sample_9__SpaGCN__K2 wall_s 6.7239 rss_mb 886.39 this_run_success 8 failed 0 other 0
+PROGRESS 9 / 225 status success OSCC_Arora2023__sample_9__GraphST__K4 wall_s 134.7407 rss_mb 2239.53 this_run_success 9 failed 0 other 0
+PROGRESS 10 / 225 status success OSCC_Arora2023__sample_9__GraphST__K2 wall_s 133.1941 rss_mb 2239.36 this_run_success 10 failed 0 other 0
+COUNTS {"success": 13}
+PROGRESS 11 / 225 status success OSCC_Arora2023__sample_6__SpaGCN__K4 wall_s 6.9212 rss_mb 966.56 this_run_success 11 failed 0 other 0
+PROGRESS 12 / 225 status success OSCC_Arora2023__sample_6__SpaGCN__K2 wall_s 6.6205 rss_mb 855.94 this_run_success 12 failed 0 other 0
+PROGRESS 13 / 225 status success OSCC_Arora2023__sample_6__GraphST__K4 wall_s 99.6347 rss_mb 2094.48 this_run_success 13 failed 0 other 0
+PROGRESS 14 / 225 status success OSCC_Arora2023__sample_6__GraphST__K2 wall_s 79.4689 rss_mb 2101.03 this_run_success 14 failed 0 other 0
+PROGRESS 15 / 225 status success OSCC_Arora2023__sample_9__BayesSpace__K4 wall_s 1214.4095 rss_mb 1796.69 this_run_success 15 failed 0 other 0
+COUNTS {"success": 18}
+PROGRESS 16 / 225 status success OSCC_Arora2023__sample_9__BayesSpace__K2 wall_s 1218.5693 rss_mb 1771.28 this_run_success 16 failed 0 other 0
+PROGRESS 17 / 225 status success OSCC_Arora2023__sample_7__SpaGCN__K4 wall_s 6.5679 rss_mb 792.83 this_run_success 17 failed 0 other 0
+PROGRESS 18 / 225 status success OSCC_Arora2023__sample_7__SpaGCN__K2 wall_s 4.8605 rss_mb 782.55 this_run_success 18 failed 0 other 0
+PROGRESS 19 / 225 status success OSCC_Arora2023__sample_7__GraphST__K4 wall_s 69.2404 rss_mb 1846.12 this_run_success 19 failed 0 other 0
+PROGRESS 20 / 225 status success OSCC_Arora2023__sample_6__BayesSpace__K4 wall_s 1107.6898 rss_mb 1727.94 this_run_success 20 failed 0 other 0
+COUNTS {"success": 23}
+PROGRESS 21 / 225 status success OSCC_Arora2023__sample_7__GraphST__K2 wall_s 65.555 rss_mb 1852.3 this_run_success 21 failed 0 other 0
+PROGRESS 22 / 225 status success OSCC_Arora2023__sample_6__BayesSpace__K2 wall_s 1053.8538 rss_mb 1727.5 this_run_success 22 failed 0 other 0
+PROGRESS 23 / 225 status success OSCC_Arora2023__sample_10__SpaGCN__K4 wall_s 4.8697 rss_mb 841.86 this_run_success 23 failed 0 other 0
+PROGRESS 24 / 225 status success OSCC_Arora2023__sample_10__SpaGCN__K2 wall_s 4.7675 rss_mb 783.97 this_run_success 24 failed 0 other 0
+PROGRESS 25 / 225 status success OSCC_Arora2023__sample_7__BayesSpace__K4 wall_s 892.5495 rss_mb 1632.08 this_run_success 25 failed 0 other 0
+COUNTS {"success": 28}
+PROGRESS 26 / 225 status success OSCC_Arora2023__sample_10__GraphST__K4 wall_s 74.2271 rss_mb 1816.0 this_run_success 26 failed 0 other 0
+PROGRESS 27 / 225 status success OSCC_Arora2023__sample_10__GraphST__K2 wall_s 73.1897 rss_mb 1814.55 this_run_success 27 failed 0 other 0
+PROGRESS 28 / 225 status success BREAST_Wu2021__1142243F__BayesSpace__K2 wall_s 1569.633 rss_mb 2052.33 this_run_success 28 failed 0 other 0
+PROGRESS 29 / 225 status success BREAST_Wu2021__1142243F__BayesSpace__K4 wall_s 1571.7407 rss_mb 2044.62 this_run_success 29 failed 0 other 0
+PROGRESS 30 / 225 status success OSCC_Arora2023__sample_8__SpaGCN__K4 wall_s 5.3652 rss_mb 834.11 this_run_success 30 failed 0 other 0
+COUNTS {"success": 33}
+PROGRESS 31 / 225 status success OSCC_Arora2023__sample_8__SpaGCN__K2 wall_s 4.9772 rss_mb 774.88 this_run_success 31 failed 0 other 0
+PROGRESS 32 / 225 status success BREAST_Wu2021__1160920F__BayesSpace__K2 wall_s 1613.4515 rss_mb 2072.81 this_run_success 32 failed 0 other 0
+PROGRESS 33 / 225 status success OSCC_Arora2023__sample_8__GraphST__K4 wall_s 70.1234 rss_mb 1715.45 this_run_success 33 failed 0 other 0
+PROGRESS 34 / 225 status success OSCC_Arora2023__sample_8__GraphST__K2 wall_s 69.6076 rss_mb 1716.03 this_run_success 34 failed 0 other 0
+PROGRESS 35 / 225 status success BREAST_Wu2021__CID4290__SpaGCN__K4 wall_s 5.13 rss_mb 794.95 this_run_success 35 failed 0 other 0
+COUNTS {"success": 38}
+PROGRESS 36 / 225 status success BREAST_Wu2021__CID4290__SpaGCN__K2 wall_s 4.8142 rss_mb 773.91 this_run_success 36 failed 0 other 0
+PROGRESS 37 / 225 status success BREAST_Wu2021__CID4290__GraphST__K4 wall_s 52.9171 rss_mb 1686.33 this_run_success 37 failed 0 other 0
+PROGRESS 38 / 225 status success BREAST_Wu2021__CID4290__GraphST__K2 wall_s 69.3341 rss_mb 1700.75 this_run_success 38 failed 0 other 0
+PROGRESS 39 / 225 status success OSCC_Arora2023__sample_7__BayesSpace__K2 wall_s 1103.4005 rss_mb 1623.64 this_run_success 39 failed 0 other 0
+PROGRESS 40 / 225 status success OSCC_Arora2023__sample_10__BayesSpace__K4 wall_s 1135.4145 rss_mb 1609.0 this_run_success 40 failed 0 other 0
+COUNTS {"success": 43}
+PROGRESS 41 / 225 status success OSCC_Arora2023__sample_10__BayesSpace__K2 wall_s 1112.5352 rss_mb 1611.39 this_run_success 41 failed 0 other 0
+PROGRESS 42 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep2__SpaGCN__K2 wall_s 8.0231 rss_mb 759.7 this_run_success 42 failed 0 other 0
+PROGRESS 43 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep2__SpaGCN__K4 wall_s 9.1151 rss_mb 834.23 this_run_success 43 failed 0 other 0
+PROGRESS 44 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep2__GraphST__K2 wall_s 76.9624 rss_mb 1668.38 this_run_success 44 failed 0 other 0
+PROGRESS 45 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep2__GraphST__K4 wall_s 77.6205 rss_mb 1675.86 this_run_success 45 failed 0 other 0
+COUNTS {"success": 48}
+PROGRESS 46 / 225 status success OSCC_Arora2023__sample_8__BayesSpace__K4 wall_s 1071.5743 rss_mb 1495.31 this_run_success 46 failed 0 other 0
+PROGRESS 47 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep1__SpaGCN__K4 wall_s 6.8289 rss_mb 823.97 this_run_success 47 failed 0 other 0
+PROGRESS 48 / 225 status success OSCC_Arora2023__sample_8__BayesSpace__K2 wall_s 1061.4423 rss_mb 1484.97 this_run_success 48 failed 0 other 0
+PROGRESS 49 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep1__SpaGCN__K2 wall_s 5.9514 rss_mb 762.45 this_run_success 49 failed 0 other 0
+PROGRESS 50 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep1__GraphST__K4 wall_s 69.6561 rss_mb 1665.22 this_run_success 50 failed 0 other 0
+COUNTS {"success": 53}
+PROGRESS 51 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep1__GraphST__K2 wall_s 68.1993 rss_mb 1660.78 this_run_success 51 failed 0 other 0
+PROGRESS 52 / 225 status success BREAST_Wu2021__CID4290__BayesSpace__K4 wall_s 1057.8073 rss_mb 1485.61 this_run_success 52 failed 0 other 0
+PROGRESS 53 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep1__SpaGCN__K4 wall_s 5.4335 rss_mb 781.09 this_run_success 53 failed 0 other 0
+PROGRESS 54 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep1__SpaGCN__K2 wall_s 5.0935 rss_mb 722.8 this_run_success 54 failed 0 other 0
+PROGRESS 55 / 225 status success BREAST_Wu2021__CID4290__BayesSpace__K2 wall_s 1058.667 rss_mb 1490.7 this_run_success 55 failed 0 other 0
+COUNTS {"success": 58}
+PROGRESS 56 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep1__GraphST__K4 wall_s 52.1063 rss_mb 1593.7 this_run_success 56 failed 0 other 0
+PROGRESS 57 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep1__GraphST__K2 wall_s 51.9918 rss_mb 1606.56 this_run_success 57 failed 0 other 0
+PROGRESS 58 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep2__BayesSpace__K4 wall_s 1030.1635 rss_mb 1477.52 this_run_success 58 failed 0 other 0
+PROGRESS 59 / 225 status success OSCC_Arora2023__sample_11__SpaGCN__K4 wall_s 5.4168 rss_mb 766.83 this_run_success 59 failed 0 other 0
+PROGRESS 60 / 225 status success OSCC_Arora2023__sample_11__SpaGCN__K2 wall_s 5.4658 rss_mb 743.03 this_run_success 60 failed 0 other 0
+COUNTS {"success": 63}
+PROGRESS 61 / 225 status success OSCC_Arora2023__sample_11__GraphST__K4 wall_s 47.1758 rss_mb 1679.7 this_run_success 61 failed 0 other 0
+PROGRESS 62 / 225 status success OSCC_Arora2023__sample_11__GraphST__K2 wall_s 48.0746 rss_mb 1681.2 this_run_success 62 failed 0 other 0
+PROGRESS 63 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep2__BayesSpace__K2 wall_s 852.851 rss_mb 1471.53 this_run_success 63 failed 0 other 0
+PROGRESS 64 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep1__BayesSpace__K2 wall_s 749.4799 rss_mb 1474.66 this_run_success 64 failed 0 other 0
+PROGRESS 65 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A938797_Rep1_X__SpaGCN__K4 wall_s 6.7212 rss_mb 772.25 this_run_success 65 failed 0 other 0
+COUNTS {"success": 68}
+PROGRESS 66 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep1__BayesSpace__K4 wall_s 760.8006 rss_mb 1476.19 this_run_success 66 failed 0 other 0
+PROGRESS 67 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A938797_Rep1_X__SpaGCN__K2 wall_s 5.7381 rss_mb 716.47 this_run_success 67 failed 0 other 0
+PROGRESS 68 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep1__BayesSpace__K2 wall_s 706.9221 rss_mb 1454.92 this_run_success 68 failed 0 other 0
+PROGRESS 69 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A121573_Rep1__BayesSpace__K4 wall_s 711.9124 rss_mb 1458.97 this_run_success 69 failed 0 other 0
+PROGRESS 70 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A938797_Rep1_X__GraphST__K2 wall_s 55.8694 rss_mb 1667.83 this_run_success 70 failed 0 other 0
+COUNTS {"success": 73}
+PROGRESS 71 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A938797_Rep1_X__GraphST__K4 wall_s 57.6014 rss_mb 1716.92 this_run_success 71 failed 0 other 0
+PROGRESS 72 / 225 status success OSCC_Arora2023__sample_4__SpaGCN__K2 wall_s 5.094 rss_mb 753.59 this_run_success 72 failed 0 other 0
+PROGRESS 73 / 225 status success OSCC_Arora2023__sample_4__SpaGCN__K4 wall_s 5.388 rss_mb 795.08 this_run_success 73 failed 0 other 0
+PROGRESS 74 / 225 status success OSCC_Arora2023__sample_11__BayesSpace__K4 wall_s 690.0552 rss_mb 1447.72 this_run_success 74 failed 0 other 0
+PROGRESS 75 / 225 status success OSCC_Arora2023__sample_11__BayesSpace__K2 wall_s 678.9028 rss_mb 1413.81 this_run_success 75 failed 0 other 0
+COUNTS {"success": 78}
+PROGRESS 76 / 225 status success OSCC_Arora2023__sample_4__GraphST__K2 wall_s 56.6626 rss_mb 1853.84 this_run_success 76 failed 0 other 0
+PROGRESS 77 / 225 status success OSCC_Arora2023__sample_4__GraphST__K4 wall_s 56.9269 rss_mb 1869.25 this_run_success 77 failed 0 other 0
+PROGRESS 78 / 225 status success OSCC_Arora2023__sample_2__SpaGCN__K2 wall_s 5.5518 rss_mb 858.12 this_run_success 78 failed 0 other 0
+PROGRESS 79 / 225 status success OSCC_Arora2023__sample_2__SpaGCN__K4 wall_s 5.854 rss_mb 921.98 this_run_success 79 failed 0 other 0
+PROGRESS 80 / 225 status success OSCC_Arora2023__sample_2__GraphST__K2 wall_s 55.8832 rss_mb 1807.92 this_run_success 80 failed 0 other 0
+COUNTS {"success": 83}
+PROGRESS 81 / 225 status success OSCC_Arora2023__sample_2__GraphST__K4 wall_s 56.1931 rss_mb 1846.75 this_run_success 81 failed 0 other 0
+PROGRESS 82 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A938797_Rep1_X__BayesSpace__K4 wall_s 683.3335 rss_mb 1429.0 this_run_success 82 failed 0 other 0
+PROGRESS 83 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep2__SpaGCN__K4 wall_s 5.8667 rss_mb 889.58 this_run_success 83 failed 0 other 0
+PROGRESS 84 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep2__SpaGCN__K2 wall_s 5.4329 rss_mb 870.45 this_run_success 84 failed 0 other 0
+PROGRESS 85 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep2__GraphST__K4 wall_s 42.6234 rss_mb 1772.95 this_run_success 85 failed 0 other 0
+COUNTS {"success": 88}
+PROGRESS 86 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep2__GraphST__K2 wall_s 43.4295 rss_mb 1781.94 this_run_success 86 failed 0 other 0
+PROGRESS 87 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A938797_Rep1_X__BayesSpace__K2 wall_s 679.8832 rss_mb 1422.88 this_run_success 87 failed 0 other 0
+PROGRESS 88 / 225 status success OSCC_Arora2023__sample_2__BayesSpace__K4 wall_s 570.3256 rss_mb 1434.66 this_run_success 88 failed 0 other 0
+PROGRESS 89 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A938797_Rep2__SpaGCN__K4 wall_s 4.9405 rss_mb 856.52 this_run_success 89 failed 0 other 0
+PROGRESS 90 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A938797_Rep2__SpaGCN__K2 wall_s 4.8389 rss_mb 818.38 this_run_success 90 failed 0 other 0
+COUNTS {"success": 93}
+PROGRESS 91 / 225 status success OSCC_Arora2023__sample_4__BayesSpace__K4 wall_s 641.7439 rss_mb 1499.19 this_run_success 91 failed 0 other 0
+PROGRESS 92 / 225 status success OSCC_Arora2023__sample_2__BayesSpace__K2 wall_s 575.7527 rss_mb 1436.44 this_run_success 92 failed 0 other 0
+PROGRESS 93 / 225 status success OSCC_Arora2023__sample_4__BayesSpace__K2 wall_s 639.8026 rss_mb 1486.17 this_run_success 93 failed 0 other 0
+PROGRESS 94 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A938797_Rep2__GraphST__K4 wall_s 43.9546 rss_mb 1765.27 this_run_success 94 failed 0 other 0
+PROGRESS 95 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A938797_Rep2__GraphST__K2 wall_s 43.1547 rss_mb 1756.98 this_run_success 95 failed 0 other 0
+COUNTS {"success": 98}
+PROGRESS 96 / 225 status success OSCC_Arora2023__sample_5__SpaGCN__K4 wall_s 4.799 rss_mb 786.66 this_run_success 96 failed 0 other 0
+PROGRESS 97 / 225 status success OSCC_Arora2023__sample_5__SpaGCN__K2 wall_s 4.5393 rss_mb 782.98 this_run_success 97 failed 0 other 0
+PROGRESS 98 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep2__BayesSpace__K4 wall_s 549.9357 rss_mb 1424.53 this_run_success 98 failed 0 other 0
+PROGRESS 99 / 225 status success CRC_CMS_Valdeolivas2024__SN048_A416371_Rep2__BayesSpace__K2 wall_s 550.1494 rss_mb 1425.7 this_run_success 99 failed 0 other 0
+PROGRESS 100 / 225 status success OSCC_Arora2023__sample_5__GraphST__K4 wall_s 45.0514 rss_mb 1768.2 this_run_success 100 failed 0 other 0
+COUNTS {"success": 103}
+PROGRESS 101 / 225 status success OSCC_Arora2023__sample_5__GraphST__K2 wall_s 45.0621 rss_mb 1775.7 this_run_success 101 failed 0 other 0
+PROGRESS 102 / 225 status success OSCC_Arora2023__sample_12__SpaGCN__K4 wall_s 5.8616 rss_mb 808.69 this_run_success 102 failed 0 other 0
+PROGRESS 103 / 225 status success OSCC_Arora2023__sample_12__SpaGCN__K2 wall_s 4.9618 rss_mb 761.83 this_run_success 103 failed 0 other 0
+PROGRESS 104 / 225 status success OSCC_Arora2023__sample_12__GraphST__K4 wall_s 42.0352 rss_mb 1688.95 this_run_success 104 failed 0 other 0
+PROGRESS 105 / 225 status success OSCC_Arora2023__sample_12__GraphST__K2 wall_s 41.5336 rss_mb 1684.69 this_run_success 105 failed 0 other 0
+COUNTS {"success": 108}
+PROGRESS 106 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A938797_Rep2__BayesSpace__K4 wall_s 507.9201 rss_mb 1395.06 this_run_success 106 failed 0 other 0
+PROGRESS 107 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A551763_Rep2__SpaGCN__K4 wall_s 4.6855 rss_mb 717.78 this_run_success 107 failed 0 other 0
+PROGRESS 108 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A551763_Rep2__SpaGCN__K2 wall_s 4.5202 rss_mb 710.7 this_run_success 108 failed 0 other 0
+PROGRESS 109 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A551763_Rep2__GraphST__K4 wall_s 24.3484 rss_mb 1449.25 this_run_success 109 failed 0 other 0
+PROGRESS 110 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A551763_Rep2__GraphST__K2 wall_s 24.1857 rss_mb 1450.39 this_run_success 110 failed 0 other 0
+COUNTS {"success": 113}
+PROGRESS 111 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A938797_Rep2__BayesSpace__K2 wall_s 501.0523 rss_mb 1391.62 this_run_success 111 failed 0 other 0
+PROGRESS 112 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A551763_Rep2__BayesSpace__K2 wall_s 345.5513 rss_mb 1276.02 this_run_success 112 failed 0 other 0
+PROGRESS 113 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A551763_Rep2__BayesSpace__K4 wall_s 349.1944 rss_mb 1283.75 this_run_success 113 failed 0 other 0
+PROGRESS 114 / 225 status success BREAST_Wu2021__CID4465__SpaGCN__K4 wall_s 4.425 rss_mb 701.53 this_run_success 114 failed 0 other 0
+PROGRESS 115 / 225 status success BREAST_Wu2021__CID4465__SpaGCN__K2 wall_s 4.3553 rss_mb 712.19 this_run_success 115 failed 0 other 0
+COUNTS {"success": 118}
+PROGRESS 116 / 225 status success OSCC_Arora2023__sample_5__BayesSpace__K4 wall_s 489.7381 rss_mb 1420.73 this_run_success 116 failed 0 other 0
+PROGRESS 117 / 225 status success OSCC_Arora2023__sample_5__BayesSpace__K2 wall_s 490.5656 rss_mb 1410.69 this_run_success 117 failed 0 other 0
+PROGRESS 118 / 225 status success OSCC_Arora2023__sample_12__BayesSpace__K4 wall_s 455.2469 rss_mb 1350.66 this_run_success 118 failed 0 other 0
+PROGRESS 119 / 225 status success OSCC_Arora2023__sample_12__BayesSpace__K2 wall_s 456.8973 rss_mb 1339.22 this_run_success 119 failed 0 other 0
+PROGRESS 120 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A595688_Rep1__SpaGCN__K4 wall_s 5.032 rss_mb 744.17 this_run_success 120 failed 0 other 0
+COUNTS {"success": 123}
+PROGRESS 121 / 225 status success BREAST_Wu2021__CID4465__GraphST__K4 wall_s 26.1544 rss_mb 1459.47 this_run_success 121 failed 0 other 0
+PROGRESS 122 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A595688_Rep1__SpaGCN__K2 wall_s 4.7582 rss_mb 700.27 this_run_success 122 failed 0 other 0
+PROGRESS 123 / 225 status success BREAST_Wu2021__CID4465__GraphST__K2 wall_s 26.051 rss_mb 1458.36 this_run_success 123 failed 0 other 0
+PROGRESS 124 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A595688_Rep1__GraphST__K4 wall_s 26.1681 rss_mb 1453.88 this_run_success 124 failed 0 other 0
+PROGRESS 125 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A595688_Rep1__GraphST__K2 wall_s 25.9912 rss_mb 1462.61 this_run_success 125 failed 0 other 0
+COUNTS {"success": 128}
+PROGRESS 126 / 225 status success OSCC_Arora2023__sample_1__SpaGCN__K4 wall_s 4.4792 rss_mb 690.44 this_run_success 126 failed 0 other 0
+PROGRESS 127 / 225 status success OSCC_Arora2023__sample_1__SpaGCN__K2 wall_s 4.4068 rss_mb 663.11 this_run_success 127 failed 0 other 0
+PROGRESS 128 / 225 status success OSCC_Arora2023__sample_1__GraphST__K4 wall_s 25.8187 rss_mb 1467.31 this_run_success 128 failed 0 other 0
+PROGRESS 129 / 225 status success OSCC_Arora2023__sample_1__GraphST__K2 wall_s 25.7438 rss_mb 1463.89 this_run_success 129 failed 0 other 0
+PROGRESS 130 / 225 status success BREAST_Wu2021__CID4465__BayesSpace__K4 wall_s 348.5015 rss_mb 1280.89 this_run_success 130 failed 0 other 0
+COUNTS {"success": 133}
+PROGRESS 131 / 225 status success BREAST_Wu2021__CID44971__SpaGCN__K4 wall_s 4.385 rss_mb 698.17 this_run_success 131 failed 0 other 0
+PROGRESS 132 / 225 status success BREAST_Wu2021__CID44971__SpaGCN__K2 wall_s 4.4129 rss_mb 678.78 this_run_success 132 failed 0 other 0
+PROGRESS 133 / 225 status success BREAST_Wu2021__CID44971__GraphST__K4 wall_s 22.5174 rss_mb 1427.05 this_run_success 133 failed 0 other 0
+PROGRESS 134 / 225 status success BREAST_Wu2021__CID44971__GraphST__K2 wall_s 22.588 rss_mb 1437.27 this_run_success 134 failed 0 other 0
+PROGRESS 135 / 225 status success BREAST_Wu2021__CID4465__BayesSpace__K2 wall_s 344.008 rss_mb 1276.39 this_run_success 135 failed 0 other 0
+COUNTS {"success": 138}
+PROGRESS 136 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A595688_Rep1__BayesSpace__K4 wall_s 340.6924 rss_mb 1262.89 this_run_success 136 failed 0 other 0
+PROGRESS 137 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A595688_Rep1__BayesSpace__K2 wall_s 339.1854 rss_mb 1253.86 this_run_success 137 failed 0 other 0
+PROGRESS 138 / 225 status success BREAST_Wu2021__CID4535__SpaGCN__K4 wall_s 4.4447 rss_mb 675.45 this_run_success 138 failed 0 other 0
+PROGRESS 139 / 225 status success BREAST_Wu2021__CID4535__SpaGCN__K2 wall_s 4.4005 rss_mb 674.62 this_run_success 139 failed 0 other 0
+PROGRESS 140 / 225 status success OSCC_Arora2023__sample_1__BayesSpace__K2 wall_s 334.9833 rss_mb 1278.78 this_run_success 140 failed 0 other 0
+COUNTS {"success": 143}
+PROGRESS 141 / 225 status success OSCC_Arora2023__sample_1__BayesSpace__K4 wall_s 339.107 rss_mb 1289.66 this_run_success 141 failed 0 other 0
+PROGRESS 142 / 225 status success BREAST_Wu2021__CID4535__GraphST__K4 wall_s 24.4313 rss_mb 1447.28 this_run_success 142 failed 0 other 0
+PROGRESS 143 / 225 status success BREAST_Wu2021__CID4535__GraphST__K2 wall_s 24.3149 rss_mb 1441.91 this_run_success 143 failed 0 other 0
+PROGRESS 144 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep2__SpaGCN__K2 wall_s 4.4998 rss_mb 674.75 this_run_success 144 failed 0 other 0
+PROGRESS 145 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep2__SpaGCN__K4 wall_s 4.5149 rss_mb 671.8 this_run_success 145 failed 0 other 0
+COUNTS {"success": 148}
+PROGRESS 146 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep2__GraphST__K2 wall_s 24.4684 rss_mb 1879.95 this_run_success 146 failed 0 other 0
+PROGRESS 147 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep2__GraphST__K4 wall_s 24.4797 rss_mb 1841.38 this_run_success 147 failed 0 other 0
+PROGRESS 148 / 225 status success BREAST_Wu2021__CID44971__BayesSpace__K4 wall_s 329.7293 rss_mb 1272.42 this_run_success 148 failed 0 other 0
+PROGRESS 149 / 225 status success BREAST_Wu2021__CID44971__BayesSpace__K2 wall_s 332.1751 rss_mb 1265.56 this_run_success 149 failed 0 other 0
+PROGRESS 150 / 225 status success OSCC_Arora2023__sample_3__SpaGCN__K4 wall_s 4.4711 rss_mb 655.19 this_run_success 150 failed 0 other 0
+COUNTS {"success": 153}
+PROGRESS 151 / 225 status success OSCC_Arora2023__sample_3__SpaGCN__K2 wall_s 4.4298 rss_mb 647.41 this_run_success 151 failed 0 other 0
+PROGRESS 152 / 225 status success OSCC_Arora2023__sample_3__GraphST__K4 wall_s 22.2815 rss_mb 1793.7 this_run_success 152 failed 0 other 0
+PROGRESS 153 / 225 status success OSCC_Arora2023__sample_3__GraphST__K2 wall_s 22.2653 rss_mb 1797.03 this_run_success 153 failed 0 other 0
+PROGRESS 154 / 225 status success BREAST_Wu2021__CID4535__BayesSpace__K4 wall_s 320.2622 rss_mb 1272.81 this_run_success 154 failed 0 other 0
+PROGRESS 155 / 225 status success BREAST_Wu2021__CID4535__BayesSpace__K2 wall_s 317.9992 rss_mb 1275.56 this_run_success 155 failed 0 other 0
+COUNTS {"success": 158}
+PROGRESS 156 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A551763_Rep1__BayesSpace__K4 wall_s 200.041 rss_mb 1177.66 this_run_success 156 failed 0 other 0
+PROGRESS 157 / 225 status success HER2ST__F1__BayesSpace__K4 wall_s 199.7364 rss_mb 1165.58 this_run_success 157 failed 0 other 0
+PROGRESS 158 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A551763_Rep1__SpaGCN__K4 wall_s 4.3568 rss_mb 615.69 this_run_success 158 failed 0 other 0
+PROGRESS 159 / 225 status success HER2ST__F1__SpaGCN__K4 wall_s 4.3583 rss_mb 622.84 this_run_success 159 failed 0 other 0
+PROGRESS 160 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A551763_Rep1__SpaGCN__K2 wall_s 4.3116 rss_mb 615.22 this_run_success 160 failed 0 other 0
+COUNTS {"success": 163}
+PROGRESS 161 / 225 status success HER2ST__F1__SpaGCN__K2 wall_s 4.354 rss_mb 614.62 this_run_success 161 failed 0 other 0
+PROGRESS 162 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A551763_Rep1__GraphST__K4 wall_s 16.9313 rss_mb 1499.44 this_run_success 162 failed 0 other 0
+PROGRESS 163 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep2__BayesSpace__K4 wall_s 302.1426 rss_mb 1254.97 this_run_success 163 failed 0 other 0
+PROGRESS 164 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep2__BayesSpace__K2 wall_s 299.142 rss_mb 1255.38 this_run_success 164 failed 0 other 0
+PROGRESS 165 / 225 status success HER2ST__F1__GraphST__K4 wall_s 17.1334 rss_mb 1494.53 this_run_success 165 failed 0 other 0
+COUNTS {"success": 168}
+PROGRESS 166 / 225 status success OSCC_Arora2023__sample_3__BayesSpace__K4 wall_s 275.3735 rss_mb 1201.09 this_run_success 166 failed 0 other 0
+PROGRESS 167 / 225 status success OSCC_Arora2023__sample_3__BayesSpace__K2 wall_s 275.9454 rss_mb 1193.58 this_run_success 167 failed 0 other 0
+PROGRESS 168 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A551763_Rep1__GraphST__K2 wall_s 17.208 rss_mb 1501.89 this_run_success 168 failed 0 other 0
+PROGRESS 169 / 225 status success HER2ST__H1__SpaGCN__K4 wall_s 4.7027 rss_mb 618.53 this_run_success 169 failed 0 other 0
+PROGRESS 170 / 225 status success HER2ST__H1__SpaGCN__K2 wall_s 4.6211 rss_mb 611.84 this_run_success 170 failed 0 other 0
+COUNTS {"success": 173}
+PROGRESS 171 / 225 status success HER2ST__F1__GraphST__K2 wall_s 17.1829 rss_mb 1492.83 this_run_success 171 failed 0 other 0
+PROGRESS 172 / 225 status success CRC_CMS_Valdeolivas2024__SN123_A551763_Rep1__BayesSpace__K2 wall_s 196.6634 rss_mb 1169.27 this_run_success 172 failed 0 other 0
+PROGRESS 173 / 225 status success HER2ST__E1__SpaGCN__K4 wall_s 4.4693 rss_mb 618.67 this_run_success 173 failed 0 other 0
+PROGRESS 174 / 225 status success HER2ST__E1__SpaGCN__K2 wall_s 4.8767 rss_mb 609.09 this_run_success 174 failed 0 other 0
+PROGRESS 175 / 225 status success HER2ST__H1__GraphST__K4 wall_s 15.8797 rss_mb 1445.11 this_run_success 175 failed 0 other 0
+COUNTS {"success": 178}
+PROGRESS 176 / 225 status success HER2ST__H1__GraphST__K2 wall_s 15.7476 rss_mb 1436.45 this_run_success 176 failed 0 other 0
+PROGRESS 177 / 225 status success HER2ST__E1__GraphST__K4 wall_s 15.5127 rss_mb 1412.94 this_run_success 177 failed 0 other 0
+PROGRESS 178 / 225 status success HER2ST__E1__GraphST__K2 wall_s 15.3199 rss_mb 1420.17 this_run_success 178 failed 0 other 0
+PROGRESS 179 / 225 status success HER2ST__G2__SpaGCN__K4 wall_s 4.2622 rss_mb 605.7 this_run_success 179 failed 0 other 0
+PROGRESS 180 / 225 status success HER2ST__F1__BayesSpace__K2 wall_s 196.0762 rss_mb 1161.8 this_run_success 180 failed 0 other 0
+COUNTS {"success": 183}
+PROGRESS 181 / 225 status success HER2ST__G2__SpaGCN__K2 wall_s 4.4233 rss_mb 606.53 this_run_success 181 failed 0 other 0
+PROGRESS 182 / 225 status success HER2ST__G2__GraphST__K4 wall_s 14.532 rss_mb 1460.38 this_run_success 182 failed 0 other 0
+PROGRESS 183 / 225 status success HER2ST__G2__GraphST__K2 wall_s 14.4415 rss_mb 1449.69 this_run_success 183 failed 0 other 0
+PROGRESS 184 / 225 status success HER2ST__G2__BayesSpace__K4 wall_s 135.5675 rss_mb 1096.75 this_run_success 184 failed 0 other 0
+PROGRESS 185 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A595688_Rep2__SpaGCN__K4 wall_s 4.279 rss_mb 606.09 this_run_success 185 failed 0 other 0
+COUNTS {"success": 188}
+PROGRESS 186 / 225 status success HER2ST__H1__BayesSpace__K4 wall_s 175.3806 rss_mb 1162.55 this_run_success 186 failed 0 other 0
+PROGRESS 187 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A595688_Rep2__SpaGCN__K2 wall_s 4.2973 rss_mb 605.42 this_run_success 187 failed 0 other 0
+PROGRESS 188 / 225 status success HER2ST__H1__BayesSpace__K2 wall_s 174.9229 rss_mb 1150.53 this_run_success 188 failed 0 other 0
+PROGRESS 189 / 225 status success HER2ST__G2__BayesSpace__K2 wall_s 134.9588 rss_mb 1081.98 this_run_success 189 failed 0 other 0
+PROGRESS 190 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A595688_Rep2__BayesSpace__K4 wall_s 113.0156 rss_mb 1104.81 this_run_success 190 failed 0 other 0
+COUNTS {"success": 193}
+PROGRESS 191 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A595688_Rep2__BayesSpace__K2 wall_s 112.7807 rss_mb 1095.28 this_run_success 191 failed 0 other 0
+PROGRESS 192 / 225 status success HER2ST__E1__BayesSpace__K2 wall_s 168.2913 rss_mb 1146.94 this_run_success 192 failed 0 other 0
+PROGRESS 193 / 225 status success HER2ST__A1__SpaGCN__K4 wall_s 4.7933 rss_mb 602.02 this_run_success 193 failed 0 other 0
+PROGRESS 194 / 225 status success HER2ST__E1__BayesSpace__K4 wall_s 170.9357 rss_mb 1158.3 this_run_success 194 failed 0 other 0
+PROGRESS 195 / 225 status success HER2ST__A1__SpaGCN__K2 wall_s 4.6967 rss_mb 602.88 this_run_success 195 failed 0 other 0
+COUNTS {"success": 198}
+PROGRESS 196 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A595688_Rep2__GraphST__K4 wall_s 13.3083 rss_mb 1383.84 this_run_success 196 failed 0 other 0
+PROGRESS 197 / 225 status success CRC_CMS_Valdeolivas2024__SN124_A595688_Rep2__GraphST__K2 wall_s 13.2605 rss_mb 1356.48 this_run_success 197 failed 0 other 0
+PROGRESS 198 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep1__SpaGCN__K4 wall_s 4.447 rss_mb 600.38 this_run_success 198 failed 0 other 0
+PROGRESS 199 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep1__SpaGCN__K2 wall_s 4.4827 rss_mb 599.41 this_run_success 199 failed 0 other 0
+PROGRESS 200 / 225 status success HER2ST__A1__GraphST__K4 wall_s 12.9106 rss_mb 1319.83 this_run_success 200 failed 0 other 0
+COUNTS {"success": 203}
+PROGRESS 201 / 225 status success HER2ST__A1__GraphST__K2 wall_s 12.5384 rss_mb 1340.81 this_run_success 201 failed 0 other 0
+PROGRESS 202 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep1__GraphST__K4 wall_s 12.7604 rss_mb 1301.27 this_run_success 202 failed 0 other 0
+PROGRESS 203 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep1__GraphST__K2 wall_s 12.6511 rss_mb 1322.3 this_run_success 203 failed 0 other 0
+PROGRESS 204 / 225 status success HER2ST__D1__SpaGCN__K4 wall_s 4.2308 rss_mb 603.0 this_run_success 204 failed 0 other 0
+PROGRESS 205 / 225 status success HER2ST__D1__SpaGCN__K2 wall_s 4.2166 rss_mb 597.61 this_run_success 205 failed 0 other 0
+COUNTS {"success": 208}
+PROGRESS 206 / 225 status success HER2ST__D1__GraphST__K4 wall_s 11.9454 rss_mb 1290.94 this_run_success 206 failed 0 other 0
+PROGRESS 207 / 225 status success HER2ST__D1__GraphST__K2 wall_s 11.8546 rss_mb 1292.62 this_run_success 207 failed 0 other 0
+PROGRESS 208 / 225 status success HER2ST__A1__BayesSpace__K2 wall_s 100.4353 rss_mb 1082.28 this_run_success 208 failed 0 other 0
+PROGRESS 209 / 225 status success HER2ST__A1__BayesSpace__K4 wall_s 102.3657 rss_mb 1091.8 this_run_success 209 failed 0 other 0
+PROGRESS 210 / 225 status success HER2ST__B1__SpaGCN__K4 wall_s 4.2813 rss_mb 602.44 this_run_success 210 failed 0 other 0
+COUNTS {"success": 213}
+PROGRESS 211 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep1__BayesSpace__K2 wall_s 95.4715 rss_mb 1079.47 this_run_success 211 failed 0 other 0
+PROGRESS 212 / 225 status success HER2ST__B1__SpaGCN__K2 wall_s 4.299 rss_mb 600.83 this_run_success 212 failed 0 other 0
+PROGRESS 213 / 225 status success CRC_CMS_Valdeolivas2024__SN84_A120838_Rep1__BayesSpace__K4 wall_s 97.9618 rss_mb 1087.02 this_run_success 213 failed 0 other 0
+PROGRESS 214 / 225 status success HER2ST__D1__BayesSpace__K4 wall_s 90.3258 rss_mb 1099.45 this_run_success 214 failed 0 other 0
+PROGRESS 215 / 225 status success HER2ST__D1__BayesSpace__K2 wall_s 89.5412 rss_mb 1093.58 this_run_success 215 failed 0 other 0
+COUNTS {"success": 218}
+PROGRESS 216 / 225 status success HER2ST__C1__SpaGCN__K4 wall_s 4.7214 rss_mb 594.45 this_run_success 216 failed 0 other 0
+PROGRESS 217 / 225 status success HER2ST__C1__SpaGCN__K2 wall_s 4.6611 rss_mb 593.25 this_run_success 217 failed 0 other 0
+PROGRESS 218 / 225 status success HER2ST__B1__GraphST__K4 wall_s 11.9311 rss_mb 1280.41 this_run_success 218 failed 0 other 0
+PROGRESS 219 / 225 status success HER2ST__B1__GraphST__K2 wall_s 11.8854 rss_mb 1291.83 this_run_success 219 failed 0 other 0
+PROGRESS 220 / 225 status success HER2ST__C1__GraphST__K4 wall_s 9.5195 rss_mb 1171.94 this_run_success 220 failed 0 other 0
+COUNTS {"success": 223}
+PROGRESS 221 / 225 status success HER2ST__C1__GraphST__K2 wall_s 9.4612 rss_mb 1179.31 this_run_success 221 failed 0 other 0
+PROGRESS 222 / 225 status success HER2ST__B1__BayesSpace__K2 wall_s 85.1432 rss_mb 1080.42 this_run_success 222 failed 0 other 0
+PROGRESS 223 / 225 status success HER2ST__B1__BayesSpace__K4 wall_s 86.6774 rss_mb 1079.64 this_run_success 223 failed 0 other 0
+PROGRESS 224 / 225 status success HER2ST__C1__BayesSpace__K4 wall_s 49.2997 rss_mb 1064.58 this_run_success 224 failed 0 other 0
+PROGRESS 225 / 225 status success HER2ST__C1__BayesSpace__K2 wall_s 48.6806 rss_mb 1061.5 this_run_success 225 failed 0 other 0
+COUNTS {"success": 228}
+DONE_MODE remaining {
+  "updated_at": "2026-12-22T04:43:44+08:00",
+  "mode": "remaining",
+  "workers_this_run": 8,
+  "planned": 225,
+  "already_terminal_at_start": 0,
+  "completed_this_run": 225,
+  "terminal_total": 228,
+  "expected_total": 228,
+  "status_counts": {
+    "success": 228
+  },
+  "status_by_method": {
+    "BayesSpace": {
+      "success": 76
+    },
+    "SpaGCN": {
+      "success": 76
+    },
+    "GraphST": {
+      "success": 76
+    }
+  },
+  "min_available_gib_this_run": 33.188690185546875,
+  "started_at": "2026-12-22T03:12:05+08:00",
+  "outcome_metrics_computed": false
+}

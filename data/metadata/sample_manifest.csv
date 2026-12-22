@@ -1,0 +1,21 @@
+sample_id,patient_id,section_id,dataset_id,cancer_type,platform,coordinate_unit,has_pathology_annotation,has_outcome,split,notes
+SN048_A121573_Rep1,A121573,SN048_A121573_Rep1,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN048_A121573_Rep2,A121573,SN048_A121573_Rep2,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN048_A416371_Rep1,A416371,SN048_A416371_Rep1,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN048_A416371_Rep2,A416371,SN048_A416371_Rep2,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN123_A551763_Rep1,A551763,SN123_A551763_Rep1,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN123_A595688_Rep1,A595688,SN123_A595688_Rep1,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN123_A798015_Rep1,A798015,SN123_A798015_Rep1,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN123_A938797_Rep1_X,A938797,SN123_A938797_Rep1_X,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN124_A551763_Rep2,A551763,SN124_A551763_Rep2,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN124_A595688_Rep2,A595688,SN124_A595688_Rep2,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN124_A798015_Rep2,A798015,SN124_A798015_Rep2,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN124_A938797_Rep2,A938797,SN124_A938797_Rep2,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN84_A120838_Rep1,A120838,SN84_A120838_Rep1,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+SN84_A120838_Rep2,A120838,SN84_A120838_Rep2,CRC_CMS_Valdeolivas2024,CRC,10x Genomics Visium,microns,yes,no,external,mapping_status=INFERRED_FROM_FILENAME; lead acceptance required
+1142243F,1142243F,1142243F,BREAST_Wu2021,breast,10x Genomics Visium,microns,yes,no,external,mapping_status=VERIFIED_FROM_FILE_METADATA; patientid from metadata
+1160920F,1160920F,1160920F,BREAST_Wu2021,breast,10x Genomics Visium,microns,yes,no,external,mapping_status=VERIFIED_FROM_FILE_METADATA; patientid from metadata
+CID4290,CID4290,CID4290,BREAST_Wu2021,breast,10x Genomics Visium,microns,yes,no,external,mapping_status=VERIFIED_FROM_FILE_METADATA; patientid from metadata
+CID4465,CID4465,CID4465,BREAST_Wu2021,breast,10x Genomics Visium,microns,yes,no,external,mapping_status=VERIFIED_FROM_FILE_METADATA; patientid from metadata
+CID44971,CID44971,CID44971,BREAST_Wu2021,breast,10x Genomics Visium,microns,yes,no,external,mapping_status=VERIFIED_FROM_FILE_METADATA; patientid from metadata
+CID4535,CID4535,CID4535,BREAST_Wu2021,breast,10x Genomics Visium,microns,yes,no,external,mapping_status=VERIFIED_FROM_FILE_METADATA; patientid from metadata

@@ -1,0 +1,86 @@
+{
+  "config_id": "EXP003_config_v01",
+  "experiment_id": "EXP003_score_construction",
+  "created": "2026-12-20",
+  "runner": "scripts/12_run_score_input_modes.py",
+  "geometries": [
+    "compact",
+    "infiltrative",
+    "multifocal"
+  ],
+  "tau_true_um": [
+    25,
+    75,
+    150,
+    300
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "spacing_um": 100,
+  "score_modes": [
+    "oracle",
+    "pc1",
+    "marker",
+    "pc_selected"
+  ],
+  "models": [
+    "anisotropic",
+    "isotropic"
+  ],
+  "fixed_loadings": true,
+  "fixed_loadings_seed": 20261219,
+  "marker_panel_size": 8,
+  "simulation": {
+    "extent_um": 1500,
+    "n_genes": 60,
+    "noise": 0.35
+  },
+  "model_params": {
+    "n_domains": 4,
+    "beta0": 0.45,
+    "kappa": 1.5,
+    "lambda_couple": 0.6,
+    "n_iter": 40,
+    "knn_k": 6,
+    "kmeans_n_init": 10,
+    "n_components": 6
+  },
+  "diagnostics": {
+    "band_abs_m_field_lt": 0.35,
+    "min_band_nodes": 10,
+    "amplitude_percentiles": [
+      2,
+      98
+    ]
+  },
+  "bootstrap": {
+    "n_resamples": 10000,
+    "rng_seed": 0,
+    "ci_level": 0.95,
+    "ci_method": "percentile",
+    "unit": "paired_scenario",
+    "rng_scope": "fresh default_rng(rng_seed) for each score_mode x tau group and for the all-tau overall group"
+  },
+  "score_mode_reference": {
+    "oracle": "pass sim['malignant_score'] as malignant_score",
+    "pc1": "pass malignant_score=None so the model uses H[:,0] internally",
+    "marker": "marker_score(X, tumor_marker_idx, stromal_marker_idx) from fixed W panel",
+    "pc_selected": "select_pc_score(X, coords)[0], chosen among the six embedding components by Moran I x bimodality coefficient"
+  },
+  "seed_scheme": "For each geometry x tau x seed: simulate_margin(seed=seed, fixed_loadings=True); all four score modes use the same simulation; both models use the same simulation and score; MarginMRF(seed=seed). Seeds are reused across geometries and tau, so scenarios are not independent.",
+  "n_fits": 960,
+  "inferential_status": "descriptive_not_confirmatory",
+  "figure": {
+    "name": "FigEXP003_score_modes_v01"
+  }
+}

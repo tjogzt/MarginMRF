@@ -1,0 +1,191 @@
+{
+  "config_id": "EXP008_config_v01",
+  "experiment_id": "EXP008_boundary_score_factorial",
+  "created": "2026-12-20",
+  "runner": "scripts/19_run_boundary_score_factorial.py",
+  "data_root": "data/raw/HER2ST",
+  "section_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "E1",
+    "E2",
+    "E3",
+    "F1",
+    "F2",
+    "F3",
+    "G1",
+    "G2",
+    "G3",
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "annotated_section_ids": [
+    "A1",
+    "B1",
+    "C1",
+    "D1",
+    "E1",
+    "F1",
+    "G2",
+    "H1"
+  ],
+  "spacing_um": 200,
+  "coordinate_rule": "array grid index (x,y) parsed from count-matrix index 'x'x'y'; coords_um=[x,y]*200.0; pixel/new_x/new_y not used as model coords",
+  "marker_panel": {
+    "tumor": [
+      "EPCAM",
+      "KRT8",
+      "KRT18",
+      "KRT19",
+      "CDH1",
+      "ERBB2"
+    ],
+    "stromal": [
+      "COL1A1",
+      "COL3A1",
+      "DCN",
+      "LUM",
+      "ACTA2",
+      "PDGFRA"
+    ],
+    "missing_policy": "drop missing and record; no substitution",
+    "erbb2_only_sensitivity": false
+  },
+  "preprocessing": {
+    "library_size_target": 10000,
+    "transform": "log1p",
+    "hvg_top_n": 2000,
+    "hvg_measure": "variance (ddof=0) of log-normalised counts across used spots within section; stable argsort descending",
+    "always_retain_panel_genes": true,
+    "spot_join_rule": "count-matrix index string == int(selection.x) + 'x' + int(selection.y), selected==1; use intersection",
+    "zero_library_rule": "exclude zero-library spots from normalisation, HVG, model and summaries; no imputation",
+    "duplicate_rule": "audit found 0 duplicate spot ids and 0 duplicate gene names; no dedupe"
+  },
+  "model_params": {
+    "n_domains": 4,
+    "beta0": 0.45,
+    "kappa": 1.5,
+    "lambda_couple": 0.6,
+    "n_iter": 40,
+    "knn_k": 6,
+    "seed": 0
+  },
+  "tau_profile": {
+    "s_max_um": 800,
+    "distance_method": "estimate_signed_distance on m_field at spacing_um; fit values=b-a*tanh(s/tau)"
+  },
+  "evaluation": {
+    "simulation_edge_primary": "all unordered grid4 edges; truth = inside/outside sign change between endpoints",
+    "simulation_node_adjacency": "node truth = any grid4 neighbour with opposite sign",
+    "simulation_node_band": "node truth = abs(signed_distance) <= spacing_um (existing EXP001 boundary_true)",
+    "her2st_edge": "unordered grid4 edges with both endpoints in evaluation set; truth = primary or sensitivity label difference",
+    "her2st_node": "existing TASK006/TASK007 boundary truth",
+    "inferential_status": "descriptive; simulation primary contrasts may report percentile bootstrap 95% CI seed 0 10000 resamples; no p values"
+  },
+  "example_selection_rule": "among annotated sections with valid anisotropic primary boundary AUC, sort ascending by (boundary_auc_primary, section_id); choose 0-based index (n-1)//2 = 4th of 8 lowest median tie-break by section_id",
+  "tau_summary_rule": "anisotropic primary; finite tau_profile_um across 36 sections; apparent width at spacing 200 um",
+  "n_fits": 72,
+  "figure": {
+    "name": "FigEXP008_boundary_score_factorial_v01"
+  },
+  "derived_from": "configs/EXP006_config_v01.json; TASK006 data/preprocessing/labels/boundary truth/marker panel/model settings unchanged",
+  "task": "TASK008_exp008_boundary_score_factorial",
+  "simulation_protocol": {
+    "geometries": [
+      "compact",
+      "infiltrative",
+      "multifocal"
+    ],
+    "tau_true_um": [
+      25,
+      75,
+      150,
+      300
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "spacing_um": 100,
+    "extent_um": 1500,
+    "n_genes": 60,
+    "noise": 0.35,
+    "n_datasets": 120,
+    "model_seed_rule": "MarginMRF seed equals simulation seed for paired aniso/iso fits as EXP001",
+    "input": "simulate_margin malignant_score and coordinates exactly as EXP001"
+  },
+  "q_sources": [
+    "q_aniso",
+    "q_iso",
+    "q_init"
+  ],
+  "edge_scores": [
+    "D_disagreement",
+    "A_affinity_expected",
+    "P_tumour_state",
+    "C_current_product"
+  ],
+  "node_aggregations": [
+    "mean_k6",
+    "max_k6",
+    "or_k6",
+    "mean_grid4",
+    "or_grid4"
+  ],
+  "definitions": {
+    "m_field_q": "0.7*m0 + 0.3*(q @ affinity) for each q source",
+    "D_disagreement": "1 - sum_k q_ik q_jk",
+    "A_affinity_expected": "sum_kl q_ik q_jl |affinity_k-affinity_l| / (max(affinity)-min(affinity)); 0 and flag if range==0",
+    "P_tumour_state": "p_i(1-p_j)+(1-p_i)p_j with p_i=sum_k q_ik clip((affinity_k+1)/2,0,1)",
+    "C_current_product": "D_disagreement * clip(|m_field_q_i-m_field_q_j|/0.5,0,1)",
+    "mean_k6": "mean over outgoing k=6 neighbours",
+    "max_k6": "max over outgoing k=6 neighbours",
+    "or_k6": "1 - prod(1-e_ij) over outgoing k=6 neighbours",
+    "mean_grid4": "mean over 4-neighbour grid-adjacent fitted spots (0 if isolated)",
+    "or_grid4": "1 - prod(1-e_ij) over 4-neighbour grid-adjacent fitted spots (0 if isolated)",
+    "grid4_zero_handling": "signed distance d<0 is inside; d>=0 outside; edge positive iff (d_i<0)!=(d_j<0); node adjacency truth iff any grid4 neighbour has opposite inside/outside state"
+  },
+  "seed": 0,
+  "gate_threshold": 0.01,
+  "outputs": {
+    "simulation_metrics": "results/metrics/EXP008_simulation_metrics.csv",
+    "her2st_metrics": "results/metrics/EXP008_her2st_metrics.csv",
+    "primary_contrasts": "results/metrics/EXP008_primary_contrasts.csv",
+    "fig_pdf": "results/figures/main/FigEXP008_boundary_score_factorial_v01.pdf",
+    "fig_png": "results/figures/main/FigEXP008_boundary_score_factorial_v01.png",
+    "fig_source": "results/figures/source_data/FigEXP008_boundary_score_factorial_v01_source_data.csv",
+    "advancement_gate": "experiments/EXP008_boundary_score_factorial/EXP008_advancement_gate_v01.csv",
+    "run_report": "experiments/EXP008_boundary_score_factorial/RUN_REPORT.md"
+  }
+}

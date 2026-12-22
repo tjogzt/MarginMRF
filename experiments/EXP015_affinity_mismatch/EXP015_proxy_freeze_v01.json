@@ -1,0 +1,20 @@
+{
+  "record_id": "EXP015_proxy_freeze_v01",
+  "date": "2026-12-21",
+  "gate_passed": false,
+  "condition": "Gate met AND a proxy can predict P−D<0 across cells",
+  "status": "NOT_FROZEN__GATE_FAILED",
+  "proxy_frozen": false,
+  "proxy": null,
+  "threshold": null,
+  "proxies_evaluated": [
+    "affinity_range",
+    "affinity_vector_entropy",
+    "corr_p_marker_score",
+    "p_bimodality_coefficient"
+  ],
+  "reason": "Prespecified mismatch gate failed: P−D decreased pooled 0.1959->0.1886->0.1779->0.1678 but never crossed zero (min cell mean 0.1408; 0/24 cells and 0/240 datasets P−D<0). A AUC was 0.817->0.840, D 0.763->0.768; D stable and A intermediate, but no P failure to predict. Binary P−D<0 target has no positive class, so AUCs are undefined and no threshold was chosen/frozen.",
+  "external_22_check_performed": false,
+  "external_22_rows_used": 0,
+  "next": "Per TASK015: stop here; P failure mode not reproduced by simulation; move to writing."
+}

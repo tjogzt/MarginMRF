@@ -1,0 +1,95 @@
+{
+  "config_id": "EXP015_config_v01",
+  "experiment_id": "EXP015_affinity_mismatch",
+  "task": "TASK015_affinity_mismatch_and_cohort_hunt",
+  "created": "2026-12-21",
+  "created_at": "2026-12-21T03:09:58+08:00",
+  "prerequisite": "TASK014 accepted",
+  "design": "affinity-mismatch simulation, truth-sign only, held-out external check not run",
+  "simulator": "EXP014 continuous framework (simulate_exp009) with core/edge domain split and domain-coded non-marker genes",
+  "factors": {
+    "geometry": [
+      "compact",
+      "infiltrative",
+      "multifocal"
+    ],
+    "delta_score_sd": [
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "edge_fraction": [
+      0.2,
+      0.4
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "n_datasets": 240,
+  "fixed": {
+    "tau_um": 150,
+    "quality_lambda": 1.2,
+    "snr_level": "medium",
+    "n_domains": 4,
+    "beta0": 0.45,
+    "kappa": 1.5,
+    "lambda_couple": 0.6,
+    "n_iter": 40,
+    "anisotropic": true,
+    "domain_code_seed": 424242,
+    "domain_noise_seed_base": 15000000,
+    "domain_noise_sd": 0.35,
+    "quality_noise_seed_base": 1000000,
+    "edge_selection": "top round(edge_fraction*n_tumour) tumour spots by signed distance d; core=remaining tumour; stroma split by x sign"
+  },
+  "label_variant": "truth_sign_delaunay",
+  "metrics": [
+    "D_auc",
+    "A_auc",
+    "P_auc",
+    "C_auc",
+    "marker_score_gradient_auc",
+    "m_field_q_aniso_gradient_auc",
+    "score_tumour_auc",
+    "affinity_range",
+    "boundary_edge_prevalence"
+  ],
+  "proxy_candidates": {
+    "affinity_range": "max(affinity)-min(affinity)",
+    "affinity_vector_entropy": "normalized Shannon entropy of |affinity|/sum(|affinity|), /log(4)",
+    "corr_p_marker_score": "Pearson corr(p, marker score), p=q@clip((affinity+1)/2,0,1)",
+    "p_bimodality": "Sarle bimodality coefficient (skew^2+1)/(excess kurtosis+3)"
+  },
+  "gate": {
+    "p_minus_d_pooled_monotone_and_negative_at_1.5": true,
+    "d_mean_absolute_change_0_to_1.5_le": 0.03,
+    "a_between_d_and_p_every_delta": true,
+    "cell_level_predictor_auc": "P_minus_D_auc mean by geometry x delta x edge_fraction <0"
+  },
+  "outputs": {
+    "metrics": "results/metrics/EXP015_mismatch_metrics_v01.csv",
+    "cell_summary": "results/metrics/EXP015_mismatch_cell_summary_v01.csv",
+    "proxy_eval": "results/metrics/EXP015_proxy_candidate_eval_v01.csv",
+    "proxy_freeze": "experiments/EXP015_affinity_mismatch/EXP015_proxy_freeze_v01.json",
+    "gate": "experiments/EXP015_affinity_mismatch/EXP015_prespecified_gate_v01.json",
+    "affinity_range_posthoc": "results/metrics/EXP015_affinity_range_posthoc_v01.csv",
+    "metadata_hunt": "experiments/EXP015_affinity_mismatch/EXP015_cohort_metadata_hunt_v01.md",
+    "report": "experiments/EXP015_affinity_mismatch/RUN_REPORT.md",
+    "figure_png": "results/figures/main/FigEXP015_mismatch_dose_response_v01.png",
+    "figure_pdf": "results/figures/main/FigEXP015_mismatch_dose_response_v01.pdf",
+    "figure_source_data": "results/figures/source_data/FigEXP015_mismatch_dose_response_v01_source_data.csv",
+    "metadata_hunt_csv": "results/metrics/EXP015_confirmation_cohort_metadata_hunt_v01.csv"
+  },
+  "no_winner_rule": true
+}

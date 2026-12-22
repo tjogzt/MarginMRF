@@ -1,0 +1,207 @@
+{
+  "config_id": "EXP016_config_v01",
+  "experiment_id": "EXP016_published_benchmark",
+  "created": "2026-12-22",
+  "stage_gate": "stage_a_only",
+  "protocol": "experiments/EXP016_published_benchmark/PROTOCOL_v01.md",
+  "task": "docs/tasks/TASK018_published_method_benchmark.md",
+  "benchmark_scope": {
+    "methods": [
+      "BayesSpace 1.18.4",
+      "SpaGCN 1.2.2",
+      "GraphST 1.1.1"
+    ],
+    "excluded": {
+      "Cottrazm": "no local H&E; R package not installed",
+      "TUSCAN": "no local H&E; R package not installed",
+      "Synora": "cell-level binary-label input unavailable",
+      "SPIAT": "cell-level coordinate/phenotype input unavailable"
+    },
+    "comprehensive_benchmark": false,
+    "sensitivity_label_sets_benchmarked": false,
+    "her2st": {
+      "units": "section",
+      "annotated_sections": 8,
+      "label": "primary",
+      "spacing_um": 200,
+      "edge": "grid4"
+    },
+    "external": [
+      {
+        "cohort": "OSCC_Arora2023",
+        "label_set": "primary",
+        "n_patients": 10,
+        "n_sections": 12,
+        "panel": "epithelial_primary"
+      },
+      {
+        "cohort": "CRC_CMS_Valdeolivas2024",
+        "label_set": "primary",
+        "n_patients": 6,
+        "n_sections": 12,
+        "panel": "epithelial_primary"
+      },
+      {
+        "cohort": "BREAST_Wu2021",
+        "label_set": "S2",
+        "n_patients": 6,
+        "n_sections": 6,
+        "panel": "epithelial_primary"
+      }
+    ]
+  },
+  "domain_number": {
+    "primary": 4,
+    "sensitivity": 2,
+    "selection_between_K": "none"
+  },
+  "seeds": {
+    "prespecified_seed": 0,
+    "graphst_mclust_internal_seed": 2020
+  },
+  "methods": {
+    "BayesSpace": {
+      "version": "1.18.4",
+      "language": "R",
+      "preprocess": "spatialPreprocess(platform='ST' for HER2ST else 'Visium', n.PCs=15, n.HVGs=nrow(sce), skip.PCA=TRUE, log.normalize=FALSE, assay.type='logcounts', BSPARAM=ExactParam(), BPPARAM=SerialParam()); then scater::runPCA(subset_row=rownames(sce), ncomponents=15, exprs_values='logcounts', BSPARAM=ExactParam()) on all 2005 matched genes; set rowData(sce)$is.HVG=TRUE",
+      "cluster": "spatialCluster(q=K, use.dimred='PCA', d=15, model='t', precision='equal', init.method='mclust', nrep=50000, burn.in=1000, thin=100)",
+      "seed_control": "set.seed(0) before preprocess/cluster"
+    },
+    "SpaGCN": {
+      "version": "1.2.2",
+      "language": "Python",
+      "histology": false,
+      "adjacency": "calculate_adj_matrix(histology=False)",
+      "length_scale": "search_l(p=0.5, adj=adj, start=0.01, end=1000, tol=0.01, max_run=100); returns ~97.665 for A1",
+      "train": {
+        "num_pcs": 50,
+        "lr": 0.005,
+        "max_epochs": 2000,
+        "weight_decay": 0,
+        "opt": "admin",
+        "init_spa": true,
+        "init": "kmeans",
+        "n_clusters": "K",
+        "tol": 0.001
+      },
+      "seed_control": "random.seed(0); numpy.random.seed(0); torch.manual_seed(0)"
+    },
+    "GraphST": {
+      "version": "1.1.1",
+      "language": "Python",
+      "input_adaptation": "adata.var['highly_variable']=True for matched genes; scanpy.pp.scale(zero_center=False, max_value=10)",
+      "model": {
+        "device": "cpu",
+        "random_seed": 0,
+        "epochs": 600,
+        "deconvolution": false,
+        "datatype": "10X"
+      },
+      "clustering": {
+        "method": "mclust",
+        "n_clusters": "K",
+        "refinement": false
+      },
+      "seed_control": "constructor fix_seed(0); mclust_R fixed internal R seed 2020 not exposed"
+    }
+  },
+  "smoke": {
+    "section": "A1",
+    "K": [
+      4,
+      2
+    ],
+    "repeat_K4_for_seed_control": true,
+    "outcome_metrics": "none",
+    "inputs": {
+      "n_spots": 346,
+      "n_genes": 2005
+    }
+  },
+  "comparators": {
+    "her2st_marginmrf_D": {
+      "file": "results/metrics/EXP008_her2st_metrics.csv",
+      "filter": "scope=her2st;label_set=primary;level=edge;q_source=q_aniso;edge_score=D_disagreement;aggregation=edge"
+    },
+    "her2st_best_gradient": {
+      "method": "aniso_mfield_gradient",
+      "file": "results/metrics/EXP007_her2st_baselines_metrics.csv",
+      "column": "boundary_auc_primary"
+    },
+    "external_marginmrf_D": "results/metrics/EXP013_absolute_values_v01.csv:D_auc",
+    "external_best_gradient": {
+      "OSCC_Arora2023": "m_field_grad_auc",
+      "CRC_CMS_Valdeolivas2024": "m_field_grad_auc",
+      "BREAST_Wu2021": "marker_grad_auc"
+    }
+  },
+  "evaluation": {
+    "primary": "hard-label edge disagreement ROC-AUC on frozen annotation-derived label-change edges",
+    "secondary_soft": "SpaGCN only: 1 - sum_k q_ik q_jk",
+    "secondary_ari": "adjusted_rand_score(binary primary label, hard domain label)",
+    "external_bootstrap": {
+      "n_resamples": 10000,
+      "seed": 0,
+      "unit": "patient",
+      "interval": "percentile 2.5-97.5"
+    },
+    "no_pooling_across_cohorts": true,
+    "no_winner_language": true
+  },
+  "projected_stage_b_fits": 228,
+  "stage_b_requires_lead_approval": true,
+  "compute": {
+    "device": "cpu",
+    "threads": 1,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0",
+      "KMP_DUPLICATE_LIB_OK": "TRUE"
+    },
+    "host": {
+      "arch": "arm64",
+      "logical_cpus": 16,
+      "ram_gib": 128
+    }
+  },
+  "amendments": [
+    {
+      "id": "001",
+      "date": "2026-12-22",
+      "reason": "macOS duplicate libomp OMP Error #15 before model init; KMP_DUPLICATE_LIB_OK=TRUE env workaround; no scientific setting changed",
+      "original_protocol_sha256": "dcc6b90f7bf95479923cc27f53608fb4040305efc0ae2c4df7dc79b8672fdb91"
+    },
+    {
+      "id": "002",
+      "date": "2026-12-22",
+      "reason": "find_l default [0.5,2] is coordinate-unit incompatible with 200-\u00b5m A1; use official search_l for raw coordinate units; p=0.5 and all model settings unchanged"
+    },
+    {
+      "id": "003",
+      "date": "2026-12-22",
+      "reason": "torch.set_num_threads(1) before numba adjacency caused reproducible segfault; defer torch thread init until after adjacency and before model construction; no other setting changed"
+    },
+    {
+      "id": "004",
+      "date": "2026-12-22",
+      "reason": "explicit top-level torch import before SpaGCN triggered numba adjacency segfault; import SpaGCN first then torch; no numeric setting changed"
+    },
+    {
+      "id": "005",
+      "date": "2026-12-22",
+      "reason": "GraphST train return assignment + rpy2 3.6.8 deprecated numpy2ri.activate shim (no-op; numpy2rpy still converts); no method/seed/data change"
+    },
+    {
+      "id": "006",
+      "date": "2026-12-22",
+      "reason": "mclust 6.1.2 requires dimnames on rpy2 matrix; add deterministic PC1..PC20 colnames in numpy2rpy adapter; no data/algorithm change"
+    },
+    {
+      "id": "007",
+      "date": "2026-12-22",
+      "reason": "n.HVGs=nrow retained only 785 scran-positive-bio genes; use skip.PCA=TRUE + scater::runPCA on all 2005 matched genes; no model/K/seed change"
+    }
+  ]
+}

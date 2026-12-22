@@ -1,0 +1,17 @@
+captured_at_utc: 2026-12-19T14:00:23.074310+00:00
+platform: macOS-27.2.1-arm64-arm-64bit
+machine: arm64
+python_version: 3.12.7
+python_executable: /opt/anaconda3/bin/python3
+python_implementation: CPython
+numpy: 2.2.6
+scipy: 1.13.1
+pandas: 2.3.3
+scikit-learn: 1.6.1
+matplotlib: 3.9.3
+pytest: 8.3.5
+numpy_blas_lapack: Apple Accelerate (numpy.show_config, system build)
+dsh_version: 0.3.0-rc.4
+model: DeepSeek Flash (deepseek-flash)
+permission_preset_actual: danger-full-access; approval prompts disabled
+permission_waiver: user stated the permission preset should remain unchanged through the end of project

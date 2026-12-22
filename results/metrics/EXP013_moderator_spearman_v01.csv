@@ -1,0 +1,81 @@
+scope,cohort_id,label_set,n_patients,moderator,contrast,spearman_rho,p_value_two_sided_unadjusted,evidence_role
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,marker_score_tumour_auc,A-C,-0.24110671936758896,0.2797303069403845,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,marker_score_tumour_auc,D-C,-0.313382269904009,0.15556075193656105,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,marker_score_tumour_auc,P-D,-0.07171089779785433,0.7511458887213619,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,marker_score_tumour_auc,A-D,0.15979672501411638,0.4774887142899461,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,m_field_q_aniso_tumour_auc,A-C,-0.1925465838509317,0.39062682819034467,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,m_field_q_aniso_tumour_auc,D-C,-0.2399774138904574,0.282057739096143,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,m_field_q_aniso_tumour_auc,P-D,-0.10559006211180126,0.6400256218947228,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,m_field_q_aniso_tumour_auc,A-D,0.163184641445511,0.4680769349758337,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,affinity_range,A-C,-0.19367588932806323,0.387800052582863,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,affinity_range,D-C,-0.3788819875776398,0.08205437428657275,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,affinity_range,P-D,0.07961603613777528,0.7246926801743927,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,affinity_range,A-D,0.23884810841332585,0.28439724980414877,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,boundary_edge_prevalence,A-C,0.015245623941276118,0.946312760752094,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,boundary_edge_prevalence,D-C,-0.03670242800677584,0.8711837997313935,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,boundary_edge_prevalence,P-D,-0.2682100508187465,0.22748984194856015,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,boundary_edge_prevalence,A-D,0.19706380575945792,0.37938905896201536,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,label_prevalence,A-C,0.18690005646527386,0.4049328724428122,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,label_prevalence,D-C,0.24110671936758896,0.2797303069403845,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,label_prevalence,P-D,-0.13833992094861663,0.5392421274426353,hypothesis_generating_only; pooled mixes cohorts/label sets
+pooled_22_mixed_label_sets,ALL_COHORTS_MIXED,OSCC=primary; CRC=primary; BREAST=S2,22,label_prevalence,A-D,-0.0378317334839074,0.8672536652027346,hypothesis_generating_only; pooled mixes cohorts/label sets
+within_cohort,OSCC_Arora2023,primary,10,marker_score_tumour_auc,A-C,-0.2606060606060606,0.4670890543863402,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,marker_score_tumour_auc,D-C,-0.006060606060606061,0.9867429111949892,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,marker_score_tumour_auc,P-D,0.07878787878787878,0.8287173946974606,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,marker_score_tumour_auc,A-D,-0.32121212121212117,0.3654683104386702,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,m_field_q_aniso_tumour_auc,A-C,-0.2121212121212121,0.5563057751029299,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,m_field_q_aniso_tumour_auc,D-C,0.0303030303030303,0.9337729580941466,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,m_field_q_aniso_tumour_auc,P-D,0.12727272727272726,0.7260570147627894,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,m_field_q_aniso_tumour_auc,A-D,-0.34545454545454546,0.32822651147136733,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,affinity_range,A-C,0.12727272727272726,0.7260570147627894,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,affinity_range,D-C,-0.09090909090909088,0.8027717312071619,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,affinity_range,P-D,-0.006060606060606061,0.9867429111949892,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,affinity_range,A-D,0.22424242424242422,0.5334005612725947,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,boundary_edge_prevalence,A-C,-0.8303030303030302,0.0029402270232795065,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,boundary_edge_prevalence,D-C,-0.5515151515151515,0.09840117666963498,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,boundary_edge_prevalence,P-D,0.06666666666666665,0.8548130882487426,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,boundary_edge_prevalence,A-D,-0.0303030303030303,0.9337729580941466,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,label_prevalence,A-C,0.43030303030303024,0.21449233253280775,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,label_prevalence,D-C,0.43030303030303024,0.21449233253280775,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,label_prevalence,P-D,0.12727272727272726,0.7260570147627894,hypothesis_generating_only; within-cohort descriptive
+within_cohort,OSCC_Arora2023,primary,10,label_prevalence,A-D,-0.2606060606060606,0.4670890543863402,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,marker_score_tumour_auc,A-C,-0.48571428571428577,0.3287230320699709,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,marker_score_tumour_auc,D-C,-0.2571428571428572,0.6227871720116618,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,marker_score_tumour_auc,P-D,-0.4285714285714286,0.3965014577259474,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,marker_score_tumour_auc,A-D,0.08571428571428573,0.8717434402332361,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,m_field_q_aniso_tumour_auc,A-C,-0.48571428571428577,0.3287230320699709,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,m_field_q_aniso_tumour_auc,D-C,-0.2571428571428572,0.6227871720116618,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,m_field_q_aniso_tumour_auc,P-D,-0.4285714285714286,0.3965014577259474,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,m_field_q_aniso_tumour_auc,A-D,0.08571428571428573,0.8717434402332361,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,affinity_range,A-C,-1.0,0.0,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,affinity_range,D-C,-0.942857142857143,0.004804664723032055,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,affinity_range,P-D,0.4285714285714286,0.3965014577259474,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,affinity_range,A-D,-0.08571428571428573,0.8717434402332361,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,boundary_edge_prevalence,A-C,0.6571428571428573,0.15617492711370237,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,boundary_edge_prevalence,D-C,0.8285714285714287,0.04156268221574334,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,boundary_edge_prevalence,P-D,-0.6,0.20799999999999982,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,boundary_edge_prevalence,A-D,0.028571428571428574,0.9571545189504373,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,label_prevalence,A-C,0.7714285714285715,0.07239650145772594,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,label_prevalence,D-C,0.7142857142857143,0.1107871720116617,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,label_prevalence,P-D,-0.6571428571428573,0.15617492711370237,hypothesis_generating_only; within-cohort descriptive
+within_cohort,CRC_CMS_Valdeolivas2024,primary,6,label_prevalence,A-D,0.028571428571428574,0.9571545189504373,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,marker_score_tumour_auc,A-C,0.08571428571428573,0.8717434402332361,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,marker_score_tumour_auc,D-C,-0.3714285714285715,0.46847813411078715,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,marker_score_tumour_auc,P-D,-0.2571428571428572,0.6227871720116618,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,marker_score_tumour_auc,A-D,0.6571428571428573,0.15617492711370237,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,m_field_q_aniso_tumour_auc,A-C,0.08571428571428573,0.8717434402332361,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,m_field_q_aniso_tumour_auc,D-C,-0.3714285714285715,0.46847813411078715,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,m_field_q_aniso_tumour_auc,P-D,-0.2571428571428572,0.6227871720116618,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,m_field_q_aniso_tumour_auc,A-D,0.6571428571428573,0.15617492711370237,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,affinity_range,A-C,0.4285714285714286,0.3965014577259474,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,affinity_range,D-C,-0.2571428571428572,0.6227871720116618,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,affinity_range,P-D,-0.48571428571428577,0.3287230320699709,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,affinity_range,A-D,0.7714285714285715,0.07239650145772594,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,boundary_edge_prevalence,A-C,0.48571428571428577,0.3287230320699709,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,boundary_edge_prevalence,D-C,-0.08571428571428573,0.8717434402332361,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,boundary_edge_prevalence,P-D,-0.028571428571428574,0.9571545189504373,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,boundary_edge_prevalence,A-D,0.6,0.20799999999999982,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,label_prevalence,A-C,-0.8857142857142858,0.01884548104956266,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,label_prevalence,D-C,-0.4285714285714286,0.3965014577259474,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,label_prevalence,P-D,-0.028571428571428574,0.9571545189504373,hypothesis_generating_only; within-cohort descriptive
+within_cohort,BREAST_Wu2021,S2,6,label_prevalence,A-D,-0.4285714285714286,0.3965014577259474,hypothesis_generating_only; within-cohort descriptive

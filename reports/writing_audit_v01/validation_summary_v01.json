@@ -1,0 +1,51 @@
+{
+  "task": "TASK016_writing_claim_evidence_audit",
+  "date": "2026-12-21",
+  "ledger_rows": 91,
+  "ledger_status_counts": {
+    "supported": 41,
+    "descriptive_only": 31,
+    "killed": 17,
+    "unsupported": 2
+  },
+  "ledger_claim_type_counts": {
+    "aniso_vs_iso": 10,
+    "simulation_factorial": 9,
+    "absolute_performance": 9,
+    "killed_language": 8,
+    "simulation_moderator": 7,
+    "affinity_mismatch": 6,
+    "tau_estimation": 5,
+    "moderator": 5,
+    "q_source": 5,
+    "her2st_pilot": 4,
+    "baseline_comparison": 4,
+    "panel_robustness": 4,
+    "transportability": 4,
+    "scope_claim": 3,
+    "posthoc_descriptive": 3,
+    "score_input_construction": 3,
+    "width_claim": 2
+  },
+  "architecture_results_sections": 5,
+  "main_figures": 5,
+  "main_tables": 2,
+  "supplementary_figures": 3,
+  "supplementary_tables": 5,
+  "unknown_claim_id_refs": {
+    "manuscript_architecture_v01.md": [],
+    "reviewer_attack_audit_v01.md": [],
+    "figure_table_plan_v01.csv": []
+  },
+  "distinct_architecture_claim_ids": 62,
+  "distinct_reviewer_claim_ids": 37,
+  "methods_checklist_rows": 42,
+  "methods_status_counts": {
+    "documented": 25,
+    "partial": 8,
+    "missing": 5,
+    "documented_code_only": 4
+  },
+  "protected_outline_sha256": "da1bb78681c6a904641247e60f4a657f699d9928c32033c2131e0e47b85b7efc",
+  "protected_reviewer_log_sha256": "523dd48d3a9b61af3d9184205c71499d4bd9dc052e2e1a628791027501c13cd3"
+}

@@ -1,0 +1,215 @@
+start 21:23:11
+md5map 29
+start 21:25:11
+md5map 29
+DONE SN124_A551763_Rep2.zip 61982650 31.5 s
+DONE SN123_A938797_Rep1_X.zip 108570769 169.1 s
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+CHUNKERR TimeoutError APIRequestContext.get: Timeout 120000ms exceeded.
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A595688_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) 
+start 21:35:29
+md5map 29
+skip verified SN124_A551763_Rep2.zip
+skip verified SN123_A938797_Rep1_X.zip
+DONE SN123_A595688_Rep1.zip 99165165 58.2 s
+start 21:42:01
+md5map 29
+skip verified SN124_A551763_Rep2.zip
+skip verified SN123_A938797_Rep1_X.zip
+skip verified SN123_A595688_Rep1.zip
+DONE SN048_A416371_Rep2.zip 133062616 0.3 s
+DONE SN84_A120838_Rep2.zip 83617743 167.3 s
+DONE SN84_A120838_Rep1.zip 53827477 295.0 s
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+CHUNKERR Error APIRequestContext.get: read ETIMEDOUT
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 4194304 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+CHUNKERR TargetClosedError APIRequestContext.get: Target page, context or browser has been closed
+CHUNKERR TargetClosedError APIRequestContext.get: Target page, context or browser has been closed
+CHUNKERR TargetClosedError APIRequestContext.get: Target page, context or browser has been closed
+start 21:53:43
+start 21:55:30
+md5map 29
+skip verified SN124_A551763_Rep2.zip
+skip verified SN123_A938797_Rep1_X.zip
+skip verified SN123_A595688_Rep1.zip
+skip verified SN048_A416371_Rep2.zip
+skip verified SN84_A120838_Rep2.zip
+skip verified SN84_A120838_Rep1.zip
+CHUNKERR Error APIRequestContext.get: aborted
+Call log:
+  - → GET https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+    - user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 
+BADCHUNK 403 772 14805601 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 14805601 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 14805601 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+BADCHUNK 403 772 14805601 https://zenodo.org/records/7760264/files/SN123_A798015_Rep1.zip
+CHUNKERR TargetClosedError APIRequestContext.get: Target page, context or browser has been closed
+CHUNKERR TargetClosedError APIRequestContext.get: Target page, context or browser has been closed
+CHUNKERR TargetClosedError APIRequestContext.get: Target page, context or browser has been closed
+CHUNKERR TargetClosedError APIRequestContext.get: Target page, context or browser has been closed

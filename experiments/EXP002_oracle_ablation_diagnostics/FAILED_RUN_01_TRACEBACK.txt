@@ -1,0 +1,33 @@
+EXP002 first run failed after 480 fits, during build_summaries for the overall (120-scenario) rows.
+Command: python3 scripts/11_run_oracle_ablation.py
+
+Traceback (most recent call last):
+  File "/Users/taozhu/my researches/MarginMRF/scripts/11_run_oracle_ablation.py", line 444, in <module>
+    main()
+  File "/Users/taozhu/my researches/MarginMRF/scripts/11_run_oracle_ablation.py", line 412, in main
+    summary, summary_overall = build_summaries(metrics, cfg)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/taozhu/my researches/MarginMRF/scripts/11_run_oracle_ablation.py", line 219, in build_summaries
+    overall.append(_summary_row(metrics, score_mode, "all", cfg))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/taozhu/my researches/MarginMRF/scripts/11_run_oracle_ablation.py", line 157, in _summary_row
+    wide = base.pivot(index=["geometry", "seed"], columns="model",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/frame.py", line 9366, in pivot
+    return pivot(self, index=index, columns=columns, values=values)
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/reshape/pivot.py", line 570, in pivot
+    result = indexed.unstack(columns_listlike)  # type: ignore[arg-type]
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/series.py", line 4630, in unstack
+    return unstack(self, level, fill_value, sort)
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/reshape/reshape.py", line 517, in unstack
+    unstacker = _Unstacker(
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/reshape/reshape.py", line 154, in __init__
+    self._make_selectors()
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/reshape/reshape.py", line 210, in _make_selectors
+    raise ValueError("Index contains duplicate entries, cannot reshape")
+ValueError: Index contains duplicate entries, cannot reshape
+
+Diagnosis: in the per-score_mode all-tau summary, the pivot index did not include tau_true_um,
+so (geometry, seed) occurred 4 times (once per tau). Fix: include tau_true_um in the pivot index.
+The 480 metrics rows and 73800 captured warnings were already produced before this failure;
+the script was then rerun after the pivot fix.

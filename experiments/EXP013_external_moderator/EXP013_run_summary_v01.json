@@ -1,0 +1,31 @@
+{
+  "task": "TASK013_moderator_absolute_tables",
+  "experiment": "EXP013_external_moderator",
+  "status": "COMPLETE",
+  "date": "2026-12-20",
+  "mode": "post-hoc descriptive / hypothesis-generating; no refit; no winner selection",
+  "config_sha256": "aedc5149e9d5c0acec33452f9cbc2bb12161804a319d6ec0ef0ac3735be9b3bc",
+  "moderator_rows": 22,
+  "moderator_cohort_counts": {
+    "OSCC_Arora2023": 10,
+    "CRC_CMS_Valdeolivas2024": 6,
+    "BREAST_Wu2021": 6
+  },
+  "moderator_spearman_rows": 80,
+  "target_spearman": {
+    "score_auc_vs_P-D": {
+      "rho": -0.0717108977978543,
+      "p": 0.7511458887213619
+    },
+    "score_auc_vs_D-C": {
+      "rho": -0.313382269904009,
+      "p": 0.155560751936561
+    }
+  },
+  "absolute_value_rows_wide": 16,
+  "absolute_value_rows_long": 192,
+  "figure_source_rows": 44,
+  "tests": "47 passed, 111 warnings in 1.53s",
+  "no_refit": true,
+  "no_winner_rule": true
+}

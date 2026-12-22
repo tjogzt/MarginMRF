@@ -1,0 +1,131 @@
+{
+  "config_id": "EXP014_config_v01",
+  "experiment_id": "EXP014_simulation_causal_moderators",
+  "task": "TASK014_simulation_causal_moderators",
+  "created": "2026-12-21",
+  "created_at": "2026-12-21T01:37:01+08:00",
+  "prerequisite": "TASK013 complete and accepted",
+  "design": "simulation factorial scan; external 22-patient check only after frozen proxy",
+  "simulator": "src/marginmrf/04_regime_transportability_simulator.py:simulate_exp009; fixed loadings; expression_mode=continuous; score_mode=marker; annotation_mode=exact",
+  "factors": {
+    "geometries": [
+      "compact",
+      "infiltrative",
+      "multifocal"
+    ],
+    "tau_um": [
+      25,
+      75,
+      150,
+      300
+    ],
+    "score_snr_levels": [
+      {
+        "level": "high",
+        "quality_lambda": 0.6
+      },
+      {
+        "level": "medium",
+        "quality_lambda": 1.2
+      },
+      {
+        "level": "low",
+        "quality_lambda": 2.0
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "n_datasets": 360,
+  "n_fits": 360,
+  "fit": "q_aniso only; q_init from same fit; no iso",
+  "simulation_params": {
+    "spacing_um": 100.0,
+    "extent_um": 1500.0,
+    "n_genes": 60,
+    "noise": 0.35,
+    "fixed_loadings_seed": 20261219,
+    "domain_mode": "current",
+    "model_seed_rule": "MarginMRF seed equals simulation seed"
+  },
+  "model_params": {
+    "n_domains": 4,
+    "beta0": 0.45,
+    "kappa": 1.5,
+    "lambda_couple": 0.6,
+    "n_iter": 40,
+    "knn_k": 6,
+    "anisotropic": true
+  },
+  "label_variants": [
+    {
+      "id": "truth_sign",
+      "band_um": 0,
+      "definition": "all spots; labels d<0 (tumour) vs d>0"
+    },
+    {
+      "id": "exclude_band_100",
+      "band_um": 100,
+      "definition": "exclude spots with |d|<100 um before label evaluation"
+    },
+    {
+      "id": "exclude_band_200",
+      "band_um": 200,
+      "definition": "exclude spots with |d|<200 um before label evaluation"
+    }
+  ],
+  "evaluation_graph": {
+    "type": "Delaunay triangulation of evaluable spots, recomputed after band exclusion",
+    "reason": "literal grid4 adjacency after complete band exclusion gives zero sign-change boundary edges; Delaunay keeps boundary evaluation defined for all label variants",
+    "soft_dependency": "scipy.spatial.Delaunay"
+  },
+  "metrics": [
+    "D_disagreement",
+    "A_affinity_expected",
+    "P_tumour_state",
+    "C_current_product",
+    "marker_score_gradient",
+    "m_field_q_aniso_gradient"
+  ],
+  "calibration": [
+    "score_tumour_auc",
+    "m_field_q_aniso_tumour_auc",
+    "affinity_range",
+    "boundary_edge_prevalence",
+    "label_prevalence",
+    "score_gradient_auc"
+  ],
+  "contrasts": [
+    "P-D",
+    "D-C"
+  ],
+  "outputs": {
+    "factorial_metrics_long": "results/metrics/EXP014_factorial_metrics_v01.csv",
+    "factorial_metrics_wide": "results/metrics/EXP014_factorial_metrics_wide_v01.csv",
+    "flip_surface": "results/metrics/EXP014_flip_surface_v01.csv",
+    "flip_summary": "results/metrics/EXP014_sign_flip_summary_v01.csv",
+    "proxy_freeze": "experiments/EXP014_simulation_causal_moderators/EXP014_proxy_freeze_v01.json",
+    "proxy_external_check": "results/metrics/EXP014_proxy_external_check_v01.csv",
+    "figure_png": "results/figures/main/FigEXP014_flip_surface_v01.png",
+    "figure_pdf": "results/figures/main/FigEXP014_flip_surface_v01.pdf",
+    "figure_source_data": "results/figures/source_data/FigEXP014_flip_surface_v01_source_data.csv",
+    "report": "experiments/EXP014_simulation_causal_moderators/RUN_REPORT.md",
+    "factor_effect": "results/metrics/EXP014_factor_effect_v01.csv",
+    "metadata_hunt": "experiments/EXP014_simulation_causal_moderators/EXP014_melanoma_metadata_hunt_v01.md",
+    "run_summary": "experiments/EXP014_simulation_causal_moderators/EXP014_run_summary_v01.json"
+  },
+  "no_winner_rule": true,
+  "simulation_script": "scripts/37_run_truth_sign_snr_scan.py",
+  "summary_script": "scripts/38_summarise_truth_sign_flip_surface.py",
+  "tests": "tests/85_test_truth_sign_snr_scan.py"
+}

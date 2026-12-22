@@ -1,0 +1,124 @@
+{
+  "record_id": "EXP014_proxy_freeze_v01",
+  "task": "TASK014_simulation_causal_moderators",
+  "date": "2026-12-21",
+  "precondition": "If tau is the main flip factor, candidate proxy = marker_score_gradient_auc / score_tumour_auc; derive proxy and threshold from simulation only; freeze, then apply once to the 22 patients as post-hoc",
+  "condition_met": false,
+  "decision": "NO_PROXY_FROZEN; NO_22_PATIENT_EXTERNAL_CHECK",
+  "decision_rule": "Descriptive cell-mean variance share (one-way eta_squared) over the 108 simulation cell means (3 geometries x 4 tau x 3 SNR x 3 label variants), supported by sign-flip stratum counts.",
+  "main_factor_by_contrast": {
+    "P_minus_D": "label_variant",
+    "D_minus_C": "score_snr_level"
+  },
+  "factor_eta_squared": {
+    "P_minus_D": {
+      "label_variant": {
+        "eta_squared_cell_means": 0.801734580394865,
+        "min_level_mean": -0.0063675740901893,
+        "max_level_mean": 0.2314560764030456
+      },
+      "score_snr_level": {
+        "eta_squared_cell_means": 0.0380050610025946,
+        "min_level_mean": 0.0431098870925641,
+        "max_level_mean": 0.0962281599276818
+      },
+      "tau_um": {
+        "eta_squared_cell_means": 0.0123898933659102,
+        "min_level_mean": 0.0607592636014871,
+        "max_level_mean": 0.0967750036084287
+      },
+      "geometry": {
+        "eta_squared_cell_means": 0.0090479756779528,
+        "min_level_mean": 0.065400121301189,
+        "max_level_mean": 0.0927015736581898
+      }
+    },
+    "D_minus_C": {
+      "score_snr_level": {
+        "eta_squared_cell_means": 0.692517780522391,
+        "min_level_mean": -0.0184049859542784,
+        "max_level_mean": 0.0400224108627277
+      },
+      "label_variant": {
+        "eta_squared_cell_means": 0.0339095783087721,
+        "min_level_mean": 0.0037902691766733,
+        "max_level_mean": 0.0159189881143977
+      },
+      "tau_um": {
+        "eta_squared_cell_means": 0.030839061987779,
+        "min_level_mean": 0.0032758226295871,
+        "max_level_mean": 0.0160297526699374
+      },
+      "geometry": {
+        "eta_squared_cell_means": 0.0030014615576376,
+        "min_level_mean": 0.0098296754231726,
+        "max_level_mean": 0.0133566353551396
+      }
+    }
+  },
+  "sign_flip_summary": {
+    "P_minus_D": {
+      "tau_um": {
+        "n_strata_with_any_adjacent_sign_change": 8,
+        "n_strata": 27,
+        "n_adjacent_sign_changes": 10,
+        "n_strata_with_both_positive_and_negative_levels": 6
+      },
+      "score_snr_level": {
+        "n_strata_with_any_adjacent_sign_change": 19,
+        "n_strata": 36,
+        "n_adjacent_sign_changes": 20,
+        "n_strata_with_both_positive_and_negative_levels": 15
+      },
+      "geometry": {
+        "n_strata_with_any_adjacent_sign_change": 10,
+        "n_strata": 36,
+        "n_adjacent_sign_changes": 16,
+        "n_strata_with_both_positive_and_negative_levels": 6
+      },
+      "label_variant": {
+        "n_strata_with_any_adjacent_sign_change": 17,
+        "n_strata": 36,
+        "n_adjacent_sign_changes": 17,
+        "n_strata_with_both_positive_and_negative_levels": 11
+      }
+    },
+    "D_minus_C": {
+      "tau_um": {
+        "n_strata_with_any_adjacent_sign_change": 7,
+        "n_strata": 27,
+        "n_adjacent_sign_changes": 11,
+        "n_strata_with_both_positive_and_negative_levels": 7
+      },
+      "score_snr_level": {
+        "n_strata_with_any_adjacent_sign_change": 26,
+        "n_strata": 36,
+        "n_adjacent_sign_changes": 26,
+        "n_strata_with_both_positive_and_negative_levels": 26
+      },
+      "geometry": {
+        "n_strata_with_any_adjacent_sign_change": 3,
+        "n_strata": 36,
+        "n_adjacent_sign_changes": 4,
+        "n_strata_with_both_positive_and_negative_levels": 3
+      },
+      "label_variant": {
+        "n_strata_with_any_adjacent_sign_change": 10,
+        "n_strata": 36,
+        "n_adjacent_sign_changes": 12,
+        "n_strata_with_both_positive_and_negative_levels": 10
+      }
+    }
+  },
+  "proxy_formula_candidate": "marker_score_gradient_auc / score_tumour_auc (NOT frozen, not applied externally)",
+  "proxy_threshold": null,
+  "proxy_frozen": false,
+  "external_22_check": {
+    "performed": false,
+    "n_patients": 0,
+    "reason": "The pre-specified conditional branch was not entered because tau was not the main flip factor for either contrast; per TASK014 we accept no single moderator rather than testing a new post-hoc proxy on the already-inspected 22 patients."
+  },
+  "conclusion": "P_minus_D: label_variant dominates eta2 (0.802), score SNR second (0.038), tau 0.012. D_minus_C: score SNR dominates eta2 (0.693), tau 0.031, label_variant 0.034. Tau is not the main flip factor for either contrast.",
+  "config_sha256": "04a9bcd45edc4d2a98ecb3cc82bcb094cbe09762c7d12caa28028dae4bb54ab7",
+  "simulation_metrics_sha256": "ca646f041a8b98ec3d271bcb2faa2178ba11763a3a73d46dbdd53e6dff209f0d"
+}

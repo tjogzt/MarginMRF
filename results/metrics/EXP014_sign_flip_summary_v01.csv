@@ -1,0 +1,9 @@
+contrast,factor,n_levels,n_strata,n_strata_with_any_adjacent_sign_change,n_adjacent_sign_changes,n_strata_with_both_positive_and_negative_levels,max_level_span,mean_level_span
+P_minus_D,tau_um,4,27,8,10,6,0.29523298150875465,0.07728285050869055
+P_minus_D,score_snr_level,3,36,19,20,15,0.33640003681885117,0.05899226576522303
+P_minus_D,geometry,3,36,10,16,6,0.26929696414662757,0.04712373575602795
+P_minus_D,label_variant,3,36,17,17,11,0.5124813133376638,0.25019342126670746
+D_minus_C,tau_um,4,27,7,11,7,0.08311310419169264,0.023861324988383198
+D_minus_C,score_snr_level,3,36,26,26,26,0.1244871790355478,0.058427396817006226
+D_minus_C,geometry,3,36,3,4,3,0.02198781248057328,0.009703711541993613
+D_minus_C,label_variant,3,36,10,12,10,0.0769705032602917,0.02541780170238274
