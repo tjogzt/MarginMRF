@@ -269,7 +269,7 @@ A post hoc external moderator check used patient-level marker-score tumour AUC a
 
 <!-- P-METH-20 -->
 
-Analysis settings are recorded in frozen configuration files; dataset keys and accessions are listed in the cohort table; frozen summaries, scripted diagnostics and source-data tables are held in the project workspace. The analysis environment recorded Python 3.12.7 with numpy 2.2.6, scipy 1.13.1, pandas 2.3.3, scikit-learn 1.6.1 and matplotlib 3.9.3; requirements are not pinned. Seeds were 0–9 for simulation datasets, 0 for HER2ST/external model fits, and 0 for patient bootstrap. A public analysis-code repository and archive DOI are available; no code licence has been declared; see Data and code availability for the remaining placeholder.
+Analysis settings are recorded in frozen configuration files; dataset keys and accessions are listed in the cohort table; frozen summaries, scripted diagnostics and source-data tables are held in the project workspace. The analysis environment recorded Python 3.12.7 with numpy 2.2.6, scipy 1.13.1, pandas 2.3.3, scikit-learn 1.6.1 and matplotlib 3.9.3; requirements are not pinned. Seeds were 0–9 for simulation datasets, 0 for HER2ST/external model fits, and 0 for patient bootstrap. A public analysis-code repository and archive DOI are available; the code licence is declared in Data and code availability.
 
 <!-- P-METH-21 -->
 
@@ -295,7 +295,7 @@ Public datasets and accessions are listed in Table 1 and the project dataset reg
 
 <!-- P-AVAIL-02 -->
 
-Code is archived at https://doi.org/10.5281/zenodo.25567636 (Zenodo snapshot of tag v0.1.0-submission; concept DOI https://doi.org/10.5281/zenodo.25567635); repository: https://github.com/tjogzt/MarginMRF. Frozen metrics and source-data tables are included in the archived release. [PLACEHOLDER: code licence to be declared.]
+Code is released under the MIT License (see the LICENSE file in the repository root). This licence applies to the code only; the third-party datasets are cited by accession and are not redistributed, and no rights in those datasets are granted. An archived snapshot is available through the concept DOI https://doi.org/10.5281/zenodo.25567635 (latest version); the initial submission snapshot is at https://doi.org/10.5281/zenodo.25567636 (superseded by later versions). Repository: https://github.com/tjogzt/MarginMRF. Frozen metrics and source-data tables are included in the archived release.
 
 ## Limitations
 

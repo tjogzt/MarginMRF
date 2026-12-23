@@ -51,3 +51,5 @@ public data are cited by accession, not redistributed.
 
 Only the code-licence placeholder remains explicit in the manuscript.
 No superiority or calibrated-probability claim is made.
+
+Manuscript v01 is a frozen historical draft superseded by v02/v03. Its Data Availability statement predates the public repository and Zenodo DOIs and is not current; v03 contains the authoritative statement.

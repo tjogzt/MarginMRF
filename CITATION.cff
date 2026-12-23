@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "MarginMRF"
+authors:
+  - name: "MarginMRF contributors"
+license: MIT
+version: 0.1.1
+date-released: "2026-12-23"
+doi: 10.5281/zenodo.25567635
+repository-code: "https://github.com/tjogzt/MarginMRF"
+keywords:
+  - spatial transcriptomics
+  - tumour margin
+  - boundary score
+  - reproducibility
+abstract: "Clean submission export of the MarginMRF analysis code, configurations, manuscript, figures, metrics and provenance."

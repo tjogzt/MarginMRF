@@ -11,8 +11,8 @@
     "Introduction": 615,
     "Results": 2306,
     "Discussion": 1185,
-    "Methods": 2295,
-    "Data and code availability": 91,
+    "Methods": 2290,
+    "Data and code availability": 136,
     "Limitations": 242
   },
   "word_caps": {
@@ -43,7 +43,7 @@
     "U\\[:,1:6\\]": 0
   },
   "v01_draft_sha256_unchanged": true,
-  "draft_v02_sha256": "3de1ce95ef9d6c5412e89d777b848e462430ac1744ca65d0bcd5afd072f9ecce",
-  "claim_map_v02_sha256": "0f8fcb6983e75a6e3e4d811452271debc3284f1bb0ee203f804f43ca9ea58c94",
+  "draft_v02_sha256": "4630a4d7347a3eb80fc38be2483ba222b352a5b060479be3ef5202aa6230d3db",
+  "claim_map_v02_sha256": "c22ef2fdb9963522d9e5f1c84eced724ab37e7f5b01ecbd1d275927181c5db5d",
   "references_v02_sha256": "a69449094ef1b8075482b0f6bb43786091d45b46ff83849636066bcb1c6f13d4"
 }
