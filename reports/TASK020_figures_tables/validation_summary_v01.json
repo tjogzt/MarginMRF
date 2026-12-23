@@ -22,7 +22,7 @@
     "Supplementary Fig. 4": 93
   },
   "v02_sha256_unchanged": true,
-  "draft_v03_sha256": "5845a47d7339dce9b1947e6c1f8bf40a390355be17f7b9e12e49c86f653963e8",
-  "claim_map_v03_sha256": "ff95d5938aa0b4e049a5ca7a8ad70ccb4d122432395d7c66e18b5e197b04e175",
+  "draft_v03_sha256": "5ee9cb8128a38b6f94e61e32c5ff66fbe3fc069a4656fa530678f772a4a07ca5",
+  "claim_map_v03_sha256": "686e442390e3360193e7d24874ec43ad4cee05e56b661bdf86b9f68158543f98",
   "legends_sha256": "6497626df7298192af1ff03a04e65bfc40c7cf27fc3b8685c689ecfee07928cb"
 }

@@ -17,7 +17,7 @@ MAIN = ROOT / 'manuscript' / 'main'
 FIG = ROOT / 'results' / 'figures'
 REP = ROOT / 'reports' / 'TASK020_figures_tables'
 NUM = re.compile(r'(?<![A-Za-z])[−+\-]?(?:\d[\d,.]*|\.\d+)(?:%|µm|th|nd|rd|st)?')
-V02_SHA = '2f8277904d086c7324d25ad147b9fcbd385e613e277da862952e48a2cf0bf506'
+V02_SHA = '3de1ce95ef9d6c5412e89d777b848e462430ac1744ca65d0bcd5afd072f9ecce'
 
 def clean_words(text):
     text = re.sub(r'<!--.*?-->', ' ', text, flags=re.S)
