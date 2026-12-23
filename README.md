@@ -43,9 +43,11 @@ python3 -c 'from marginmrf import get_constant; print(get_constant("marginmrf_mo
    Each emits `requires heavy fit cache` so the release test signal stays clean
    (100 passed, 3 skipped) while the root workspace with caches runs 103 passed.
 
-PLOS Computational Biology code-sharing policy: tag `v0.1.0-submission` in the
-public GitHub export and archive a Zenodo snapshot DOI; cite that DOI in Data
-Availability. Original public data are cited by accession, not redistributed.
+PLOS Computational Biology code-sharing policy: the public GitHub export is archived
+on Zenodo. Version DOI https://doi.org/10.5281/zenodo.25567636 (snapshot of tag
+v0.1.0-submission); concept DOI https://doi.org/10.5281/zenodo.25567635 (always
+resolves to the latest version). Both are cited in Data Availability. Original
+public data are cited by accession, not redistributed.
 
-Data and code availability placeholders remain explicit in the manuscript.
+Only the code-licence placeholder remains explicit in the manuscript.
 No superiority or calibrated-probability claim is made.
