@@ -8,13 +8,20 @@
 #          under the project root; see module docstring and function signatures.
 'Render TASK020 supplementary figures SuppFig1-SuppFig4 from existing source data.'
 from __future__ import annotations
-import sys
+import importlib.util
 from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from exp020_style import COL, MARK, save, panel, clean, auc_ylim, ROOT
+# The style helpers live in a numbered script (77_...), which is not a valid
+# module name; load it from its file path as other numbered scripts do.
+_style_path = Path(__file__).resolve().parent / '77_figure_style_helpers.py'
+_style_spec = importlib.util.spec_from_file_location('figure_style_helpers', _style_path)
+_style = importlib.util.module_from_spec(_style_spec)
+_style_spec.loader.exec_module(_style)
+COL, MARK, save, panel, clean, auc_ylim, ROOT = (
+    _style.COL, _style.MARK, _style.save, _style.panel, _style.clean,
+    _style.auc_ylim, _style.ROOT)
 
 SD = ROOT / 'results' / 'figures' / 'source_data'
 M = ROOT / 'results' / 'metrics'

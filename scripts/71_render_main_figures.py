@@ -8,14 +8,21 @@
 #          under the project root; see module docstring and function signatures.
 'Render TASK020 main figures Fig1-Fig5 from existing source data only.'
 from __future__ import annotations
-import sys
+import importlib.util
 from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from exp020_style import COL, MARK, save, panel, clean, auc_ylim, ROOT
+# The style helpers live in a numbered script (77_...), which is not a valid
+# module name; load it from its file path as other numbered scripts do.
+_style_path = Path(__file__).resolve().parent / '77_figure_style_helpers.py'
+_style_spec = importlib.util.spec_from_file_location('figure_style_helpers', _style_path)
+_style = importlib.util.module_from_spec(_style_spec)
+_style_spec.loader.exec_module(_style)
+COL, MARK, save, panel, clean, auc_ylim, ROOT = (
+    _style.COL, _style.MARK, _style.save, _style.panel, _style.clean,
+    _style.auc_ylim, _style.ROOT)
 
 SD = ROOT / 'results' / 'figures' / 'source_data'
 M = ROOT / 'results' / 'metrics'
@@ -27,6 +34,9 @@ def sc(k): return SHORT.get(k, k)
 
 # ---------------- Fig. 1: conceptual schematic + illustrative field ----------------
 def fig1():
+    # Mathematical face is confined to Fig. 1A and restored after export.
+    prev_fontset = plt.rcParams['mathtext.fontset']
+    plt.rcParams['mathtext.fontset'] = 'stix'
     fig = plt.figure(figsize=(13.5, 5.6))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.45, 1], wspace=0.32)
     ax = fig.add_subplot(gs[0, 0]); ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis('off')
@@ -41,7 +51,26 @@ def fig1():
     arr(1.85, 5.0, 2.25, 5.0)
     box(2.30, 3.1, 2.15, 3.8, 'Fixed encoder\nSVD + k6 smoothing\n(no trainable network)\n\nPosterior source\nq_init / q_iso / q_aniso', '#FDF2E9')
     arr(4.50, 5.0, 4.85, 5.0)
-    box(4.90, 2.6, 2.70, 4.8, 'Edge-score construction\nD = 1 − Σ q_ik q_jk\nA = affinity-weighted Δa\nP = tumour-state xor\nC = D × clip(\n|Δm_field|/0.5, 0, 1)', '#EAF7F2')
+    # Formula panel: STIX mathtext, larger size and an explicit inner frame so
+    # the four equations are not read as ordinary body text.
+    fx, fy, fw, fh = 4.90, 2.6, 2.70, 4.8
+    ax.add_patch(FancyBboxPatch((fx, fy), fw, fh, boxstyle='round,pad=0.08',
+                                fc='#EAF7F2', ec=COL['grey'], lw=1.0))
+    ax.text(fx + fw/2, fy + fh - 0.36, 'Edge-score construction',
+            ha='center', va='center', fontsize=7.0, fontweight='bold', color=COL['dark'])
+    ix, iy, iw, ih = fx + 0.13, fy + 0.22, fw - 0.26, fh - 0.90
+    ax.add_patch(FancyBboxPatch((ix, iy), iw, ih, boxstyle='round,pad=0.05',
+                                fc='white', ec=COL['grey'], lw=0.9))
+    formulas = [
+        r'$\mathrm{D}=1-\sum_k q_{ik}\,q_{jk}$',
+        r'$\mathrm{A}=\mathrm{affinity-weighted}\ \Delta a$',
+        r'$\mathrm{P}=\mathrm{tumour-state\ xor}$',
+        r'$\mathrm{C}=\mathrm{D}\times\mathrm{clip}($',
+        r'$|\Delta m_{\mathrm{field}}|/0.5,\,0,\,1)$',
+    ]
+    for k, s in enumerate(formulas):
+        ax.text(ix + 0.10 + (0.18 if k == 4 else 0), iy + ih - 0.40 - 0.72*k,
+                s, ha='left', va='center', fontsize=8.1, color=COL['dark'])
     arr(7.65, 5.0, 7.95, 5.0)
     box(8.00, 3.5, 1.85, 3.0, 'Edge ranking\n→ ROC-AUC vs\nannotation-derived\nlabel-change edges', '#F3F0F8')
     ax.text(0.2, 1.2, 'Heuristic scores, not calibrated probabilities. Posterior source and construction are separate choices.',
@@ -67,7 +96,9 @@ def fig1():
     ax2.text(0.02, 0.02, 'Spot = 100 µm grid; black = boundary-positive grid4 edge;\nnoisy true field supplied as score input',
              transform=ax2.transAxes, fontsize=6.8, va='bottom', bbox=dict(fc='white', ec='none', alpha=0.85))
     panel(ax2, 'B')
-    return save(fig, 'Fig1_conceptual_v01')
+    out = save(fig, 'Fig1_conceptual_v01')
+    plt.rcParams['mathtext.fontset'] = prev_fontset
+    return out
 
 # ---------------- Fig. 2: simulation factorial ----------------
 def fig2():
